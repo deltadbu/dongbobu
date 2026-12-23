@@ -1,0 +1,476 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Akra–Bazzi 定理可以这样想出来｜卜东波</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/akra-bazzi.html"><meta name="description" content="从 Master 定理的局限出发，数叶子、寻找守恒量、均摊工作量，再把随机路径上的离散求和转化为对数尺度积分。"><meta property="og:title" content="Akra–Bazzi 定理可以这样想出来"><meta property="og:description" content="从 Master 定理的局限出发，数叶子、寻找守恒量、均摊工作量，再把随机路径上的离散求和转化为对数尺度积分。"><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/akra-bazzi.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Akra–Bazzi 定理可以这样想出来", "description": "从 Master 定理的局限出发，数叶子、寻找守恒量、均摊工作量，再把随机路径上的离散求和转化为对数尺度积分。", "url": "https://deltadbu.github.io/dongbobu/classics/akra-bazzi.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "卜东波", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../zh.html"><strong>卜东波 · Dongbo Bu</strong></a><nav aria-label="网站导航"><a href="../index.html">English home</a><a href="../zh.html">中文主页</a><a href="index.html">经典可以这样做出来</a></nav></header><main><div class="hero"><img src="assets/akra-bazzi-cover.webp" alt="Akra–Bazzi 定理可以这样想出来封面" width="420" height="595"><div><span class="eyebrow">经典可以这样想出来 · 第3集</span><h1>Akra–Bazzi 定理可以这样想出来</h1><p>从 Master 定理的局限出发，数叶子、寻找守恒量、均摊工作量，再把随机路径上的离散求和转化为对数尺度积分。</p><p class="author">卜东波 · 教学推演，非历史实录</p><div class="link-row"><a class="download" href="akra-bazzi.pdf" download>下载 PDF · 19 页</a><a href="#original-pages" id="open-original">原版逐页阅读</a></div></div></div><div class="reading"><aside class="toc" aria-label="章节目录"><strong>章节目录</strong><ul><li class=""><a href="#s-1">0. 什么是 Akra–Bazzi 定理？</a></li><li class="indent"><a href="#s-2">0.1 它要回答什么问题？</a></li><li class="indent"><a href="#s-3">0.2 从 Master
+定理，到更一般的递归树</a></li><li class="indent"><a href="#s-4">0.3 咱们怎样重新发现它？</a></li><li class=""><a href="#s-5">1. Master 定理及其局限</a></li><li class="indent"><a href="#s-6">1.1 递归式是怎样来的？</a></li><li class="indent"><a href="#s-8">1.2 一棵齐整的树，一个几何级数</a></li><li class="indent"><a href="#s-9">1.3
+扰动一下，原有方法哪里失效了？</a></li><li class=""><a href="#s-12">2. 数叶子：找到自然的尺度</a></li><li class="indent"><a href="#s-13">2.1 总工作量分为两部分</a></li><li class="indent"><a href="#s-14">2.2 为什么会出现那个神秘的 p？</a></li><li class=""><a href="#s-15">3. 叶子均摊：改变求和顺序</a></li><li class="indent"><a href="#s-16">3.1 把内部结点工作量分给叶子</a></li><li class="indent"><a href="#s-17">3.2
+为何可以只研究一条随机路径？</a></li><li class="indent"><a href="#s-19">3.3 再改一点，让随机路径更简单</a></li><li class=""><a href="#s-21">4. 对数尺度与 Stieltjes 积分</a></li><li class="indent"><a href="#s-22">4.1
+离散路径上的和，怎么化为积分？</a></li><li class="indent"><a href="#s-23">4.2 不等距的点，怎样精确求和？</a></li><li class="indent"><a href="#s-25">4.3 一条阶梯不光滑，平均以后呢？</a></li><li class="indent"><a href="#s-27">4.4 怎样从离散和严格得到积分？</a></li><li class=""><a href="#s-28">5. 定理与算例</a></li><li class="indent"><a href="#s-29">5.1
+那个积分公式，终于自己长出来了</a></li><li class="indent"><a href="#s-31">5.2 当 g
+是幂函数，三情形从哪里来？</a></li><li class="indent"><a href="#s-32">5.3
+不等规模、临界工作量，都可求解</a></li><li class="indent"><a href="#s-35">5.4 不是整数的
+ai，也有意义吗？</a></li><li class=""><a href="#s-38">6.
+这个定理，是怎样一步步想出来的？</a></li></ul></aside><article class="article-body"><h2 id="s-1">0. 什么是 Akra–Bazzi 定理？</h2>
+<h3 id="s-2">0.1 它要回答什么问题？</h3>
+<p>分而治之算法，把一个大问题切成若干小问题，再合并结果。我们想知道：不必把整棵递归树真的展开，能否算清算法需要花多少时间？</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>&lt;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">T(x)=\sum_{i=1}^{k}a_iT(b_ix)+g(x),\quad a_i&gt;0,\ 0&lt;b_i&lt;1.</annotation></semantics></math></p>
+<p>Akra–Bazzi
+定理给出这类递归式的渐近紧界。它不仅允许子问题大小不同，还允许相当广泛的非递归工作量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math>。</p>
+<h3 id="s-3">0.2 从 Master
+定理，到更一般的递归树</h3>
+<ul>
+<li><strong>1978—1980：</strong> Bentley、Haken 与 Saxe
+提出求解等规模分治递归的统一方法，后发展为 Master 定理。</li>
+<li><strong>1996：</strong> Leighton 在 MIT 写出 Akra–Bazzi
+结果的简明归纳证明及推广，便于本科生学习。</li>
+<li><strong>1998：</strong> Mohamad A. Akra 与 Louay Bazzi 正式发表
+<em>On the Solution of Linear Recurrence Equations</em>。</li>
+</ul>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-02-354.webp" alt="Louay Bazzi，贝鲁特美国大学教授；照片来自 AUB 校刊（2022，第 85 页）。" width="1261" height="1968">
+<figcaption>
+Louay Bazzi，贝鲁特美国大学教授；照片来自 AUB 校刊（2022，第 85 页）。
+</figcaption>
+</figure>
+<p>据 Bazzi 的校刊访谈，他读本科算法课时，便注意到 Master
+定理的局限。</p>
+<h3 id="s-4">0.3 咱们怎样重新发现它？</h3>
+<p>从 Master
+定理不再适用的那一步出发。让递归树自己告诉我们该怎么做。</p>
+<h2 id="s-5">1. Master 定理及其局限</h2>
+<h3 id="s-6">1.1 递归式是怎样来的？</h3>
+<p>拿归并排序 MergeSort 来说。规模为 n
+的数组，先分成两半，各自排序，再把两个有序数组合并。拆开、合并所花的时间，与递归调用所花的时间必须分开计算。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-03-224.webp" alt="1.1 递归式是怎样来的？ — 图示" width="1261" height="510">
+<figcaption>
+1.1 递归式是怎样来的？ — 图示
+</figcaption>
+</figure>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+cn</annotation></semantics></math></p>
+<p>每个结点记录一个子问题的规模；结点自身的工作量不包括其后代的递归调用。根结点工作量是
+cn，两个孩子各花
+c(n/2)。如果把递归树一直画下去，总时间就是所有结点自身工作量的总和。</p>
+<h4 id="s-7">1.1.1
+同样大小的子问题，可以合在一起算</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>≥</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T(n)=aT(n/b)+g(n),\qquad a\geq1,\ b&gt;1</annotation></semantics></math></p>
+<blockquote>
+<p><strong>先问：一层的所有结点，能不能先合并？</strong>若能合并，树上成千上万个结点就可能化为很短的一个求和式。</p>
+</blockquote>
+<h3 id="s-8">1.2 一棵齐整的树，一个几何级数</h3>
+<p>假设 g(n) =
+c<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>d</mi></msup><annotation encoding="application/x-tex">n^{d}</annotation></semantics></math>，且为方便计算，n
+是 b 的整数次幂。在第 j 层，每个子问题规模都为
+n/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>j</mi></msup><annotation encoding="application/x-tex">b^{j}</annotation></semantics></math>，共有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mi>j</mi></msup><annotation encoding="application/x-tex">a^{j}</annotation></semantics></math>
+个结点。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-04-222.webp" alt="1.2 一棵齐整的树，一个几何级数 — 图示" width="1261" height="577">
+<figcaption>
+1.2 一棵齐整的树，一个几何级数 — 图示
+</figcaption>
+</figure>
+<p>以二分递归为例：第 j 层可以先合成一个数。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mrow><msub><mo>log</mo><mi>b</mi></msub><mi>n</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><msup><mi>n</mi><mi>d</mi></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mo>log</mo><mi>b</mi></msub><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><msup><mi>b</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">T(n)=\Theta(a^{\log_b n})+cn^d\sum_{j=0}^{\log_b n-1}(a/b^d)^j</annotation></semantics></math></p>
+<p>相邻两层的总工作量之比就是
+a/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>d</mi></msup><annotation encoding="application/x-tex">b^{d}</annotation></semantics></math>。这个比值若大于
+1，越靠近叶子工作量越大；若小于 1，根附近占主导；若等于
+1，每层贡献相同。</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d&lt;p</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d=p</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d&gt;p</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^p)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>p</mi></msup><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^p\log n)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^d)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table><blockquote>
+<p><strong>这里 p = log_b a。它其实就是叶子数的幂指数。</strong>若把 g
+换成别的函数，或者让子问题大小各不相同，还能如此求和吗？</p>
+</blockquote>
+<h3 id="s-9">1.3
+扰动一下，原有方法哪里失效了？</h3>
+<h4 id="s-10">1.3.1
+障碍一：工作量不再恰好是幂函数</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>n</mi><mrow><mo>log</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+\frac{n}{\log n}</annotation></semantics></math></p>
+<p>每层仍然齐整，但工作量变为 n/(log n − j log 2)。不再是几何级数。n/log
+n 比 n
+小，却没有相差一个正的多项式幂。经典三情形不能直接用。后来会看到，紧界其实是
+Θ(n log log n)，而不是 Θ(n log n)。</p>
+<h4 id="s-11">1.3.2
+障碍二：子问题规模不同，层与尺度分离</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=T(n/4)+T(3n/4)+cn</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-05-388.webp" alt="1.3 扰动一下，原有方法哪里失效了？ — 图示" width="1261" height="535">
+<figcaption>
+1.3 扰动一下，原有方法哪里失效了？ — 图示
+</figcaption>
+</figure>
+<p>从 64 出发：第一层 16 与 48，第二层出现
+4、12、12、36；分支停止深度也不同。</p>
+<p>第 j
+层的所有结点不再具有同一个规模。原来按层合并的办法，失去了基础。</p>
+<blockquote>
+<p><strong>问题不是递归树不存在，而是传统求和次序失效。</strong>既然不能先把同一层合并，有没有另一种组织这棵树的方式？</p>
+</blockquote>
+<h2 id="s-12">2. 数叶子：找到自然的尺度</h2>
+<h3 id="s-13">2.1 总工作量分为两部分</h3>
+<p>不妨从最朴素的统计方式开始。令叶子的基本工作量为 1，内部结点
+v的规模为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>，自身工作量为
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)。总工作量便精确分解为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><msub><mi>I</mi><mi>x</mi></msub></mrow></munder><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=L(x)+\sum_{v\in I_x}g(u_v)</annotation></semantics></math></p>
+<p>这里 L(x) 是整棵树的叶子数，I_x
+是内部结点集合。内部结点不好合并，先把更容易的一部分算清楚：这棵树到底有多少片叶子？</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-06-324.webp" alt="2.1 总工作量分为两部分 — 图示" width="1261" height="580">
+<figcaption>
+2.1 总工作量分为两部分 — 图示
+</figcaption>
+</figure>
+<p>实际递归树的各条分支会在不同深度停止。图示为有限前缀。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>
+为固定停止阈值。对于真正的叶子，问题规模不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>。如果根的规模放大一倍、两倍，叶子数会怎样放大呢？</p>
+<blockquote>
+<p><strong>第一步不是猜
+T(x)/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>，而是数叶子。</strong>数完叶子以后，我们才有理由考虑用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>
+来衡量整棵树的大小。</p>
+</blockquote>
+<h3 id="s-14">2.2 为什么会出现那个神秘的 p？</h3>
+<p>以下先讨论不带取整的递归，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+是正整数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>
+是子问题的缩放比例。试着给规模为 u 的结点赋予一个“重量”
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>。问：能不能选择
+p，使父结点的重量恰好等于所有孩子重量之和？</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>p</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">u^p=\sum_{i=1}^{k}a_i(b_i u)^p</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{k}a_i b_i^p=1</annotation></semantics></math></p>
+<p>左式随 p
+严格递减，从无穷大降到零，因此恰有一个实数解。这意味着在树中不断用孩子替换父结点时，总重量始终保持不变。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-07-376.webp" alt="2.2 为什么会出现那个神秘的 p？ — 图示" width="1261" height="330">
+<figcaption>
+2.2 为什么会出现那个神秘的 p？ — 图示
+</figcaption>
+</figure>
+<p>例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>1</mn></msub><annotation encoding="application/x-tex">b_{1}</annotation></semantics></math>=1/4，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_{2}</annotation></semantics></math>=3/4，p=1。父子重量守恒。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mo>ℓ</mo><mo>∈</mo><msub><mi>ℒ</mi><mi>x</mi></msub></mrow></munder><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><mo>=</mo><msup><mi>x</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">\sum_{\ell\in\mathcal{L}_x}u_\ell^p=x^p</annotation></semantics></math></p>
+<p>每个叶子规模位于 (b_min
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>]，因而它的重量被两个正常数夹住。叶子总重量是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>，所以叶子数恰与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>
+同阶。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(x)=\Theta(x^p)</annotation></semantics></math></p>
+<blockquote>
+<p><strong>p 度量的是递归树的叶子增长速度。</strong>Master
+定理是同一个方程的特例：a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><annotation encoding="application/x-tex">b^{-p}</annotation></semantics></math>=1，因而
+p=log_b a。</p>
+</blockquote>
+<h2 id="s-15">3. 叶子均摊：改变求和顺序</h2>
+<h3 id="s-16">3.1 把内部结点工作量分给叶子</h3>
+<p>叶子数知道了，内部工作量还没算。现在换一种记账方式：一个内部结点
+v，它自己花的
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)，平均分给它下面的
+L(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)
+个叶子。于是，每个后代叶子从它那里领到
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)/L(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-08-236.webp" alt="3.1 把内部结点工作量分给叶子 — 图示" width="1261" height="564">
+<figcaption>
+3.1 把内部结点工作量分给叶子 — 图示
+</figcaption>
+</figure>
+<p>四个叶子分别收到 7、7、8、8（含自身 1）。总和 30，与原树 12+6+8+4
+相同。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">C(\ell)=1+\sum_{v\in P(\ell)}\frac{g(u_v)}{L(u_v)}</annotation></semantics></math></p>
+<p>P(ℓ) 是根到叶子 ℓ
+的路径上的内部结点。先计算每个叶子的账单，再把所有账单加起来，工作没有增加、没有遗漏。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mo>ℓ</mo><mo>∈</mo><msub><mi>ℒ</mi><mi>x</mi></msub></mrow></munder><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>C</mi><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">T(x)=\sum_{\ell\in\mathcal{L}_x}C(\ell)=L(x)\,\overline{C}</annotation></semantics></math></p>
+<blockquote>
+<p><strong>整棵树的和 = 叶子数 ×
+每片叶子的平均账单。</strong>这次变换不仅改了求和次序，还把树上的问题转化为路径上的问题。</p>
+</blockquote>
+<h3 id="s-17">3.2
+为何可以只研究一条随机路径？</h3>
+<p>我们要的是所有叶子账单的算术平均。把每个叶子前面的 1/L(x)
+看作抽到该叶子的概率。于是算术平均和期望，其实是同一回事。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>C</mi><mo accent="true">¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mo accent="false">ℓ</mo></munder><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{C}=\frac{1}{L(x)}\sum_\ell C(\ell)=\mathbb{E}[C(\ell)]</annotation></semantics></math></p>
+<h4 id="s-18">3.2.1
+从根向下怎样随机选择，才会均匀抽到叶子？</h4>
+<p>某个孩子若有更多后代叶子，抽到这个孩子下的叶子就更有可能。在规模为 u
+的结点处，选择某个具体孩子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>u
+的概率应为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mtext mathvariant="normal">child </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo>∣</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Pr(\text{child }i\mid u)=\frac{L(b_i u)}{L(u)}</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-09-401.webp" alt="3.2 为何可以只研究一条随机路径？ — 图示" width="1261" height="367">
+<figcaption>
+3.2 为何可以只研究一条随机路径？ — 图示
+</figcaption>
+</figure>
+<p>这里结点标出的不是规模，而是后代叶子数。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>⋯</mi><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{L(u_1)}{L(x)}\frac{L(u_2)}{L(u_1)}\cdots\frac{1}{L(u_m)}=\frac{1}{L(x)}</annotation></semantics></math></p>
+<p>沿路径的分子分母逐项消掉。每个叶子被抽中的概率完全一样。</p>
+<blockquote>
+<p><strong>所有离散路径的平均，可以写成一条随机路径的期望。</strong>然而，L(u)
+只知道和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+同阶，不能把比例直接当成精确的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">b_{i}^{p}</annotation></semantics></math>。</p>
+</blockquote>
+<h3 id="s-19">3.3 再改一点，让随机路径更简单</h3>
+<p>既然
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+是守恒的，而 L(u) 也与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+同阶，我们不妨把每片叶子的权重由 1 改成它的重量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><annotation encoding="application/x-tex">u_\ell^p</annotation></semantics></math>。现在不再均匀抽叶子，而按重量抽叶子。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><mi>/</mi><msup><mi>x</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">\Pr(\ell)=u_\ell^p/x^p</annotation></semantics></math></p>
+<p>在内部结点 u 处，每个孩子所拥有的全部叶子重量正是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><annotation encoding="application/x-tex">(b_i u)^p</annotation></semantics></math>。于是选择第
+i 类孩子的概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>
+精确等于</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q_i=\frac{a_i(b_i u)^p}{u^p}=a_i b_i^p,\quad\sum_i q_i=1</annotation></semantics></math></p>
+<h4 id="s-20">3.3.1
+把内部工作量按叶子的重量分摊</h4>
+<p>一个内部结点 v 的
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)，分给叶子
+ℓ 的份额为
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><annotation encoding="application/x-tex">u_\ell^p</annotation></semantics></math>/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>u</mi><mi>v</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">u_{v}^{p}</annotation></semantics></math>。把全部工作量除以根重量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>，便得到一个随机路径上的平均。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">h(u)=\frac{g(u)}{u^p}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>x</mi><mi>p</mi></msup></mfrac><mo>=</mo><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>τ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msubsup><mi>U</mi><mi>τ</mi><mi>p</mi></msubsup></mfrac><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{T(x)}{x^p}=\mathbb{E}\!\left[\frac{T(U_\tau)}{U_\tau^p}+\sum_{j=0}^{\tau-1}h(U_j)\right]</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mn>0</mn></msub><annotation encoding="application/x-tex">U_{0}</annotation></semantics></math>=x；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">U_{j+1}</annotation></semantics></math>=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>j</mi></msub><annotation encoding="application/x-tex">U_{j}</annotation></semantics></math>，以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>
+选 i；τ
+为第一次达到停止阈值的步数。基本情形工作量有正常数上下界，所以期望中的第一项就是
+Θ(1)。</p>
+<blockquote>
+<p><strong>除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>，不是凭空的代数技巧。</strong>它是叶子均摊的自然产物；现在还让每次选择的概率成为与规模无关的常数。</p>
+</blockquote>
+<h2 id="s-21">4. 对数尺度与 Stieltjes 积分</h2>
+<h3 id="s-22">4.1
+离散路径上的和，怎么化为积分？</h3>
+<p>问题已缩小为：一条路径经过规模
+x、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>x、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_{j}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>x……，要将这些离散点处的
+h(u) 加起来。先看只有一种缩放比例 b=1/2 时。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-11-228.webp" alt="4.1 离散路径上的和，怎么化为积分？ — 图示 1" width="1261" height="325">
+<figcaption>
+4.1 离散路径上的和，怎么化为积分？ — 图示 1
+</figcaption>
+</figure>
+<p>原规模：采样点按比例缩小，并不等间距。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-11-386.webp" alt="4.1 离散路径上的和，怎么化为积分？ — 图示 2" width="1261" height="326">
+<figcaption>
+4.1 离散路径上的和，怎么化为积分？ — 图示 2
+</figcaption>
+</figure>
+<p>对数坐标：比例缩放变成等间隔的平移。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t=\log(x/u),\quad u=xe^{-t},\quad F_x(t)=h(xe^{-t})</annotation></semantics></math></p>
+<p>若缩放比例统一，每个采样点在 t 轴上的间隔为
+log(1/b)。同权的采样点之和就像一个 Riemann
+和，只差一个固定的间隔因子。</p>
+<blockquote>
+<p><strong>取对数，不是为了让公式漂亮。</strong>我们真正想让递归路径上的乘法缩放成为加法步长，从而能在尺度轴上累加。</p>
+</blockquote>
+<h3 id="s-23">4.2 不等距的点，怎样精确求和？</h3>
+<p>如果各类子问题的缩放比例不同，对数轴上的步长也不同。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Δ_{i}</annotation></semantics></math>=log(1/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>)，沿路径每走一步，就从这些正步长中选择一个。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>j</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>j</mi></munderover><msub><mi>Δ</mi><msub><mi>i</mi><mi>r</mi></msub></msub></mrow><annotation encoding="application/x-tex">S_0=0,\qquad S_j=\log(x/U_j)=\sum_{r=1}^j\Delta_{i_r}</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-12-258.webp" alt="4.2 不等距的点，怎样精确求和？ — 图示" width="1261" height="403">
+<figcaption>
+4.2 不等距的点，怎样精确求和？ — 图示
+</figcaption>
+</figure>
+<p>同样是六个单位权重的采样点，但间距不等。</p>
+<p>普通 Riemann 和以区间长度为权重；我们这里每个访问点的权重都为
+1。因此不能直接把离散和替换成普通积分。我们需要另一种积分：</p>
+<h4 id="s-24">4.2.1 Riemann–Stieltjes 积分</h4>
+<p>想象一个阶梯状的计数函数 N(t)：每遇见一个路径采样点，它就跳
+1；两点之间保持不变。用 dN(t) 而非 dt 作积分权重，就能保留每个点。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>S</mi><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{j=0}^{\tau-1} F_x(S_j)=F_x(0)+\int_{(0,S_{\tau-1}]} F_x(t)\,dN(t)</annotation></semantics></math></p>
+<blockquote>
+<p><strong>离散求和与 Stieltjes
+积分，在这里是精确相等的。</strong>下一步只需问：对所有随机路径取平均之后，这个阶梯的平均增量会怎样？</p>
+</blockquote>
+<h3 id="s-25">4.3 一条阶梯不光滑，平均以后呢？</h3>
+<p>沿用上一页，把 N(t)
+定为正时间内已经访问的内部结点数。每个采样点贡献一个单位跳跃，恰好容纳离散求和。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-13-216.webp" alt="4.3 一条阶梯不光滑，平均以后呢？ — 图示" width="1261" height="509">
+<figcaption>
+4.3 一条阶梯不光滑，平均以后呢？ — 图示
+</figcaption>
+</figure>
+<p>阶梯增量 dN 在访问点处取单位质量，别处为零。</p>
+<h4 id="s-26">4.3.1
+暂且让随机路径无限延伸，不设停止阈值</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Δ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu=\mathbb{E}[\Delta]=\sum_i q_i\log(1/b_i)</annotation></semantics></math></p>
+<p>各步独立同分布，平均步长为 μ。记 U(t) 为无限路径到 t
+为止的期望访问点数（含起点）。更新理论告诉我们，U(t)/t → 1/μ。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>Δ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>&lt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U(t)=1+\sum_i q_iU(t-\Delta_i),\quad U(t)=0\ (t&lt;0)</annotation></semantics></math></p>
+<p>注意：长期平均密度不是逐点导数。即使平均过，U 仍可能有跳跃。</p>
+<blockquote>
+<p><strong>稳定密度 1/μ 揭示了积分出现的自然原因。</strong>要严格得到 Θ
+级别的结论，还需控制相邻采样点之间函数值的变化。</p>
+</blockquote>
+<h3 id="s-27">4.4 怎样从离散和严格得到积分？</h3>
+<p>所有步长介于两个正的常数 Δ_min 与 Δ_max 之间。若 g
+在固定比例的尺度区间内只相差常数倍（例如幂函数乘对数幂），h=g/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+也有此性质。那么每个区间内的 F_x(t) 与左端的
+F_x(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>j</mi></msub><annotation encoding="application/x-tex">S_{j}</annotation></semantics></math>)
+同阶。</p>
+<figure>
+<img loading="lazy" src="assets/akra-bazzi-fig-14-233.webp" alt="4.4 怎样从离散和严格得到积分？ — 图示" width="1261" height="470">
+<figcaption>
+4.4 怎样从离散和严格得到积分？ — 图示
+</figcaption>
+</figure>
+<p>每个区间的面积与左端函数值同阶：宽度上下有界，区间内函数值也上下可比。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><msub><mi>S</mi><mi>j</mi></msub><msub><mi>S</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></msubsup><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_{S_j}^{S_{j+1}}F_x(t)\,dt=\Theta(F_x(S_j))</annotation></semantics></math></p>
+<p>把各区间加起来，得到下面的同阶关系。终点 Sτ 对应叶子规模
+Uτ。它位于固定范围 [b_min
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>]；令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>
+足够大，使该范围位于 [1,∞)。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>S</mi><mi>τ</mi></msub></msubsup><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{j=0}^{\tau-1}h(U_j)=\Theta\!\left(\int_0^{S_\tau}h(xe^{-t})\,dt\right)</annotation></semantics></math></p>
+<p>所有比较常数与路径、根规模无关。加上基本情形的
+Θ(1)，有限底端区间可更换为固定积分下限
+1；因此取期望后同阶关系仍成立。</p>
+<blockquote>
+<p><strong>这个比较甚至不必等待更新过程的极限。</strong>更新密度是漂亮的发现线索；固定步长界和尺度可比性则给出严格的同阶论证。</p>
+</blockquote>
+<h2 id="s-28">5. 定理与算例</h2>
+<h3 id="s-29">5.1
+那个积分公式，终于自己长出来了</h3>
+<p>回到 3.3
+节的重量均摊式。用上一页的积分替换路径上的离散求和，再把对数坐标换回问题规模
+u。此时 t=log(x/u)，所以 dt=−du/u。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mrow><mo>log</mo><mi>x</mi></mrow></msubsup><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>u</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_0^{\log x}h(xe^{-t})\,dt=\int_1^x\frac{h(u)}{u}\,du</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">=\int_1^x\frac{g(u)}{u^{p+1}}\,du</annotation></semantics></math></p>
+<p>Akra–Bazzi 定理（无扰动形式）</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta\!\left(x^p\left[1+\int_1^x\frac{g(u)}{u^{p+1}}\,du\right]\right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i a_i b_i^p=1</annotation></semantics></math></p>
+<p>适用条件：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>&gt;0、0&lt;<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>&lt;1，固定且有限种分支；基本情形为
+Θ(1)；g
+非负、局部可积，同一固定比例尺度区间内保持常数倍可比。上面的叶子计数从整数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+出发；一般正实数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+可用递归权重解释。</p>
+<h4 id="s-30">5.1.1 强形式：有小幅取整也不怕</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>x</mi><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>r</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><msup><mo>log</mo><mn>2</mn></msup><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\sum_i a_iT(b_ix+r_i(x))+g(x),\quad |r_i(x)|=O(x/\log^2x)</annotation></semantics></math></p>
+<p>在标准强形式的正则性与收缩条件下，渐近结论不变；这包含通常的向上、向下取整。</p>
+<blockquote>
+<p><strong>公式中的额外那个 1/u
+从何而来？</strong>它不是凭空多出来的幂，而是尺度变量 t=log(x/u) 换回 u
+时的微分。</p>
+</blockquote>
+<h3 id="s-31">5.2 当 g
+是幂函数，三情形从哪里来？</h3>
+<p>令递归式回到
+T(n)=aT(n/b)+Θ(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>d</mi></msup><annotation encoding="application/x-tex">n^{d}</annotation></semantics></math>)。此时缩放比例是
+1/b，守恒方程给出 p=log_b a。仅需研究下面的积分。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}\,du</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d &lt; p</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>u</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}du=\Theta(1)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^p)</annotation></semantics></math></p>
+<p>积分积到无穷仍有限；总工作量主要由叶子决定。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d = p</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo>=</mo><mo>log</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^x\frac{du}{u}=\log x</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo>log</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^p\log x)</annotation></semantics></math></p>
+<p>每一单位对数尺度贡献相同。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d &gt; p</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>u</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}du=\Theta(x^{d-p})</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^d)</annotation></semantics></math></p>
+<p>积分随上限增长；粗尺度附近工作量占主导。</p>
+<blockquote>
+<p><strong>Master 定理不是另一套规律。</strong>它就是 Akra–Bazzi
+定理在“同一比例 + 幂函数工作量”情形下的三种积分行为。</p>
+</blockquote>
+<h3 id="s-32">5.3
+不等规模、临界工作量，都可求解</h3>
+<h4 id="s-33">5.3.1
+算例一：两种不同的子问题规模</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=T(n/4)+T(3n/4)+n</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(1/4)^p+(3/4)^p=1\quad\Longrightarrow\quad p=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n\left[1+\int_1^n\frac{du}{u}\right]\right)=\Theta(n\log n)</annotation></semantics></math></p>
+<p>根的规模虽然不再均分，但规模总和守恒。每个孩子大小不同，叶子增长的幂指数仍然为
+1，不必把树强行补成齐整的树。</p>
+<h4 id="s-34">5.3.2 算例二：经典 Master
+定理的缝隙</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>n</mi><mrow><mo>log</mo><mi>n</mi></mrow></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+\frac{n}{\log n}\quad(n\geq 2)</annotation></semantics></math></p>
+<p>p=1。为避开 log 1=0 的奇点，把积分从 2 开始（小规模另作定义）。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>u</mi><mo>log</mo><mi>u</mi></mrow></mfrac><mo>=</mo><mo>log</mo><mo>log</mo><mi>n</mi><mo>−</mo><mo>log</mo><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\int_2^n\frac{du}{u\log u}=\log\log n-\log\log 2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta(n\log\log n)</annotation></semantics></math></p>
+<p>原来并不是非要子问题大小不同，Akra–Bazzi
+才有用。即使递归树齐整，新的积分公式也能处理非幂函数工作量。</p>
+<blockquote>
+<p><strong>原来两种障碍，被同一个公式化解。</strong>一个是层与尺度的分离；另一个是层和不再构成几何级数。</p>
+</blockquote>
+<h3 id="s-35">5.4 不是整数的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub></semantics></math>，也有意义吗？</h3>
+<h4 id="s-36">5.4.1 算例三：多种分支与对数因子</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=2T(n/4)+3T(n/6)+n\log n</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>+</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(1/4)^p+3(1/6)^p=1\quad\Rightarrow\quad p=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mo>log</mo><mi>u</mi></mrow><mi>u</mi></mfrac><mi>d</mi><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n\left[1+\int_1^n\frac{\log u}{u}du\right]\right)=\Theta(n\log^2 n)</annotation></semantics></math></p>
+<p>注意：每类子问题不一定只有一个。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+代表这一类的总递归权重。</p>
+<h4 id="s-37">5.4.2
+算例四：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub></semantics></math>
+甚至不是整数，p 甚至可以为负</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">T(n)=\frac{1}{2}T(n/2)+\frac{1}{n}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{1}{2}(1/2)^p=1\quad\Rightarrow\quad p=-1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n^{-1}\left[1+\int_1^n\frac{du}{u}\right]\right)=\Theta(\log n/n)</annotation></semantics></math></p>
+<p>此时不能把 1/2 理解为半个实际子问题。这是一个一般的线性递归式。但令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">b_{i}^{p}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>
+仍是概率。把递归式除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mfrac><mo>+</mo><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{T(u)}{u^p}=\sum_i q_i\frac{T(b_i u)}{(b_i u)^p}+\frac{g(u)}{u^p}</annotation></semantics></math></p>
+<p>沿随机选择的分支反复展开，便得到 3.3 节同样的期望恒等式。</p>
+<blockquote>
+<p><strong>至此，代数变换终于可以成为独立的证明工具。</strong>发现时先数叶子、均摊；发现之后再看这个简洁的等式，就不再觉得它神秘。</p>
+</blockquote>
+<h2 id="s-38">6.
+这个定理，是怎样一步步想出来的？</h2>
+<h4 id="s-39">6.1 1. 观察 Master 定理</h4>
+<p>同层同尺度，因而先按层合并；扰动问题，找到原方法的障碍。</p>
+<h4 id="s-40">6.2 2. 数叶子</h4>
+<p>寻找父子守恒的重量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>，得到叶子数
+Θ(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>)。</p>
+<h4 id="s-41">6.3 3. 换求和次序</h4>
+<p>把内部结点工作量均摊到后代叶子，产生自然归一化
+g(u)/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>。</p>
+<h4 id="s-42">6.4 4. 算术平均变期望</h4>
+<p>用叶子权重抽样，把整棵树的平均变成一条随机路径。</p>
+<h4 id="s-43">6.5 5. 取对数、作积分</h4>
+<p>乘法缩放变为加法；Stieltjes 精确记账，稳定尺度导向积分。</p>
+<p><strong>贯穿全篇的一条发现方法：</strong></p>
+<p>旧的合并方式失效了，便寻找新的不变量，重新组织同一个求和。</p>
+<p><strong>原讲义与史料（点击链接）</strong></p>
+<p>卜东波：《“分而治之”算法中的递归表达式求解》（25 页原讲义）Bentley,
+Haken, Saxe (1980). A General Method for Solving Divide-and-Conquer
+Recurrences.Akra &amp; Bazzi (1998). On the Solution of Linear
+Recurrence Equations. 10:195–210.Leighton (1996). Notes on Better Master
+Theorems for Divide-and-Conquer Recurrences.Bazzi 访谈与照片：AUB, Cogs
+&amp; Caffeine, issue 3 (2022), p. 85。</p>
+<p><strong>参考资料链接：</strong> <a href="../essays/master-akra-bazzi.html">原讲义</a> · <a href="https://doi.org/10.1145/1008861.1008865">Bentley, Haken, Saxe
+(1980)</a> · <a href="https://doi.org/10.1023/A:1018373005182">Akra
+&amp; Bazzi (1998)</a> · <a href="https://www.ccs.neu.edu/home/vip/teach/Algorithms/2_recurrences/lecture_notes/leighton96_better.master.thoerem.pdf">Leighton
+(1996)</a> · <a href="https://www.aub.edu.lb/msfea/Documents/CC-EI/msfea-cogs-and-caffeine-issue3.pdf#page=85">Bazzi
+访谈与照片</a>。</p>
+<details class="facsimile" id="original-pages"><summary>查看原讲义逐页版式（19 页）</summary><figure id="page-01"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-01.webp" alt="Akra–Bazzi 定理可以这样想出来 第1页"><figcaption>原讲义 · 第 1 页</figcaption></figure><figure id="page-02"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-02.webp" alt="Akra–Bazzi 定理可以这样想出来 第2页：0. 什么是 Akra–Bazzi 定理？"><figcaption>原讲义 · 第 2 页</figcaption></figure><figure id="page-03"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-03.webp" alt="Akra–Bazzi 定理可以这样想出来 第3页：1. Master 定理及其局限；1.1 递归式"><figcaption>原讲义 · 第 3 页</figcaption></figure><figure id="page-04"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-04.webp" alt="Akra–Bazzi 定理可以这样想出来 第4页：1.2 几何级数"><figcaption>原讲义 · 第 4 页</figcaption></figure><figure id="page-05"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-05.webp" alt="Akra–Bazzi 定理可以这样想出来 第5页：1.3 两个障碍"><figcaption>原讲义 · 第 5 页</figcaption></figure><figure id="page-06"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-06.webp" alt="Akra–Bazzi 定理可以这样想出来 第6页：2. 数叶子；2.1 总工作量"><figcaption>原讲义 · 第 6 页</figcaption></figure><figure id="page-07"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-07.webp" alt="Akra–Bazzi 定理可以这样想出来 第7页：2.2 守恒量"><figcaption>原讲义 · 第 7 页</figcaption></figure><figure id="page-08"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-08.webp" alt="Akra–Bazzi 定理可以这样想出来 第8页：3. 叶子均摊；3.1 改变求和顺序"><figcaption>原讲义 · 第 8 页</figcaption></figure><figure id="page-09"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-09.webp" alt="Akra–Bazzi 定理可以这样想出来 第9页：3.2 从平均到概率"><figcaption>原讲义 · 第 9 页</figcaption></figure><figure id="page-10"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-10.webp" alt="Akra–Bazzi 定理可以这样想出来 第10页：3.3 重量均摊"><figcaption>原讲义 · 第 10 页</figcaption></figure><figure id="page-11"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-11.webp" alt="Akra–Bazzi 定理可以这样想出来 第11页：4. 对数尺度与积分；4.1 乘法变加法"><figcaption>原讲义 · 第 11 页</figcaption></figure><figure id="page-12"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-12.webp" alt="Akra–Bazzi 定理可以这样想出来 第12页：4.2 Stieltjes 积分"><figcaption>原讲义 · 第 12 页</figcaption></figure><figure id="page-13"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-13.webp" alt="Akra–Bazzi 定理可以这样想出来 第13页：4.3 更新过程"><figcaption>原讲义 · 第 13 页</figcaption></figure><figure id="page-14"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-14.webp" alt="Akra–Bazzi 定理可以这样想出来 第14页：4.4 同阶比较"><figcaption>原讲义 · 第 14 页</figcaption></figure><figure id="page-15"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-15.webp" alt="Akra–Bazzi 定理可以这样想出来 第15页：5. 定理与算例；5.1 定理"><figcaption>原讲义 · 第 15 页</figcaption></figure><figure id="page-16"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-16.webp" alt="Akra–Bazzi 定理可以这样想出来 第16页：5.2 Master 定理"><figcaption>原讲义 · 第 16 页</figcaption></figure><figure id="page-17"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-17.webp" alt="Akra–Bazzi 定理可以这样想出来 第17页：5.3 超越 Master 定理"><figcaption>原讲义 · 第 17 页</figcaption></figure><figure id="page-18"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-18.webp" alt="Akra–Bazzi 定理可以这样想出来 第18页：5.4 一般权重"><figcaption>原讲义 · 第 18 页</figcaption></figure><figure id="page-19"><img loading="lazy" width="1100" height="1559" src="assets/akra-bazzi-page-19.webp" alt="Akra–Bazzi 定理可以这样想出来 第19页：6. 回望"><figcaption>原讲义 · 第 19 页</figcaption></figure></details></article></div><div class="series-nav"><a href="finite-element.html">上一集：有限元方法可以这样想出来</a><a href="index.html">返回专栏</a></div><script>document.getElementById("open-original").addEventListener("click",function(){document.getElementById("original-pages").open=true;});</script></main><footer>卜东波 · Trace2Discovery　<a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>

@@ -1,0 +1,1264 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cayley–Hamilton 定理可以这样想出来｜卜东波</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton.html"><meta name="description" content="从矩阵高次幂为什么能降次出发，用待定系数、伴随矩阵与特征向量，重新发现并证明凯莱–哈密顿定理。"><meta property="og:title" content="Cayley–Hamilton 定理可以这样想出来"><meta property="og:description" content="从矩阵高次幂为什么能降次出发，用待定系数、伴随矩阵与特征向量，重新发现并证明凯莱–哈密顿定理。"><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cayley–Hamilton 定理可以这样想出来", "description": "从矩阵高次幂为什么能降次出发，用待定系数、伴随矩阵与特征向量，重新发现并证明凯莱–哈密顿定理。", "url": "https://deltadbu.github.io/dongbobu/classics/cayley-hamilton.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "卜东波", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../zh.html"><strong>卜东波 · Dongbo Bu</strong></a><nav aria-label="网站导航"><a href="../index.html">English home</a><a href="../zh.html">中文主页</a><a href="index.html">经典可以这样做出来</a></nav></header><main><div class="hero"><img src="assets/cayley-hamilton-cover.webp" alt="Cayley–Hamilton 定理可以这样想出来封面" width="420" height="594"><div><span class="eyebrow">经典可以这样想出来 · 第1集</span><h1>Cayley–Hamilton 定理可以这样想出来</h1><p>从矩阵高次幂为什么能降次出发，用待定系数、伴随矩阵与特征向量，重新发现并证明凯莱–哈密顿定理。</p><p class="author">卜东波 · 教学推演，非历史实录</p><div class="link-row"><a class="download" href="cayley-hamilton.pdf" download>下载 PDF · 23 页</a><a href="#original-pages" id="open-original">原版逐页阅读</a></div></div></div><div class="reading"><aside class="toc" aria-label="章节目录"><strong>章节目录</strong><ul><li class=""><a href="#s-1">0. 什么是 Cayley–Hamilton
+定理？</a></li><li class=""><a href="#s-5">1. 矩阵的高次幂为什么会“降次”？</a></li><li class=""><a href="#s-11">2. Cayley
+的研究动机：这是从哪里来的？</a></li><li class=""><a href="#s-12">3.
+像发现者那样试一试：待定系数法</a></li><li class=""><a href="#s-15">4. 两条证明：从障碍出发选择构造</a></li><li class=""><a href="#s-19">5. 两个自然的进一步问题</a></li><li class=""><a href="#s-22">6. 这节课真正希望学生带走什么？</a></li><li class=""><a href="#s-23">7.
+延伸阅读：保留原讲义的详细论证与实验</a></li><li class=""><a href="#s-57">8. 参考文献与史料入口</a></li></ul></aside><article class="article-body"><h2 id="s-1">0. 什么是 Cayley–Hamilton
+定理？</h2>
+<h3 id="s-2">0.1 它要回答什么问题？</h3>
+<p>矩阵可以反复相乘，产生
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><msup><mi>A</mi><mn>3</mn></msup><mo>,</mo><msup><mi>A</mi><mn>4</mn></msup><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">A^2,A^3,A^4,\ldots</annotation></semantics></math>。这些高次幂是否都必须重新计算、重新表示？还是说，只需要有限个低次幂，就能表达所有更高次幂？</p>
+<p>凯莱–哈密顿定理的答案是：任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶方阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+都满足自己的特征方程。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)\quad\Longrightarrow\quad p_A(A)=0.</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+为零矩阵；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+及更高次幂，都能由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I,A,\ldots,A^{n-1}</annotation></semantics></math>
+线性表示。</p>
+<h3 id="s-3">0.2 从特殊情形到一般定理</h3>
+<div class="photos">
+<figure>
+<img src="assets/hamilton.webp" loading="lazy" alt="William Rowan Hamilton：哈密顿（1805—1865）">
+<figcaption>
+William Rowan Hamilton：哈密顿（1805—1865）
+</figcaption>
+</figure>
+<figure>
+<img src="assets/cayley.webp" loading="lazy" alt="Arthur Cayley：凯莱（1821—1895）">
+<figcaption>
+Arthur Cayley：凯莱（1821—1895）
+</figcaption>
+</figure>
+<figure>
+<img src="assets/frobenius.webp" loading="lazy" alt="Ferdinand Georg Frobenius：弗罗贝尼乌斯（1849—1917）">
+<figcaption>
+Ferdinand Georg Frobenius：弗罗贝尼乌斯（1849—1917）
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>1853 年：</strong> Hamilton
+在研究四元数时证明了相关的特殊情形；此时现代矩阵理论尚未成熟。</li>
+<li><strong>1858 年：</strong> Cayley
+发表《矩阵理论论文》，提出一般结论，证明二阶情形并验证三阶情形。</li>
+<li><strong>1878 年：</strong> Frobenius
+给出一般情形的证明，才使这一观察成为对任意阶方阵成立的定理。</li>
+</ul>
+<h3 id="s-4">0.3 咱们怎样重新发现它？</h3>
+<p>暂且不看现成证明。先从一个二阶矩阵的平方、立方算起：能否自己看出那个令人惊奇的降次规律？</p>
+<p>史料与照片：<a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/c/">MacTutor</a>、<a href="https://www.cfm.brown.edu/people/dobrush/cs52/Mathematica/Part4/characteristic.html">Brown
+University</a>、<a href="https://lccn.loc.gov/90713420">Hamilton
+(Library of Congress)</a>、<a href="https://commons.wikimedia.org/wiki/File:Arthur_Cayley.jpg">Cayley</a>、<a href="https://commons.wikimedia.org/wiki/File:Das_Fotoalbum_f%C3%BCr_Weierstra%C3%9F_041_(Ferdinand_Georg_Frobenius).jpg">Frobenius</a>。</p>
+<h2 id="s-5">1. 矩阵的高次幂为什么会“降次”？</h2>
+<p>取一个再普通不过的二阶矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+是单位矩阵。咱们先算出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix},\qquad I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\qquad A^2=\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}.</annotation></semantics></math></p>
+<h3 id="s-6">1.1
+第一问：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup></semantics></math>
+能否用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi></semantics></math>
+表示？</h3>
+<p>不妨设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=aA+bI</annotation></semantics></math>。两个系数待定，我们将矩阵相应位置的元素分别相等。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>10</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>3</mn><mi>a</mi><mo>=</mo><mn>15</mn><mo>⇒</mo><mi>a</mi><mo>=</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2a=10,\quad3a=15\Longrightarrow a=5.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>7</mn><mo>⇒</mo><mi>b</mi><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a+b=7\Longrightarrow b=2.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^2=5A+2I.</annotation></semantics></math></p>
+<h3 id="s-7">1.2
+第二问：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>4</mn></msup></semantics></math>
+也能如此表示吗？</h3>
+<p>两边同时再乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，并且每次遇到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>，就把它换成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">5A+2I</annotation></semantics></math>。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>A</mi><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^3=5A^2+2A=27A+10I.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>4</mn></msup><mo>=</mo><mn>27</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>10</mn><mi>A</mi><mo>=</mo><mn>145</mn><mi>A</mi><mo>+</mo><mn>54</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^4=27A^2+10A=145A+54I.</annotation></semantics></math></p>
+<p>这就奇怪了：平方、立方、四次方明明都是不同的矩阵，却都能用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+这两个基本单元表示。一旦
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+可以降次，再高的幂也都能降次。</p>
+<blockquote>
+<p>只是这个数值例子的巧合，还是每个二阶方阵都如此？如果换成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶矩阵呢？要找到答案，咱们接下来先回到矩阵乘法的定义。</p>
+</blockquote>
+<h3 id="s-8">1.3
+根源在哪里？先回到矩阵乘法的定义</h3>
+<p>矩阵乘法看似是“矩阵乘矩阵”，其实每个结果元素是<strong>一行与一列向量的内积</strong>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+</annotation></semantics></math></p>
+<p>换一个更有启发性的说法：<strong>把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+的列向量记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">b_1,\ldots,b_n</annotation></semantics></math>，则</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>A</mi><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>A</mi><msub><mi>b</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{AB=(Ab_1,Ab_2,\ldots,Ab_n).}
+</annotation></semantics></math></p>
+<p>也就是说，<strong>矩阵乘法等于把线性变换
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+分别作用到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+的每一个列向量上</strong>。因此矩阵幂
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>k</mi></msup><annotation encoding="application/x-tex">A^k</annotation></semantics></math>
+就是同一个线性变换在向量空间里反复作用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+次。</p>
+<p>这解释了我们为什么要从<strong>向量</strong>寻找降次的原因。但请注意：仅有“行乘列”的定义还不能直接推出
+Cayley–Hamilton
+定理。有限维性让矩阵的幂不可能永远线性独立；不过，单凭所有矩阵构成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+维空间，只能得到较粗的结论。<strong>恰好在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次就能降次</strong>，还要依靠矩阵在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+维向量空间上的线性作用与特征多项式的结构。</p>
+<h3 id="s-9">1.4 什么是特征向量？先看几何图</h3>
+<p>一般向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+经过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+作用后，会改变方向。但某些特殊的非零向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>，作用后仍然位于同一条直线上：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{Av=\lambda v,\qquad v\ne0.}
+</annotation></semantics></math></p>
+<p><img src="assets/cayley_rebalanced_fig1.png" style="width:68.0%"></p>
+<p><em>图 1｜两组向量都在<strong>同一个真实坐标系</strong>中绘制。黑色
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x=(1,1)^T</annotation></semantics></math>，橙色
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Ax=(3,7)^T</annotation></semantics></math>：它们不共线，说明普通向量会“跑偏”。蓝色
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.4160</mn><mo>,</mo><mn>0.9094</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v\approx(0.4160,0.9094)^T</annotation></semantics></math>，绿色
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.2347</mn><mo>,</mo><mn>4.8854</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Av\approx(2.2347,4.8854)^T</annotation></semantics></math>：它们共线，因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mn>5.3723</mn></mrow><annotation encoding="application/x-tex">\lambda=(5+\sqrt{33})/2\approx5.3723</annotation></semantics></math>，满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>。虚线表示不变的特征方向。</em></p>
+<p>我们把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+称为 <strong>特征向量</strong>，把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+称为相应的
+<strong>特征值</strong>。在这样的方向上，矩阵的作用就像乘一个普通数字：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mi>v</mi><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>3</mn></msup><mi>v</mi><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+Av=\lambda v,\quad A^2v=\lambda^2v,\quad A^3v=\lambda^3v,\quad\ldots
+</annotation></semantics></math></p>
+<h3 id="s-10">1.5
+特征值怎样求？定理究竟说什么？</h3>
+<p>由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>，可得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(A-\lambda I)v=0</annotation></semantics></math>。要存在非零解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>，矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A-\lambda I</annotation></semantics></math>
+必须不可逆，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(A-\lambda I)=0.
+</annotation></semantics></math></p>
+<p>对我们的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>6</mn><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>λ</mi><mo>−</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(A-\lambda I)
+=(1-\lambda)(4-\lambda)-6
+=\lambda^2-5\lambda-2.
+</annotation></semantics></math></p>
+<p>因此特征值满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>λ</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda^2-5\lambda-2=0</annotation></semantics></math>。现在出现一个意外的猜想：<strong>既然特征值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+满足这个多项式，那么矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+自己会不会也满足？</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>A</mi><mo>−</mo><mn>2</mn><mi>I</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2-5A-2I=0.}
+</annotation></semantics></math></p>
+<p>答案是<strong>会</strong>。一般地，设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>
+是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶方阵的特征多项式，则 <strong>Cayley–Hamilton 定理</strong>说：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p>这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+指把<strong>多项式</strong>中的变量换成矩阵再计算，绝不是把矩阵直接塞进原本以标量为参数的行列式里。</p>
+<h2 id="s-11">2. Cayley
+的研究动机：这是从哪里来的？</h2>
+<p>Cayley 在 1858 年《A Memoir on the Theory of
+Matrices》中，将矩阵作为可以相加、相乘、取幂的代数对象研究，并指出矩阵满足与其阶数相同次数的代数方程，因而高次幂可以用低次幂表示。这与我们从“降次”出发的课堂动机高度呼应。</p>
+<p>更早的 <strong>1857 年 11 月 19 日</strong>，Cayley 在写给 Sylvester
+的信中谈到一个令他十分惊讶的定理。据后来的史学转录，信中有这样一句英文摘录：</p>
+<blockquote>
+<p>“I have just obtained a theorem which appears to me very
+remarkable.”</p>
+</blockquote>
+<p>即：“我刚刚得到一个定理，在我看来它十分引人注目。”信中还讨论了二阶情形及更一般的可交换矩阵命题。<strong>这里引用的是信件片段，而非未经核实的整封信全文。</strong>
+详见延伸阅读 A 与文末参考文献。</p>
+<p>历史证据可以支持“高次幂降次”确实是 Cayley
+工作的重要意义；但下面的“计算—试错—发现”顺序是我们的<strong>教学重构</strong>，不能说成
+Cayley 本人的逐字思维记录。</p>
+<h2 id="s-12">3.
+像发现者那样试一试：待定系数法</h2>
+<h3 id="s-13">3.1 不借助
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup></semantics></math>
+的结果，直接研究
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup></semantics></math></h3>
+<p>先直接做矩阵乘法：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^3=\begin{pmatrix}37&amp;54\\81&amp;118\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>大胆设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=aA+bI</annotation></semantics></math>，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\begin{pmatrix}37&amp;54\\81&amp;118\end{pmatrix}
+=\begin{pmatrix}a+b&amp;2a\\3a&amp;4a+b\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>这给出四个方程，但只有两个未知数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>37</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>a</mi><mo>=</mo><mn>54</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>3</mn><mi>a</mi><mo>=</mo><mn>81</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>118</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a+b=37,\quad 2a=54,\quad 3a=81,\quad 4a+b=118.
+</annotation></semantics></math></p>
+<p>由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>54</mn></mrow><annotation encoding="application/x-tex">2a=54</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">a=27</annotation></semantics></math>，再由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">a+b=37</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">b=10</annotation></semantics></math>；剩余两个方程
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">3a=81</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>118</mn></mrow><annotation encoding="application/x-tex">4a+b=118</annotation></semantics></math>
+也确实成立。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=27A+10I.}
+</annotation></semantics></math></p>
+<p><strong>另外两个方程竟然自动成立！</strong>
+四个方程、两个未知数，本来未必有解。它们为什么如此协调？这正是值得解释的发现，而不只是一次运算。这个“先面对超定方程组，再发现它竟有解”的过程，比直接从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+推出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+更能揭示问题。</p>
+<h3 id="s-14">3.2
+换成一般二阶矩阵：结构开始显现</h3>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>p</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>q</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>r</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>s</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}p&amp;q\\r&amp;s\end{pmatrix}</annotation></semantics></math>。根据矩阵乘法的定义，直接展开、整理便得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>s</mi><mo>−</mo><mi>q</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2=(p+s)A-(ps-qr)I
+=\operatorname{tr}(A)A-\det(A)I.}
+</annotation></semantics></math></p>
+<p>这说明待定系数有<strong>规律</strong>：它们来自矩阵的迹与行列式。反复乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，就能求出每个更高次幂；而且前面独立计算的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+也得到解释。</p>
+<p>如果换成三阶方阵，我们实验性地发现
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+可以由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>A</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2,A,I</annotation></semantics></math>
+表示。那么，对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶方阵是否总存在</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mi>I</mi><mspace width="0.222em"></mspace><mi>?</mi></mrow><annotation encoding="application/x-tex">
+A^n=c_{n-1}A^{n-1}+\cdots+c_1A+c_0I\ ?
+</annotation></semantics></math></p>
+<p><strong>观察只产生猜想；真正困难的是证明“恰好到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次就够了”。</strong></p>
+<h2 id="s-15">4. 两条证明：从障碍出发选择构造</h2>
+<h3 id="s-16">4.1
+教科书常见证法：正确，但构造显得突兀</h3>
+<p>传统证明常先写</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)I,
+</annotation></semantics></math></p>
+<p>然后把伴随矩阵展开成关于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+的矩阵多项式，比较同次幂系数，最后消去待定矩阵。结论完全正确，但初学者会问：<strong>为什么突然要写
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>？为什么突然引入伴随矩阵？为什么要比较系数？</strong></p>
+<p>下面换个顺序：<strong>先交代目标和障碍，再让所需构造自然出现。</strong></p>
+<h3 id="s-17">4.2
+我们的第一条证法：刺激—响应，把 det 放左边</h3>
+<p>我们希望找到一个能够提供待定系数的对象。于是给矩阵施加沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+方向的扰动，研究</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mi>n</mi></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)=\det(A+\varepsilon I)
+=\varepsilon^n+d_1\varepsilon^{n-1}+\cdots+d_n.
+</annotation></semantics></math></p>
+<p><strong>新障碍</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\varepsilon)</annotation></semantics></math>
+是一个标量多项式，而我们的目标是矩阵幂恒等式。怎样连接？这时才引入伴随矩阵，并把
+det <strong>放在左边</strong>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\det(A+\varepsilon I)I
+=(A+\varepsilon I)\operatorname{adj}(A+\varepsilon I).
+}
+</annotation></semantics></math></p>
+<p>因为伴随矩阵关于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+至多为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+次，可以展开为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^{n-1}B_0+\varepsilon^{n-2}B_1+\cdots+B_{n-1},\quad B_0=I.
+</annotation></semantics></math></p>
+<p><strong>现在</strong>再比较系数，就得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B_k=d_kI-AB_{k-1}\ (1\le k\le n-1),
+\qquad AB_{n-1}=d_nI.
+</annotation></semantics></math></p>
+<p>逐次代回（细节见延伸阅读
+B），最后正好得到我们最初想要的降次关系：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+A^n=d_1A^{n-1}-d_2A^{n-2}+\cdots+(-1)^{n-1}d_nI.
+}
+</annotation></semantics></math></p>
+<p>而这正等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(A)=0</annotation></semantics></math>。<strong>证明中从未把矩阵“代入行列式”</strong>；我们比较的是对每个标量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+都成立的矩阵多项式恒等式。</p>
+<h3 id="s-18">4.3
+第二条证法：从特征向量理解，再用一般扰动补足</h3>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Av_i=\lambda_i v_i</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(A)v_i=p_A(\lambda_i)v_i=0.
+</annotation></semantics></math></p>
+<p>如果有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个线性无关的特征向量，它们构成一组基，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+消去所有基向量，只能有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(A)=0</annotation></semantics></math>。</p>
+<p><strong>障碍</strong>：有些矩阵没有足够多的独立特征向量。沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+扰动无效，因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+只平移特征值，不改变特征向量空间。</p>
+<p><strong>新的构造</strong>：选择适当的一般扰动
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A_\varepsilon=A+\varepsilon B</annotation></semantics></math>，使充分小的非零
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+下
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+具有不同特征值，从而可对角化。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)=0.
+</annotation></semantics></math></p>
+<p>由于特征多项式的系数和矩阵乘法都随矩阵元素连续变化，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>
+即有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=\lim_{\varepsilon\to0}
+p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p><strong>这里并不要求扰动后的一组特征向量收敛到原矩阵的一组独立特征向量。</strong>
+数值演示、一个不可对角化的反例，以及扰动方向
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+的存在性证明，见延伸阅读 C。</p>
+<h2 id="s-19">5. 两个自然的进一步问题</h2>
+<h3 id="s-20">5.1
+第一层：所有二阶矩阵都能写成 a A+b I 吗？</h3>
+<p>不是。对固定的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+aA+bI=\begin{pmatrix}a+b&amp;2a\\3a&amp;4a+b\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</annotation></semantics></math>
+不可能写成这种形式：因为比较非对角元素，会同时要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2a=1</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3a=0</annotation></semantics></math>，矛盾。<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\operatorname{span}\{I,A\}</annotation></semantics></math>
+只是所有实二阶矩阵的四维空间中的一个二维子空间。</strong></p>
+<h3 id="s-21">5.2 第二层：所有
+a A+b I 都是 A 的某个非负整数次幂吗？</h3>
+<p>仍然不是！把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+当作坐标为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,a)</annotation></semantics></math>
+的点：横轴是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+的系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，纵轴是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>0</mn></msup><mo>=</mo><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>1</mn></msup><mo>=</mo><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>27</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>4</mn></msup><mo>=</mo><mn>145</mn><mi>A</mi><mo>+</mo><mn>54</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>54</mn><mo>,</mo><mn>145</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+A^0=I &amp;\longleftrightarrow (1,0),\\
+A^1=A &amp;\longleftrightarrow (0,1),\\
+A^2=5A+2I &amp;\longleftrightarrow (2,5),\\
+A^3=27A+10I &amp;\longleftrightarrow (10,27),\\
+A^4=145A+54I &amp;\longleftrightarrow (54,145).
+\end{aligned}
+</annotation></semantics></math></p>
+<p><img src="assets/cayley_rebalanced_fig2.png" style="width:93.0%"></p>
+<p><em>图
+2｜两幅坐标图采用<strong>相同的横纵轴定义</strong>，右图只是局部放大。蓝色圆点为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>0</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">A^0,\ldots,A^4</annotation></semantics></math>；红色方点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>
+对应
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>+</mo><mn>3</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2A+3I</annotation></semantics></math>，虽在整个二维平面里，却不是任意非负整数次幂。点的位置由真实的系数计算得到。</em></p>
+<p>这些点受递推关系约束：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>=</mo><mn>5</mn><msup><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>A</mi><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^{n+2}=5A^{n+1}+2A^n.
+</annotation></semantics></math></p>
+<p>所以应当明确区分两层：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo stretchy="false" form="prefix">{</mo><msup><mi>A</mi><mn>0</mn></msup><mo>,</mo><msup><mi>A</mi><mn>1</mn></msup><mo>,</mo><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mo>⊊</mo><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo><mo>⊊</mo><msup><mi>ℝ</mi><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\{A^0,A^1,A^2,\ldots\}
+\subsetneq\operatorname{span}\{I,A\}
+\subsetneq\mathbb R^{2\times2}.
+}
+</annotation></semantics></math></p>
+<h2 id="s-22">6. 这节课真正希望学生带走什么？</h2>
+<p><strong>发现三问</strong>：为什么想到研究高次幂？能否不用先知道定理，靠计算和试错自己发现规律？由此还能提出什么新问题？</p>
+<p>本例给出一条完整的发现路径：</p>
+<p><strong>计算高次幂、发现可降次；回到矩阵乘法与向量作用，使用待定系数；发现迹和行列式，提出一般猜想；遭遇证明障碍，选择刺激方向；完成证明，并提出新问题。</strong></p>
+<hr>
+<hr>
+<h2 id="s-23">7.
+延伸阅读：保留原讲义的详细论证与实验</h2>
+<p>正文用一条清楚的教学路线完成了动机、发现和两条证明；<strong>以下内容不是删去的部分，而是从原完整版讲义中移到这里</strong>。建议按兴趣分组阅读：历史考证、传统证法、三阶推导、扰动实验，以及矩阵幂的更深几何问题。正文与延伸阅读互相参照，不要求首次阅读时把每项数值计算都做完。</p>
+<h3 id="s-24">7.1 历史原始资料与 Cayley
+的研究意图</h3>
+<p>正文只摘录了信中一句话。本节保留原讲义中关于 1857 年通信、1858
+年论文以及更一般可交换矩阵命题的细节。</p>
+<h4 id="s-25">7.1.1 回到 1857—1858
+年的矩阵研究</h4>
+<p>当时“矩阵”刚从线性方程组、线性变换和行列式的计算中逐渐取得独立地位。Cayley
+的关键突破，是把矩阵当作能够<strong>相加、相乘、取幂</strong>的代数对象，而不仅是排列在方框中的数字。矩阵乘法一般不交换，但同一个矩阵的不同幂可以像一个变量的多项式那样组织起来。[1][3]</p>
+<p>1858 年《A Memoir on the Theory of Matrices》开篇，Cayley
+明确指出：矩阵满足一个次数等于矩阵阶数的代数方程；由此，矩阵的有理整函数可以化为次数至多为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+的多项式。[1]</p>
+<p>他用英文写下的核心命题是：</p>
+<blockquote>
+<p>“any matrix whatever satisfies an algebraical equation of its own
+order”</p>
+</blockquote>
+<p><strong>这条史料给我们的最有力提示是“降次”。</strong>
+在我们的课堂重构中，可以从“怎样把高次幂化为低次幂？”出发；不过，必须区分：<strong>这是符合原论文研究关切的一条合理重构路线，不意味着史料已逐步记录了
+Cayley 当时脑中的所有尝试。</strong></p>
+<h4 id="s-26">7.1.2 1857 年 11 月 19
+日：Cayley 给 Sylvester 的信</h4>
+<p><strong>史料身份</strong>：Arthur Cayley 致 James Joseph
+Sylvester；日期为 <strong>1857 年 11 月 19 日</strong>。其内容见 Karen
+Hunger Parshall 编著《James Joseph Sylvester: Life and Work in
+Letters》（1998，p. 96），并由
+Crilly（1978）专文讨论。下面是<strong>可核实的英文原文摘录</strong>，不是整封信的全文。[2][4][5]</p>
+<blockquote>
+<p><strong>信件英文原文摘录（开头）</strong><br>
+“I have just obtained a theorem which appears to me very
+remarkable.”</p>
+<p><strong>中文翻译</strong><br>
+“我刚刚得到一个定理，在我看来它十分引人注目。”</p>
+</blockquote>
+<p>信中先展示了<strong>二阶矩阵情形</strong>，接着又提出比后来发表于论文中的常见形式<strong>更一般</strong>的命题。有关段落以如下英文起头：</p>
+<blockquote>
+<p><strong>信件英文原文摘录（推广）</strong><br>
+“A more general theorem is if P, Q are any two convertible”</p>
+</blockquote>
+<p>这里的 <em>convertible</em> 是 Cayley
+时代对<strong>可交换</strong>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>Q</mi><mo>=</mo><mi>Q</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">PQ=QP</annotation></semantics></math>）矩阵的说法。信中把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+写成二阶矩阵，并考虑以下“矩阵元素也是矩阵”的行列式：[4][5]</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>α</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>β</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>δ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mi>Q</mi><mo>=</mo><mi>Q</mi><mi>P</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix},\quad
+Q=\begin{pmatrix}\alpha&amp;\beta\\\gamma&amp;\delta\end{pmatrix},\quad PQ=QP,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>a</mi><mo>−</mo><mi>P</mi><mi>α</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>b</mi><mo>−</mo><mi>P</mi><mi>β</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>c</mi><mo>−</mo><mi>P</mi><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>d</mi><mo>−</mo><mi>P</mi><mi>δ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det\!\begin{pmatrix}
+Qa-P\alpha&amp;Qb-P\beta\\
+Qc-P\gamma&amp;Qd-P\delta
+\end{pmatrix}=0.
+</annotation></semantics></math></p>
+<p>在交换性条件下，上式中的行列式可在由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+生成的交换矩阵代数中计算。用今天的形式概括：若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>P</mi><mo>−</mo><mi>y</mi><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(x,y)=\det(xP-yQ)</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(Q,P)=0</annotation></semantics></math>。令其中一个矩阵为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>，就回到通常的
+Cayley–Hamilton 定理。这一点说明，Cayley 当时的观察已经超出简单的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+情形。[2][5]</p>
+<p><strong>关于“原文”的边界</strong>：上面两个英文短句和相应的二阶公式是根据已核实的史学转录所整理；<strong>不是未经核实的整封信誊本</strong>。原信的完整转录请核对
+Parshall（1998）p. 96 与
+Crilly（1978）pp. 213–214；文末提供书目与访问入口。</p>
+<h4 id="s-27">7.1.3 1858 年论文中到底证明了什么？</h4>
+<p>Cayley 在论文第 23 页详细计算了二阶情形，在第 24
+页列出了三阶情形的结果。他声称不打算展开任意阶的一般形式证明。[1]
+这与今天教科书的逻辑顺序恰好相反：<strong>历史上先有具体计算、一般猜想和研究意义，完整的抽象证明是在后来逐渐完善的。</strong></p>
+<p>因此，我们的课堂不妨也从二阶算起，走过“发现”之后，再回过头解决一般证明的问题。</p>
+<h3 id="s-28">7.2
+教科书的伴随矩阵证明：完整写出各步</h3>
+<p>初学者不应只记住“代入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>”，还应知道为什么要构造一个能进行系数比较的恒等式。</p>
+<h4 id="s-29">7.2.1
+经典的伴随矩阵证明（压缩版）</h4>
+<p>先定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>，然后调用恒等式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)I.
+</annotation></semantics></math></p>
+<p>由于伴随矩阵的每个元素都是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+的至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+次多项式，可以写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(tI-A)
+=t^{n-1}B_0+t^{n-2}B_1+\cdots+B_{n-1}.
+</annotation></semantics></math></p>
+<p>将两边展开，比较同次幂的系数，得到一串矩阵等式：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>1</mn></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+B_0=I,\quad B_1-AB_0=a_1I,\quad B_2-AB_1=a_2I, \quad\ldots
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B_{n-1}-AB_{n-2}=a_{n-1}I,\qquad -AB_{n-1}=a_nI.
+</annotation></semantics></math></p>
+<p>最后，逐级消去
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">B_0,\ldots,B_{n-1}</annotation></semantics></math>（或者用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>…</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^n,A^{n-1},\ldots,I</annotation></semantics></math>
+加权相加产生望远镜消去），得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mi>I</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n+a_1A^{n-1}+\cdots+a_nI=0.}
+</annotation></semantics></math></p>
+<p>这个证明是严格的，并无数学问题；类似的伴随矩阵证法在现代线性代数教材与
+Higham 的介绍中都能找到。[6]</p>
+<h4 id="s-30">7.2.2
+难点不是运算，而是三个“为什么”</h4>
+<p><strong>为什么突然构造
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>？</strong>
+如果事先只知道结论，很容易把这个构造看作天外飞来。其实我们是为了寻找高次幂间的关系，才需要一个带变量的多项式恒等式。</p>
+<p><strong>为什么又引入伴随矩阵和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>？</strong>
+教科书常先写出这两个对象，再让读者进行系数比较；但未解释：伴随矩阵之所以重要，是因为它提供了桥梁，使<strong>标量行列式</strong>与包含
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的<strong>矩阵多项式</strong>出现在同一个恒等式中。</p>
+<p><strong>为什么比较系数之后要“望远镜相消”？</strong>
+这一步对第一次看到的人像技巧。若先把“求得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+的低次幂表达式”作为目标，这个消去就会变成自然的递推求解。</p>
+<p>特别警惕一个常见的伪证明：由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>，直接“令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">t=A</annotation></semantics></math>”，写出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det(AI-A)=0</annotation></semantics></math>。这是不合法的：原来的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+是标量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+的定义是<strong>多项式作用于矩阵</strong>，不是将矩阵塞进一个原本定义在标量环上的行列式。真正的证明必须有额外的论证。[6]</p>
+<h3 id="s-31">7.3
+待定系数法：从二阶到三阶，寻找一般猜想</h3>
+<p>这里保留原来从目标出发，利用待定系数法逐步发现迹、行列式以及三阶主子式关系的完整计算。正文另增加了独立求解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=aA+bI</annotation></semantics></math>
+的超定方程实验。</p>
+<h4 id="s-32">7.3.1 目标：把高次幂降下来</h4>
+<p>假定矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+已知，我们想求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>100</mn></msup><annotation encoding="application/x-tex">A^{100}</annotation></semantics></math>。逐次相乘当然可以，但能否找到一个“小小的代数规则”，让所有高次幂都化成低次幂？</p>
+<p><strong>先写待解目标，而不是先发明一个辅助符号：</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n=c_{n-1}A^{n-1}+c_{n-2}A^{n-2}+\cdots+c_1A+c_0I.}
+</annotation></semantics></math></p>
+<p>这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">c_0,\ldots,c_{n-1}</annotation></semantics></math>
+<strong>先都是待定系数</strong>。我们不知道它们是否存在，更不知道如何计算。这正是要解决的问题。</p>
+<h4 id="s-33">7.3.2 二阶：待定系数真的能算出来</h4>
+<p>再次取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix},\quad
+A^2=\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>假定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi><mi>A</mi><mo>+</mo><mi>y</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=xA+yI</annotation></semantics></math>，即</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}
+=x\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}
++y\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>只看非对角元素：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">10=2x</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">15=3x</annotation></semantics></math>，两者都给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=5</annotation></semantics></math>。再看左上角：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>=</mo><mn>5</mn><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">7=5+y</annotation></semantics></math>，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math>。右下角也吻合。</p>
+<p>于是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=5A+2I</annotation></semantics></math>。此时可问：<strong>5
+和 2 是碰巧出现，还是由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的某种结构决定？</strong></p>
+<h4 id="s-34">7.3.3 二阶一般矩阵：规律浮现</h4>
+<p>将数值矩阵改成一般的</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>直接计算可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2=(a+d)A-(ad-bc)I
+=\operatorname{tr}(A)A-\det(A)I.}
+</annotation></semantics></math></p>
+<p>原来，待定系数不是随意的！一个是<strong>迹</strong>，另一个是<strong>行列式</strong>。也就是说，高次幂关系与矩阵中天然存在的标量不变量相连。</p>
+<h4 id="s-35">7.3.4
+三阶：检验猜想，而不是跳到定义</h4>
+<p>对我们后来讨论的三阶矩阵</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>16</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;9&amp;16\end{pmatrix},
+</annotation></semantics></math></p>
+<p>计算得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}(A)=22</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">\det(A)=-15</annotation></semantics></math>、二阶主子式之和为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>，并且</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>22</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>A</mi><mo>−</mo><mn>15</mn><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=22A^2-18A-15I.}
+</annotation></semantics></math></p>
+<p>这次
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>A</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2,A,I</annotation></semantics></math>
+就表达出来了。于是自然产生一个猜想：<strong>任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶方阵，是否都可以把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+化成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I,A,\ldots,A^{n-1}</annotation></semantics></math>
+的线性组合？</strong></p>
+<p>但不能把“两个例子成立”当成一般证明。还有一个真正的困难：矩阵空间是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+维，单凭线性相关性只能简单地保证不晚于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+次出现关系，<strong>无法解释为什么
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次就够</strong>。我们需要一个能制造“恰好
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次”关系的构造。</p>
+<h3 id="s-36">7.4
+伴随矩阵与刺激—响应：三阶完整演算及一般 n 阶细节</h3>
+<p>本节保留原讲义中每一步系数比较和递推过程的细节，首次通读正文时可以跳过。</p>
+<h4 id="s-37">7.4.1
+先看三阶：系数自己给出降次关系</h4>
+<p>对于三阶矩阵，把行列式<strong>左边</strong>写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>ε</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)I
+=(\varepsilon^3+d_1\varepsilon^2+d_2\varepsilon+d_3)I.
+</annotation></semantics></math></p>
+<p>由于伴随矩阵由二阶子式构成，它是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+的二次矩阵多项式。现在<strong>才</strong>引入待定矩阵系数：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><mi>ε</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^2I+\varepsilon B_1+B_2.
+</annotation></semantics></math></p>
+<p>把它代入前面的恒等式，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>ε</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><mi>ε</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+(\varepsilon^3+d_1\varepsilon^2+d_2\varepsilon+d_3)I
+=(A+\varepsilon I)(\varepsilon^2I+\varepsilon B_1+B_2)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><msup><mi>ε</mi><mn>3</mn></msup><mi>I</mi><mo>+</mo><msup><mi>ε</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><msub><mi>B</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ε</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>A</mi><msub><mi>B</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)I=\varepsilon^3I+\varepsilon^2(A+B_1)+\varepsilon(AB_1+B_2)+AB_2.
+</annotation></semantics></math></p>
+<p>逐次比较系数：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+B_1=d_1I-A,\qquad B_2=d_2I-AB_1=A^2-d_1A+d_2I,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+AB_2=d_3I.
+</annotation></semantics></math></p>
+<p>最后一行代回
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mn>2</mn></msub><annotation encoding="application/x-tex">B_2</annotation></semantics></math>，便得到<strong>目标就在左边</strong>的高次幂关系：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=d_1A^2-d_2A+d_3I.}
+</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_1=\operatorname{tr}(A)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>2</mn></msub><annotation encoding="application/x-tex">d_2</annotation></semantics></math>
+为二阶主子式之和，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>3</mn></msub><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_3=\det(A)</annotation></semantics></math>。对本例，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>22</mn><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><mn>18</mn><mo>,</mo><msub><mi>d</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">d_1=22,d_2=18,d_3=-15</annotation></semantics></math>，所以直接回到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>22</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>A</mi><mo>−</mo><mn>15</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=22A^2-18A-15I</annotation></semantics></math>。</p>
+<h4 id="s-38">7.4.2 推广到任意 n 阶</h4>
+<p>记</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mi>n</mi></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\varepsilon)=\det(A+\varepsilon I)
+=\varepsilon^n+d_1\varepsilon^{n-1}+\cdots+d_n.}
+</annotation></semantics></math></p>
+<p>伴随矩阵的最高次数是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>，因而可以写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^{n-1}B_0+\varepsilon^{n-2}B_1+\cdots+B_{n-1},\qquad B_0=I.
+</annotation></semantics></math></p>
+<p><strong>注意顺序</strong>：先研究
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\varepsilon)</annotation></semantics></math>，再因为右边需要匹配
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次多项式而展开
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>，不是突然“设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>”。</p>
+<p>将其代入</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\varepsilon)I=(A+\varepsilon I)\operatorname{adj}(A+\varepsilon I)}
+</annotation></semantics></math></p>
+<p>并比较
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+的各次幂，得到递推关系</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{B_k=d_kI-AB_{k-1}\quad (1\le k\le n-1),\qquad AB_{n-1}=d_nI.}
+</annotation></semantics></math></p>
+<p>从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">B_0=I</annotation></semantics></math>
+递推，可以逐项得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+B_1=d_1I-A,\qquad B_2=A^2-d_1A+d_2I,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><msup><mi>A</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+B_3=-A^3+d_1A^2-d_2A+d_3I,\quad\ldots
+</annotation></semantics></math></p>
+<p>最后代入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">AB_{n-1}=d_nI</annotation></semantics></math>，便得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n=d_1A^{n-1}-d_2A^{n-2}+\cdots+(-1)^{n-1}d_nI.}
+</annotation></semantics></math></p>
+<p>另一方面，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>−</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">t=-\varepsilon</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(t)=\det(tI-A)
+=t^n-d_1t^{n-1}+d_2t^{n-2}-\cdots+(-1)^nd_n.
+</annotation></semantics></math></p>
+<p>于是上式恰好等价于</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p><strong>这里没有把矩阵代入一个标量行列式。</strong> 我们只对标量参数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+建立了<strong>对一切
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+都成立</strong>的矩阵多项式恒等式，再通过比较系数推导出纯粹的矩阵等式。证明至此完成。</p>
+<h4 id="s-39">7.4.3
+从结果回头看：每个“奇妙构造”都能解释</h4>
+<p><strong>（1）研究
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+与低次幂。</strong>
+为什么要证这个定理？因为我们的目标是压缩所有高次矩阵幂，使计算能够降次。</p>
+<p><strong>（2）引入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>。</strong>
+为什么要增加一个变量？因为一条刺激—响应曲线，会生成可以逐项比较的多项式系数。</p>
+<p><strong>（3）研究
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(A+\varepsilon I)</annotation></semantics></math>。</strong>
+为什么偏偏研究行列式？因为它天然是一个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+次标量多项式，提供需要寻找的候选系数。</p>
+<p><strong>（4）引入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>adj</mo><annotation encoding="application/x-tex">\operatorname{adj}</annotation></semantics></math>。</strong>
+伴随矩阵从哪里来？因为它将左边的标量行列式变成可以比较的矩阵恒等式。</p>
+<p><strong>（5）展开
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>。</strong>
+为什么突然设这些矩阵？因为伴随矩阵至多是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+次多项式，必然可以逐次展开系数。</p>
+<p><strong>（6）比较系数。</strong> 为什么会产生结论？因为恒等式对每个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+都成立，因而各次幂系数相等；递推恰好导出目标。</p>
+<h3 id="s-40">7.5
+特征向量证明：三阶随机扰动、连续性和缺陷矩阵</h3>
+<p>本节提供正文第二条证法略去的全部计算，特别区分“特征值连续”与“特征向量基连续”这两个概念。</p>
+<h4 id="s-41">7.5.1
+最朴素的发现：对特征向量，矩阵 A 就像标量 λ</h4>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>
+是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的一个特征向量，满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Ax=\lambda x.
+</annotation></semantics></math></p>
+<p>那么，继续作用一次、两次、三次：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+A^2x=A(Ax)=A(\lambda x)=\lambda^2x,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>…</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mi>k</mi></msup><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi>k</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^3x=\lambda^3x,\qquad\ldots,\qquad A^kx=\lambda^kx.
+</annotation></semantics></math></p>
+<p>所以，对任意多项式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>t</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mi>m</mi></msub><msup><mi>t</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">g(t)=c_0+c_1t+\cdots+c_mt^m</annotation></semantics></math>，都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{g(A)x=g(\lambda)x.}
+</annotation></semantics></math></p>
+<p>这就是关键直觉：<strong>沿着一个特征向量的方向，矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的作用与标量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+的作用没有区别。</strong></p>
+<p>现在取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">g=p_A</annotation></semantics></math>，也就是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的特征多项式。由于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(\lambda)=\det(\lambda I-A)=0</annotation></semantics></math>，立刻得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)x=p_A(\lambda)x=0.}
+</annotation></semantics></math></p>
+<p><strong>发现到此为止，还没有证明对整个矩阵都成立。</strong> 它只说明
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+消去了这个特征向量。</p>
+<h4 id="s-42">7.5.2 如果有 n
+个线性无关的特征向量，证明就完成了</h4>
+<p>假设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_n</annotation></semantics></math>
+是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个<strong>线性无关</strong>的特征向量，构成整个空间的一组基。对每个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>，都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(A)x_i=p_A(\lambda_i)x_i=0.
+</annotation></semantics></math></p>
+<p>于是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+对一组基的作用全部为零，只能是零矩阵：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p>这里甚至不需要特征值互不相同：只要存在完整的特征向量基（即
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+可对角化），结论就成立。</p>
+<p><strong>真正的证明障碍</strong>随之出现：如果
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+没有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个线性无关的特征向量呢？</p>
+<h4 id="s-43">7.5.3
+一个可以亲手计算的三阶例子：A+ε B</h4>
+<p>使用指定的矩阵</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}
+1&amp;2&amp;0\\3&amp;4&amp;0\\0&amp;0&amp;0
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>先不要急着扰动。它的特征多项式是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(t)=\det(tI-A)=t(t^2-5t-2).
+</annotation></semantics></math></p>
+<p>所以三个特征值为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>−</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mi>−</mi><mn>0.372281</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>3</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mn>5.372281</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lambda_1=(5-\sqrt{33})/2\approx-0.372281,\quad
+\lambda_2=0,\quad
+\lambda_3=(5+\sqrt{33})/2\approx5.372281.}
+</annotation></semantics></math></p>
+<p><strong>必须指出：本例的三个特征值本来就互不相同，因此 A
+已经有三个线性无关的特征向量。</strong>
+它适合用于观察“扰动—响应—极限”，而不是证明“原来缺少特征向量”。真正有缺陷的例子留在
+6.7 节。</p>
+<p>现在固定一组<strong>随机选取的、含非对角元素的矩阵</strong>作为扰动方向（为了结果可重复，后续
+ε 全程使用同一个 B）：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{B=\begin{pmatrix}0&amp;0&amp;2\\-2&amp;-1&amp;0\\2&amp;2&amp;-2\end{pmatrix}.}
+</annotation></semantics></math></p>
+<p>于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>−</mo><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mo>−</mo><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=A+\varepsilon B=
+\begin{pmatrix}
+1&amp;2&amp;2\varepsilon\\
+3-2\varepsilon&amp;4-\varepsilon&amp;0\\
+2\varepsilon&amp;2\varepsilon&amp;-2\varepsilon
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>为了避免仅凭图形猜测，直接展开特征多项式（这里的 λ 是待求特征值，ε
+是外部可调的扰动幅度）：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>+</mo><mn>3</mn><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(\lambda)
+=\lambda^3+(-5+3\varepsilon)\lambda^2+c(\varepsilon)\lambda+d(\varepsilon),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>−</mo><mn>7</mn><mi>ε</mi><mo>−</mo><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>4</mn><mi>ε</mi><mo>+</mo><mn>10</mn><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>ε</mi><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(\varepsilon)=-2-7\varepsilon-2\varepsilon^2,
+\qquad d(\varepsilon)=-4\varepsilon+10\varepsilon^2+4\varepsilon^3.
+</annotation></semantics></math></p>
+<h5 id="s-44">7.5.3.1 依次把扰动从 1 缩小到
+0.1、0.01</h5>
+<p>按从小到大排序，特征值的数值结果分别是：</p>
+<ul>
+<li><strong>ε = 1</strong>：−2.926461，0.835223，4.091238。</li>
+<li><strong>ε = 0.1</strong>：−0.383106，−0.147708，5.230814。</li>
+<li><strong>ε = 0.01</strong>：−0.367972，−0.019780，5.357752。</li>
+<li><strong>ε = 0（原矩阵）</strong>：−0.372281，0，5.372281。</li>
+</ul>
+<figure>
+<img src="assets/cayley_eigenvalue_trajectory.png" alt="三阶矩阵沿一个固定随机方向扰动时三个特征值的连续变化。图上标注了 ε=0.01、0.1、1 的计算点。">
+<figcaption aria-hidden="true">三阶矩阵沿一个固定随机方向扰动时三个特征值的连续变化。图上标注了
+ε=0.01、0.1、1 的计算点。</figcaption>
+</figure>
+<p><strong>观察</strong>：ε
+越小，三个特征值越接近原矩阵的三个特征值；中间特征值趋于
+0。数值过程中的特征值不要求单调趋近，甚至会向相反方向移动；关键是整体连续。</p>
+<p>还可以观察与原来零特征值相联系的一个<strong>归一化特征向量</strong>（取第三个坐标为正，以下数值保留三位小数）：</p>
+<p>对应于原矩阵零特征值的那支特征值，取第三坐标为正，得到：</p>
+<ul>
+<li><strong>ε =
+1</strong>：λ≈0.835223，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.858</mn><mo>,</mo><mi>−</mi><mn>0.396</mn><mo>,</mo><mn>0.326</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.858,-0.396,0.326)^T</annotation></semantics></math>。</li>
+<li><strong>ε =
+0.1</strong>：λ≈−0.147708，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.590</mn><mo>,</mo><mi>−</mi><mn>0.408</mn><mo>,</mo><mn>0.696</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.590,-0.408,0.696)^T</annotation></semantics></math>。</li>
+<li><strong>ε =
+0.01</strong>：λ≈−0.019780，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.043</mn><mo>,</mo><mi>−</mi><mn>0.032</mn><mo>,</mo><mn>0.999</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.043,-0.032,0.999)^T</annotation></semantics></math>。</li>
+<li><strong>ε =
+0</strong>：λ=0，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_0=(0,0,1)^T</annotation></semantics></math>。</li>
+</ul>
+<p>可以看到，在<strong>本例的简单特征值</strong>附近，适当选择符号后，特征向量也随
+ε→0 趋近
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><annotation encoding="application/x-tex">(0,0,1)^T</annotation></semantics></math>。但切记：<strong>这一现象不能直接推广到重特征值或不可对角化矩阵。</strong></p>
+<h5 id="s-45">7.5.3.2 从数值观察返回定理</h5>
+<p>对这三种非零 ε，由于三个特征值互不相同，6.2
+节的<strong>特征向量基证明</strong>已经足以得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)=0.
+</annotation></semantics></math></p>
+<p>在 ε→0
+时，<strong>矩阵元素、行列式展开的系数以及矩阵多项式运算都连续</strong>，于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>A</mi><mn>3</mn></msup><mo>−</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>A</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lim_{\varepsilon\to0}p_{A_\varepsilon}(A_\varepsilon)
+=p_A(A)=A^3-5A^2-2A=0.}
+</annotation></semantics></math></p>
+<p>为了把结论落实到矩阵元素上，直接算出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^2=\begin{pmatrix}7&amp;10&amp;0\\15&amp;22&amp;0\\0&amp;0&amp;0\end{pmatrix},\qquad
+A^3=\begin{pmatrix}37&amp;54&amp;0\\81&amp;118&amp;0\\0&amp;0&amp;0\end{pmatrix}
+=5A^2+2A.
+</annotation></semantics></math></p>
+<p>这就是一次完整的<strong>发现—验证</strong>：先观察在若干非零 ε
+下成立的等式，再思考为什么可以把 ε
+缩到零；但若想处理所有矩阵，仍须回答：<strong>怎样保证附近确实存在具有完整特征向量基的矩阵？</strong></p>
+<h4 id="s-46">7.5.4
+一个容易想到、但无效的刺激：A+ε I</h4>
+<p>直觉上可以给
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+加一点扰动。不过，对于当前的障碍，<strong>扰动方向
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+不起作用</strong>。因为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(A+\varepsilon I)x=(\lambda+\varepsilon)x
+\quad\Longleftrightarrow\quad Ax=\lambda x.
+</annotation></semantics></math></p>
+<p>因此，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+只是把每个特征值整体平移
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>，<strong>完全不改变特征向量空间及特征值的重数结构</strong>。</p>
+<p>例如</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mi>ε</mi><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_0=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\qquad
+A_0+\varepsilon I=\begin{pmatrix}1+\varepsilon&amp;1\\0&amp;1+\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>无论
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+多小、多大，这两个矩阵都只有一个线性无关的特征向量。<strong>所以“加一点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">\varepsilon I</annotation></semantics></math>
+就能补足特征向量”是错误的。</strong></p>
+<p>这不是说
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+方向没有用：第五节的<strong>伴随矩阵—系数比较证明</strong>恰好很适合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>。只是我们现在要解决的新障碍是“缺少完整的特征向量基”，需要改变刺激方向。</p>
+<h4 id="s-47">7.5.5
+有效的刺激：选一个一般方向 B，让特征值分离</h4>
+<p>改成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>→</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A_\varepsilon=A+\varepsilon B,\qquad \varepsilon\to0.}
+</annotation></semantics></math></p>
+<p>我们的目标是选取<strong>固定</strong>的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>，使得所有充分小的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>
+下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+都有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个互不相同的特征值，因此有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个线性无关的特征向量。</p>
+<p>先看刚才的二阶例子。这回不选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>，而选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\operatorname{diag}(0,1)</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=\begin{pmatrix}1&amp;1\\0&amp;1+\varepsilon\end{pmatrix},
+\qquad \lambda_1(\varepsilon)=1,\quad
+\lambda_2(\varepsilon)=1+\varepsilon.
+</annotation></semantics></math></p>
+<p>只要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>，两个特征值不同，因而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+可对角化。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p><strong>一般
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶的补充小证明（在复数域上）</strong>：任何复方阵都可以通过相似变换化为上三角矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>P</mi><mi>T</mi><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A=PTP^{-1}</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+可逆、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+为上三角矩阵。这一点可由归纳法看出：先选一个特征向量作为基的第一个向量，再对剩余的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n-1)</annotation></semantics></math>
+维块重复此过程。令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mi>P</mi><mi>D</mi><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\operatorname{diag}(1,2,\ldots,n),\qquad B=PDP^{-1}.
+</annotation></semantics></math></p>
+<p>于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>+</mo><mi>ε</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>+</mo><mi>i</mi><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=P(T+\varepsilon D)P^{-1},
+\qquad\lambda_i(\varepsilon)=t_{ii}+i\varepsilon.
+</annotation></semantics></math></p>
+<p>对于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>，当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{ii}=t_{jj}</annotation></semantics></math>
+时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>λ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda_i(\varepsilon)\ne\lambda_j(\varepsilon)</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>）；当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>≠</mo><msub><mi>t</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{ii}\ne t_{jj}</annotation></semantics></math>
+时，由于原来的差非零，充分小的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+也不会让两者相等。因此，<strong>所有充分小的非零实数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+都能使这些特征值两两不同</strong>。这便严格说明了：我们确实能把任意矩阵逼近为可对角化矩阵。</p>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+为实矩阵，以上证明允许暂时在复数域中工作；最后得到的矩阵恒等式对原实矩阵当然同样成立。</p>
+<h4 id="s-48">7.5.6
+为什么特征值连续？取极限真正需要什么？</h4>
+<p>对每个充分小的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>，我们已经证明：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p>把特征多项式写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup><mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(t)=t^n+c_{n-1}(\varepsilon)t^{n-1}
++\cdots+c_0(\varepsilon).
+</annotation></semantics></math></p>
+<p><strong>每个系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_k(\varepsilon)</annotation></semantics></math>
+都是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+的元素的多项式</strong>，所以当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>
+时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>A</mi><mi>ε</mi><mi>j</mi></msubsup><mo>→</mo><msup><mi>A</mi><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_k(\varepsilon)\longrightarrow c_k(0),\qquad
+A_\varepsilon^j\longrightarrow A^j.
+</annotation></semantics></math></p>
+<p>因此可以逐项取极限：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mn>0</mn><mo>=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+0=\lim_{\varepsilon\to0}p_{A_\varepsilon}(A_\varepsilon)
+=p_A(A).
+}
+</annotation></semantics></math></p>
+<p><strong>证明完成。</strong>
+这是一个重要的教学区别：我们根本不必证明“扰动后的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个特征向量趋于原矩阵的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个线性无关特征向量”。后一句在不可对角化矩阵处通常不成立。</p>
+<p>至于你提出的<strong>特征值连续性</strong>，在上面的上三角构造中甚至可以直接看见：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>+</mo><mi>i</mi><mi>ε</mi><mo>→</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>→</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lambda_i(\varepsilon)=t_{ii}+i\varepsilon
+\longrightarrow t_{ii}\quad(\varepsilon\to0).}
+</annotation></semantics></math></p>
+<p>这里的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">t_{ii}</annotation></semantics></math>
+正是原矩阵的特征值（按代数重数计）。对更一般的连续矩阵扰动，特征值作为<strong>无序的、带重数的整体</strong>也连续变化；但单个特征向量的选择与完整特征向量基不一定连续。</p>
+<h4 id="s-49">7.5.7
+一个反例：特征值连续，特征向量却可能合并</h4>
+<p>继续看</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=\begin{pmatrix}1&amp;1\\0&amp;1+\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>，可以选取两个不同特征值的特征向量：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x_1(\varepsilon)=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad x_2(\varepsilon)=\begin{pmatrix}1\\\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>但当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>
+时，<strong>两个向量都趋于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><annotation encoding="application/x-tex">(1,0)^T</annotation></semantics></math></strong>，失去线性无关性。此时原矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+确实只有一个特征向量方向。</p>
+<p>反过来，特征多项式与矩阵乘法的极限毫无困难：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)
+=(A_\varepsilon-I)(A_\varepsilon-(1+\varepsilon)I)=0,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇓</mo><mspace width="0.222em"></mspace><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+\Downarrow\ \varepsilon\to0
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{(A_0-I)^2=0.}
+</annotation></semantics></math></p>
+<p>这就把一个<strong>不可对角化矩阵</strong>的 Cayley–Hamilton
+定理，从附近的可对角化矩阵上顺利传递了回来。</p>
+<h4 id="s-50">7.5.8 两种扰动，各解决一种障碍</h4>
+<ul>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math></strong>：把固定矩阵变成一条行列式响应曲线；利用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mi>X</mi><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(X)I=X\operatorname{adj}(X)</annotation></semantics></math>，通过比较系数建立矩阵多项式恒等式。</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon B</annotation></semantics></math>（精心选择
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>）</strong>：把缺少特征向量基的矩阵逼近为有完整特征向量基的矩阵；通过多项式系数与矩阵乘法的连续性取极限。</li>
+</ul>
+<p><strong>两条路线殊途同归，却揭示了同一个方法论：不是“为了扰动而扰动”，而是明确当前的证明障碍，然后选择恰好能克服它的刺激方向。</strong></p>
+<h3 id="s-51">7.6 从 Cayley–Hamilton
+到最小多项式</h3>
+<p>定理为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶方阵给出了统一的降次上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，但<strong>并不保证
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+是最小可能次数</strong>。例如</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}-1&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}
+</annotation></semantics></math></p>
+<p>满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A^3=A</annotation></semantics></math>，却不能把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>。这里的最小多项式是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">m_A(t)=t(t-1)(t+1)=t^3-t</annotation></semantics></math>。对更一般矩阵，满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_A(A)=0</annotation></semantics></math>
+的最低次数首一多项式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>A</mi></msub><annotation encoding="application/x-tex">m_A</annotation></semantics></math>
+就是<strong>最小多项式</strong>，它的次数给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">I,A,\ldots</annotation></semantics></math>
+所需的最少个数。</p>
+<p>这个概念接续正文的两层含义：既要问高次幂落在哪个低维空间，也要问<strong>这个空间是否还可以更小</strong>。</p>
+<h3 id="s-52">7.7
+从整数幂到负幂、分数幂：二维平面中的两支轨迹</h3>
+<p>这是正文“两层含义”的进一步延伸：允许负整数或分数幂后，哪些点能够出现？是否会把整个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+平面填满？</p>
+<h4 id="s-53">7.7.1
+负整数次幂：仍然在这个二维平面里</h4>
+<p>因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det(A)=-2\ne0</annotation></semantics></math>，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+可逆。把上式乘以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math>，立刻得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>A</mi><mo>−</mo><mfrac displaystyle="false"><mn>5</mn><mn>2</mn></mfrac><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^{-1}=\tfrac12A-\tfrac52I.}
+</annotation></semantics></math></p>
+<p>再乘以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math>，所有负整数幂也能写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>。所以“整数幂形成的离散点集”可以向负方向继续延伸。</p>
+<h4 id="s-54">7.7.2
+分数次幂：有些存在，有些不存在</h4>
+<p>矩阵平方根是一个很自然的试探：能否找到实矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>，使
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">X^2=A</annotation></semantics></math>？答案是不能，因为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(X^2)=\det(X)^2\ge0,\qquad \det(A)=-2&lt;0.
+</annotation></semantics></math></p>
+<p>但立方根存在。原矩阵具有两个不同的实特征值</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt></mrow><mn>2</mn></mfrac><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><msqrt><mn>33</mn></msqrt></mrow><mn>2</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lambda_1=\frac{5+\sqrt{33}}2&gt;0,\qquad
+\lambda_2=\frac{5-\sqrt{33}}2&lt;0.
+</annotation></semantics></math></p>
+<p>沿两个特征向量的方向，分别取实立方根，就得到一个实矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">A^{1/3}</annotation></semantics></math>。更一般地：<strong>对于约成最简分数的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">t=p/q</annotation></semantics></math>，若分母
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+是奇数，可用实数有理幂构造
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>t</mi></msup><annotation encoding="application/x-tex">A^t</annotation></semantics></math>；若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+是偶数，本例不存在实矩阵的相应偶次根。</strong></p>
+<p>而且，由于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的两个特征值不同，这些按特征值定义的有理数幂依旧写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>t</mi></msup><mo>=</mo><msub><mi>a</mi><mi>t</mi></msub><mi>A</mi><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^t=a_tA+b_tI.
+</annotation></semantics></math></p>
+<h4 id="s-55">7.7.3
+在二维系数平面里，点变成两条曲线</h4>
+<p>仍然以横轴
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+表示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+的系数、纵轴
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+表示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的系数。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>t</mi></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^t=aA+bI</annotation></semantics></math>
+时，在两个特征向量方向上分别有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><msubsup><mi>λ</mi><mn>1</mn><mi>t</mi></msubsup></mrow><annotation encoding="application/x-tex">
+a\lambda_1+b=\lambda_1^t
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">
+a\lambda_2+b=(-1)^p|\lambda_2|^t
+</annotation></semantics></math></p>
+<p>这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">t=p/q</annotation></semantics></math>
+已经约为最简分数，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+为奇数。若分子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+为偶数，第二行右侧为正；若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+为奇数，第二行右侧为负。因此，有理数幂所对应的点落在<strong>两条不同分支</strong>上。</p>
+<figure>
+<img src="assets/cayley_fractional_powers_two_branches.png" style="width:94.0%" alt="允许的有理数幂在 \operatorname{span}\{I,A\} 中形成两条分支；实线表示各分支的连续闭包，离散点表示特定的整数或分数幂。">
+<figcaption aria-hidden="true">允许的有理数幂在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\operatorname{span}\{I,A\}</annotation></semantics></math>
+中形成两条分支；实线表示各分支的连续闭包，离散点表示特定的整数或分数幂。</figcaption>
+</figure>
+<p>还可以得到一个精确的几何约束。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=a\lambda_1+b&gt;0</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>α</mi></msup></mrow><annotation encoding="application/x-tex">
+\left|a\lambda_2+b\right|=\left(a\lambda_1+b\right)^\alpha
+</annotation></semantics></math></p>
+<p>其中</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mrow><mo>ln</mo><msub><mi>λ</mi><mn>1</mn></msub></mrow></mfrac><mo>≈</mo><mi>−</mi><mn>0.58772</mn></mrow><annotation encoding="application/x-tex">
+\alpha=\frac{\ln|\lambda_2|}{\ln\lambda_1}\approx-0.58772
+</annotation></semantics></math></p>
+<p>所以，<strong>允许的分数幂仍然不能覆盖整个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+平面</strong>；它们只落在两条曲线上。图中的两条连续曲线是相关有理数幂点集的<strong>闭包</strong>，并不意味着对所有实数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+都存在自然定义的实矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>t</mi></msup><annotation encoding="application/x-tex">A^t</annotation></semantics></math>。</p>
+<p>例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>+</mo><mn>3</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2A+3I</annotation></semantics></math>
+就在这个二维平面内，却不满足上面的曲线关系，因而不是这里定义的任何有理数次幂。</p>
+<h4 id="s-56">7.7.4
+另一个意外现象：幂次趋于零，极限未必都是 I</h4>
+<p>分别考虑两列指数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>→</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>→</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_k=\frac{2}{2k+1}\to0,
+\qquad
+s_k=\frac{1}{2k+1}\to0.
+</annotation></semantics></math></p>
+<p>对前一列，负特征值取幂后为正，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>k</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>A</mi><msub><mi>t</mi><mi>k</mi></msub></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{k\to\infty}A^{t_k}=I.
+</annotation></semantics></math></p>
+<p>而对后一列，负特征值取幂后始终为负，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>lim</mo><mrow><mi>k</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>A</mi><msub><mi>s</mi><mi>k</mi></msub></msup><mo>=</mo><mi>S</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>A</mi><mo>−</mo><mn>5</mn><mi>I</mi></mrow><msqrt><mn>33</mn></msqrt></mfrac><mo>≠</mo><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lim_{k\to\infty}A^{s_k}
+=S=\frac{2A-5I}{\sqrt{33}}\ne I,
+\qquad S^2=I.}
+</annotation></semantics></math></p>
+<p>两列指数都趋于零，却沿着不同分支趋于不同矩阵。这说明：对包含负特征值的本例，不能把这些实有理数幂无歧义地拼成一条在全部实数指数上连续、并满足通常指数乘法律的实矩阵幂轨迹。</p>
+<p><strong>扩展思考：</strong> Cayley–Hamilton
+定理首先把矩阵幂限制在低维线性空间内；进一步允许负数与分数幂后，我们又在这个空间内看见了更低维的几何轨迹及其分支结构。于是，原来的两个问题可以再往前推进一步：<strong>不仅要问“哪些矩阵能表示成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>”，还要问“这些组合中哪些真正是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的幂，以及它们在平面上形成什么轨迹”？</strong></p>
+<p><em>说明：本附录讨论的是这一具体实矩阵，并采用实有理幂的特征值定义；更一般的矩阵分数幂、复数幂、多值对数和矩阵函数属于已有的矩阵函数理论。</em></p>
+<h2 id="s-57">8. 参考文献与史料入口</h2>
+<p>[1] Arthur Cayley, “A Memoir on the Theory of Matrices,”
+<em>Philosophical Transactions of the Royal Society of London</em>,
+<strong>148</strong> (1858),
+17–37；相关内容见首两页、pp. 23–24。原始扫描（公版）：<a href="https://commons.wikimedia.org/wiki/File:A_Memoir_on_the_Theory_of_Matrices_(IA_jstor-108649).pdf" class="uri">https://commons.wikimedia.org/wiki/File:A_Memoir_on_the_Theory_of_Matrices_(IA_jstor-108649).pdf</a>；DOI:
+<a href="https://doi.org/10.1098/rstl.1858.0002" class="uri">https://doi.org/10.1098/rstl.1858.0002</a>。</p>
+<p>[2] Karen Hunger Parshall, <em>James Joseph Sylvester: Life and Work
+in Letters</em>, Oxford University Press, 1998，特别是 p. 96（1857 年 11
+月 19 日 Cayley 信件）。书目信息：<a href="https://academic.oup.com/book/54973" class="uri">https://academic.oup.com/book/54973</a>。</p>
+<p>[3] MacTutor History of Mathematics, “Matrices and determinants,” <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/" class="uri">https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/</a>。</p>
+<p>[4] Jindřich Bečvář, <em>Z historie lineární algebry</em>, 第 IV
+章，2007，p. 147（转引 Parshall 书中信件的英文摘录及公式）：<a href="https://dml.cz/bitstream/handle/10338.dmlcz/400927/DejinyMat_35-2007-1_8.pdf" class="uri">https://dml.cz/bitstream/handle/10338.dmlcz/400927/DejinyMat_35-2007-1_8.pdf</a>。</p>
+<p>[5] Tony Crilly, “Cayley’s anticipation of a generalised
+Cayley-Hamilton theorem,” <em>Historia Mathematica</em>
+<strong>5</strong> (1978), 211–219. DOI: <a href="https://doi.org/10.1016/0315-0860(78)90052-6" class="uri">https://doi.org/10.1016/0315-0860(78)90052-6</a>。</p>
+<p>[6] Nicholas J. Higham, “What Is the Cayley–Hamilton Theorem?”
+(2020)，含伴随矩阵证明、历史备注、应用及推广：<a href="https://nhigham.com/2020/11/03/what-is-the-cayley-hamilton-theorem/" class="uri">https://nhigham.com/2020/11/03/what-is-the-cayley-hamilton-theorem/</a>。</p>
+<hr>
+<p><em>说明：数值例子及一般
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+阶公式均作了独立代数核算；“我们的两条证明”是符合现代数学严格性的教学重构，而非声称历史上的
+Cayley 曾使用此处全部叙述与术语。</em></p>
+<details class="facsimile" id="original-pages"><summary>查看原讲义逐页版式（23 页）</summary><figure id="page-01"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-01.webp" alt="Cayley–Hamilton 定理可以这样想出来 第1页"><figcaption>原讲义 · 第 1 页</figcaption></figure><figure id="page-02"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-02.webp" alt="Cayley–Hamilton 定理可以这样想出来 第2页：0. 什么是 Cayley-Hamilton 定理？；0.1 它要回答什么问题？；0.2 从特殊情形到一般定理；0.3 咱们怎样重新发现它？"><figcaption>原讲义 · 第 2 页</figcaption></figure><figure id="page-03"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-03.webp" alt="Cayley–Hamilton 定理可以这样想出来 第3页：1. 矩阵的高次幂为什么会“降次”？；1.1 第一问：A² 能否用 A 和 I 表示？；1.2 第二问：A³、A⁴ 也能如此表示吗？"><figcaption>原讲义 · 第 3 页</figcaption></figure><figure id="page-04"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-04.webp" alt="Cayley–Hamilton 定理可以这样想出来 第4页：1.3 根源在哪里？先回到矩阵乘法的定义；1.4 什么是特征向量？先看几何图"><figcaption>原讲义 · 第 4 页</figcaption></figure><figure id="page-05"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-05.webp" alt="Cayley–Hamilton 定理可以这样想出来 第5页：1.5 特征值怎样求？定理究竟说什么？；2. Cayley 的研究动机：这是从哪里来的？；3. 像发现者那样试一试：待定系数法；3.1 不借助 A"><figcaption>原讲义 · 第 5 页</figcaption></figure><figure id="page-06"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-06.webp" alt="Cayley–Hamilton 定理可以这样想出来 第6页：3.2 换成一般二阶矩阵：结构开始显现；4. 两条证明：从障碍出发选择构造；4.1 教科书常见证法：正确，但构造显得突兀"><figcaption>原讲义 · 第 6 页</figcaption></figure><figure id="page-07"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-07.webp" alt="Cayley–Hamilton 定理可以这样想出来 第7页：4.2 我们的第一条证法：刺激—响应，把 det 放左边；4.3 第二条证法：从特征向量理解，再用一般扰动补足"><figcaption>原讲义 · 第 7 页</figcaption></figure><figure id="page-08"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-08.webp" alt="Cayley–Hamilton 定理可以这样想出来 第8页：5. 两个自然的进一步问题；5.1 第一层：所有二阶矩阵都能写成 a A+b I 吗？；5.2 第二层：所有 a A+b I 都是 A 的某个非负整数次幂吗？"><figcaption>原讲义 · 第 8 页</figcaption></figure><figure id="page-09"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-09.webp" alt="Cayley–Hamilton 定理可以这样想出来 第9页：6. 这节课真正希望学生带走什么？；7. 延伸阅读：保留原讲义的详细论证与实验；7.1 历史原始资料与 Cayley 的研究意图；7.1.1 回到 1857—1858 年的矩阵研究"><figcaption>原讲义 · 第 9 页</figcaption></figure><figure id="page-10"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-10.webp" alt="Cayley–Hamilton 定理可以这样想出来 第10页：7.1.2 1857 年 11 月 19 日：Cayley 给 Sylvester 的信；7.1.3 1858 年论文中到底证明了什么？"><figcaption>原讲义 · 第 10 页</figcaption></figure><figure id="page-11"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-11.webp" alt="Cayley–Hamilton 定理可以这样想出来 第11页：7.2 教科书的伴随矩阵证明：完整写出各步；7.2.1 经典的伴随矩阵证明（压缩版）；7.2.2 难点不是运算，而是三个“为什么”；7.3 待定系数法：从二阶到三阶，寻找一般猜想"><figcaption>原讲义 · 第 11 页</figcaption></figure><figure id="page-12"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-12.webp" alt="Cayley–Hamilton 定理可以这样想出来 第12页：7.3.1 目标：把高次幂降下来；7.3.2 二阶：待定系数真的能算出来；7.3.3 二阶一般矩阵：规律浮现；7.3.4 三阶：检验猜想，而不是跳到定义"><figcaption>原讲义 · 第 12 页</figcaption></figure><figure id="page-13"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-13.webp" alt="Cayley–Hamilton 定理可以这样想出来 第13页：7.4 伴随矩阵与刺激—响应：三阶完整演算及一般 n 阶细节；7.4.1 先看三阶：系数自己给出降次关系"><figcaption>原讲义 · 第 13 页</figcaption></figure><figure id="page-14"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-14.webp" alt="Cayley–Hamilton 定理可以这样想出来 第14页：7.4.2 推广到任意 n 阶；7.4.3 从结果回头看：每个“奇妙构造”都能解释"><figcaption>原讲义 · 第 14 页</figcaption></figure><figure id="page-15"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-15.webp" alt="Cayley–Hamilton 定理可以这样想出来 第15页：7.5 特征向量证明：三阶随机扰动、连续性和缺陷矩阵；7.5.1 最朴素的发现：对特征向量，矩阵 A 就像标量 λ；7.5.2 如果有 n 个线性无关的特征向量，证明就完成了"><figcaption>原讲义 · 第 15 页</figcaption></figure><figure id="page-16"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-16.webp" alt="Cayley–Hamilton 定理可以这样想出来 第16页：7.5.3 一个可以亲手计算的三阶例子：A+ε B；7.5.3.1 依次把扰动从 1 缩小到 0.1、0.01"><figcaption>原讲义 · 第 16 页</figcaption></figure><figure id="page-17"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-17.webp" alt="Cayley–Hamilton 定理可以这样想出来 第17页：7.5.3.2 从数值观察返回定理"><figcaption>原讲义 · 第 17 页</figcaption></figure><figure id="page-18"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-18.webp" alt="Cayley–Hamilton 定理可以这样想出来 第18页：7.5.4 一个容易想到、但无效的刺激：A+ε I；7.5.5 有效的刺激：选一个一般方向 B，让特征值分离"><figcaption>原讲义 · 第 18 页</figcaption></figure><figure id="page-19"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-19.webp" alt="Cayley–Hamilton 定理可以这样想出来 第19页：7.5.6 为什么特征值连续？取极限真正需要什么？；7.5.7 一个反例：特征值连续，特征向量却可能合并"><figcaption>原讲义 · 第 19 页</figcaption></figure><figure id="page-20"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-20.webp" alt="Cayley–Hamilton 定理可以这样想出来 第20页：7.5.8 两种扰动，各解决一种障碍；7.6 从 Cayley–Hamilton 到最小多项式；7.7 从整数幂到负幂、分数幂：二维平面中的两支轨迹；7.7.1 负整数次幂：仍然在这个二维平面里"><figcaption>原讲义 · 第 20 页</figcaption></figure><figure id="page-21"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-21.webp" alt="Cayley–Hamilton 定理可以这样想出来 第21页：7.7.2 分数次幂：有些存在，有些不存在；7.7.3 在二维系数平面里，点变成两条曲线"><figcaption>原讲义 · 第 21 页</figcaption></figure><figure id="page-22"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-22.webp" alt="Cayley–Hamilton 定理可以这样想出来 第22页：7.7.4 另一个意外现象：幂次趋于零，极限未必都是 I"><figcaption>原讲义 · 第 22 页</figcaption></figure><figure id="page-23"><img loading="lazy" width="1100" height="1556" src="assets/cayley-hamilton-page-23.webp" alt="Cayley–Hamilton 定理可以这样想出来 第23页：8. 参考文献与史料入口"><figcaption>原讲义 · 第 23 页</figcaption></figure></details></article></div><div class="series-nav"><a href="index.html">返回专栏</a><a href="finite-element.html">下一集：有限元方法可以这样想出来</a></div><script>document.getElementById("open-original").addEventListener("click",function(){document.getElementById("original-pages").open=true;});</script></main><footer>卜东波 · Trace2Discovery　<a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>

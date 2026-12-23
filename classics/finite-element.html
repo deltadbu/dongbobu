@@ -1,0 +1,400 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>有限元方法可以这样想出来｜卜东波</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/finite-element.html"><meta name="description" content="从一维微分方程的加权积分、分部积分出发，走向二维三角剖分与帽子函数，并联系广义导数和拉格朗日对偶。"><meta property="og:title" content="有限元方法可以这样想出来"><meta property="og:description" content="从一维微分方程的加权积分、分部积分出发，走向二维三角剖分与帽子函数，并联系广义导数和拉格朗日对偶。"><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/finite-element.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "有限元方法可以这样想出来", "description": "从一维微分方程的加权积分、分部积分出发，走向二维三角剖分与帽子函数，并联系广义导数和拉格朗日对偶。", "url": "https://deltadbu.github.io/dongbobu/classics/finite-element.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "卜东波", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../zh.html"><strong>卜东波 · Dongbo Bu</strong></a><nav aria-label="网站导航"><a href="../index.html">English home</a><a href="../zh.html">中文主页</a><a href="index.html">经典可以这样做出来</a></nav></header><main><div class="hero"><img src="assets/finite-element-cover.webp" alt="有限元方法可以这样想出来封面" width="420" height="595"><div><span class="eyebrow">经典可以这样想出来 · 第2集</span><h1>有限元方法可以这样想出来</h1><p>从一维微分方程的加权积分、分部积分出发，走向二维三角剖分与帽子函数，并联系广义导数和拉格朗日对偶。</p><p class="author">卜东波 · 教学推演，非历史实录</p><div class="link-row"><a class="download" href="finite-element.pdf" download>下载 PDF · 19 页</a><a href="#original-pages" id="open-original">原版逐页阅读</a></div></div></div><div class="reading"><aside class="toc" aria-label="章节目录"><strong>章节目录</strong><ul><li class=""><a href="#s-1">0. 什么是有限元方法？</a></li><li class=""><a href="#s-5">1. 有限元方法是怎样想到的？</a></li><li class=""><a href="#s-7">2. 怎样只看区间里的一小段？</a></li><li class=""><a href="#s-8">3. 求导的任务，可以交给谁？</a></li><li class=""><a href="#s-9">4. 从任意测试函数到一顶帽子</a></li><li class=""><a href="#s-12">5. 用两段直线，解一个二阶方程</a></li><li class=""><a href="#s-14">6. 两段都直，弯在何处？</a></li><li class=""><a href="#s-16">7. 三角剖分，究竟剖分什么？</a></li><li class=""><a href="#s-18">8. 正方形中心，应该升起多高？</a></li><li class=""><a href="#s-21">9. 把每个三角形再分成四个</a></li><li class=""><a href="#s-23">10. 一顶帽子管几个三角形？</a></li><li class=""><a href="#s-25">11. 一个三角面片由谁来表示？</a></li><li class=""><a href="#s-26">12. 不可导的函数，也能求导？</a></li><li class=""><a href="#s-28">13. 弯曲原来集中在折点和折边</a></li><li class=""><a href="#s-29">14. 线性规划中似曾相识的一步</a></li><li class=""><a href="#s-32">15. 转置矩阵与分部积分</a></li><li class=""><a href="#s-34">16. 微分方程也有 Lagrangian</a></li><li class=""><a href="#s-36">17. 殊途何处汇合？</a></li></ul></aside><article class="article-body"><h2 id="s-1">0. 什么是有限元方法？</h2>
+<h3 id="s-2">0.1 它要解决什么问题？</h3>
+<p>一座大坝在水压下如何变形？一块金属板加热后，各处温度如何分布？许多工程问题最终都归结为在给定区域与边界条件下求解微分方程。</p>
+<p>但复杂区域中的精确解往往难以求得。有限元方法用有限个简单的局部函数来近似未知函数，把微分方程转化为可以用计算机求解的代数方程组。</p>
+<blockquote>
+<p>微分方程 → 积分形式 → 分片近似 →
+方程组。二维时，先剖分的是定义域（积分区域），再在每个单元上构造近似函数。</p>
+</blockquote>
+<h3 id="s-3">0.2 两条路，走向同一个数学方法</h3>
+<ul>
+<li><strong>1943：</strong>
+Courant（柯朗）用三角形上的分片线性近似处理变分问题，给出有限元的早期思想。</li>
+<li><strong>1956—1960：</strong> Turner、Clough
+等由飞机结构分析推进单元离散方法；1960 年 Clough
+使用有限元这一名称。</li>
+<li><strong>1959—1964：</strong>
+中国科学院计算所承担刘家峡等大坝的应力分析。冯康带领团队，用变分原理与剖分插值克服传统计算的困难。</li>
+<li><strong>1965：</strong>
+冯康发表《基于变分原理的差分格式》，系统奠立数学基础，成为中国独立创立有限元方法的标志。</li>
+</ul>
+<div class="photos">
+<figure>
+<img src="assets/feng-cui.webp" loading="lazy" alt="冯康（左）与崔俊芝；冯康（1920—1993）">
+<figcaption>
+冯康（左）与崔俊芝；冯康（1920—1993）
+</figcaption>
+</figure>
+<figure>
+<img src="assets/feng-group.webp" loading="lazy" alt="1978 年 10 月，冯康（中）与黄鸿慈、张关泉合影">
+<figcaption>
+1978 年 10 月，冯康（中）与黄鸿慈、张关泉合影
+</figcaption>
+</figure>
+</div>
+<h3 id="s-4">0.3 咱们怎样重新发现它？</h3>
+<p>不急于三角剖分。先看一维微分方程：为什么乘上任意函数
+v，再积分、分部积分，就能自然导向分片线性近似？</p>
+<p>史料与照片：<a href="https://www.cas.cn/zt/sszt/75yq/zlzq/202409/t20240913_5031769.shtml">中国科学院：独创“有限元”，开启无限可能</a>、<a href="https://www.cas.cn/zj/ys1/bn/202611/t20261124_5124974.shtml">中国科学院院史：1965</a>、<a href="https://exhibits.library.iit.edu/page/FEM">IIT 图书馆</a>。</p>
+<h2 id="s-5">1. 有限元方法是怎样想到的？</h2>
+<p>一条折线，每一段的二阶导数都是零。拿它去解二阶微分方程，岂不奇怪？咱们先从一个两端固定的问题入手。已知右端函数
+f，求未知函数 u。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">-u''(x)=f(x),\qquad 0&lt;x&lt;1,\qquad u(0)=u(1)=0.</annotation></semantics></math></p>
+<h3 id="s-6">1.1
+想少求一次导，何不先积一次分？</h3>
+<p>把等式两边从 0 积到
+1。由微积分基本定理，左边只剩下两个端点的斜率。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>u</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>u</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\int_0^1u''(x)\,dx=u'(0)-u'(1)=\int_0^1f(x)\,dx.</annotation></semantics></math></p>
+<p>二阶导数果然消失了。可两端斜率之差相同，区间内部就一定相同吗？咱们暂且把等式两边换成最简单的两个函数，看看积分究竟漏掉了什么。</p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-03-391.webp" alt="有限元方法是怎样想到的？ — 图示" width="1261" height="329">
+<figcaption>
+有限元方法是怎样想到的？ — 图示
+</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>−</mo><mi>x</mi><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x,\ 1-x\quad\longrightarrow\quad 1/2,\ 1/2</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">x^2,\ x(1-x)\quad\longrightarrow\quad 1/3,\ 1/6</annotation></semantics></math></p>
+<p>左图两块色斑面积相等，正负抵消。右图同乘
+x，右半段权重增大，差别显现出来。</p>
+<p>左图中，蓝线先低后高，恰好把前半段少的补了回来。若想让后半段多算一些，最简单的办法就是给两边同乘一个
+x。再积分，果然分出了高下。可是，这个办法对刚才那一对函数管用，换一对还管用吗？</p>
+<blockquote>
+<p><strong>只比较总量，得到的是原方程成立的必要条件。</strong>既然误差可能在不同地方相互抵消，能否只看其中一小段，让别处的误差无从抵消？</p>
+</blockquote>
+<h2 id="s-7">2. 怎样只看区间里的一小段？</h2>
+<p>设想拿来一张候选答案
+u。要检查它在哪儿算错了，可以把原方程两边相减，把差记作
+r，称为残差。直接积分只检查残差的总和是否为零。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r(x)=-u''(x)-f(x),\qquad \int_0^1 r(x)\,dx=0.</annotation></semantics></math></p>
+<p>现在让权重随检查的位置而变，记作 v(x)。譬如怀疑右半段出了问题，就让 v
+在那里隆起，在其余地方都取零。如此一来，左半段再大的误差，也干扰不了这一次检查。</p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-04-349.webp" alt="怎样只看区间里的一小段？ — 图示" width="1261" height="369">
+<figcaption>
+怎样只看区间里的一小段？ — 图示
+</figcaption>
+</figure>
+<p>沿用上页的两个函数。蓝线是它们的差，金线是权重，黄色面积是这一次的加权积分。</p>
+<p>若 r
+连续，在某点为正，附近便有一小段都为正。在这段里放一个非负、不恒为零的光滑小峰，加权积分必为正。若残差为负，道理也一样。于是，只要对所有这样的
+v 都有下式，残差就只能处处为零。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≡</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>r</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>C</mi><mi>c</mi><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">r\equiv0\quad\Longleftrightarrow\quad\int_0^1 r v\,dx=0\quad \forall v\in C_c^\infty(0,1).</annotation></semantics></math></p>
+<blockquote>
+<p><strong>这个可以随意选取的权重，便是测试函数。</strong>信息找回来了，可左边又出现了二阶导数。既然多了一个因子
+v，能否让它分担一次求导？</p>
+</blockquote>
+<h2 id="s-8">3. 求导的任务，可以交给谁？</h2>
+<p>先假定 u 和 v
+都足够光滑。把左侧的二阶导数写成一阶导数的导数，再照乘积求导公式倒过来算，就得到熟悉的分部积分公式。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mi>′</mi><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\int_0^1u''v\,dx=-[u'v]_0^1+\int_0^1u'v'\,dx.</annotation></semantics></math></p>
+<p>选取两端为零的 v，方括号里的边界项就消失了。这一次，u 少求了一次导，v
+多求了一次。既然如此，能否把剩下的一次也交给 v？再做一次看看。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mi>v</mi><mi>′</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u'v'\,dx=[uv']_0^1-\int_0^1uv''\,dx.</annotation></semantics></math></p>
+<p>这回起作用的是 u 的边界条件。把两次计算连在一起，便看得格外清楚。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>=</mo><mspace width="1.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>=</mo><mspace width="1.0em"></mspace><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-\int_0^1 u''v\,dx\quad=\quad\int_0^1 u'v'\,dx\quad=\quad-\int_0^1 uv''\,dx</annotation></semantics></math></p>
+<p>由 u 求导两次　各求导一次　由 v 求导两次</p>
+<p>当初请来 v，只是怕两处误差相互抵消。没想到，连 u
+身上的两次求导，它也能一并接过去。这个好处颇为实在。我们事先未必知道解有多光滑，却尽可以挑一个足够光滑的测试函数。</p>
+<p>不过，若还记得开头那条折线，事情就更有意思了。假如将来连 v
+也想用折线，最右边的式子就又犯难了。</p>
+<blockquote>
+<p><strong>三个积分中，只有中间一个不要求任何一方求两次导。</strong>要看看这个式子能否容纳折线，先得弄明白，折点处连斜率都没有，积分该怎样算？</p>
+</blockquote>
+<h2 id="s-9">4. 从任意测试函数到一顶帽子</h2>
+<p>一条连续折线，除了有限个折点，每一段都有确定的斜率。把各段斜率的乘积分别积分，再把结果加起来，折点本身取什么值，都不影响积分。</p>
+<p>这里的“连续”很要紧。逐段做分部积分时，相邻两段在公共端点的函数值相同，方向相反的边界项便抵消了。因此，逐段算出的斜率正是整条折线的一阶弱导数。</p>
+<h3 id="s-10">4.1 让 u 和 v 各承担一次求导</h3>
+<p>把两端为零、具有平方可积一阶弱导数的函数组成的空间记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_0^1(0,1)</annotation></semantics></math>。现在可以在这个更大的空间里寻找
+u，要求它满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="2.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u'v'\,dx=\int_0^1fv\,dx\qquad\forall v\in H_0^1(0,1).</annotation></semantics></math></p>
+<p>这就是弱形式。左边交换 u 和 v，结果不变，因而具有对称性。再令 v =
+u，左边就是斜率平方的积分。它若为零，u
+只能是常数，结合端点条件，这个常数只能是零。这便是正定性。</p>
+<h3 id="s-11">4.2 既然要求对所有 v
+成立，为什么下面只试一个？</h3>
+<p>假定只用两段直线，在中点接起来。两端的高度已定，能调的只有中点高度。一条这样的折线，一般无法通过所有测试。于是我们也把测试函数限制为同样的两段折线。从这一步开始，才引入了有限维近似。</p>
+<blockquote>
+<p><strong>把中点高为 1 的折线叫作 φ。每一个允许的测试函数都能写成
+kφ。</strong>若等式对 φ 成立，两边同乘 k，就对 kφ
+也成立。试完这一顶帽子，便试完了整个小空间。</p>
+</blockquote>
+<h2 id="s-12">5. 用两段直线，解一个二阶方程</h2>
+<p>取 f =
+2。为便于核对，先把精确解写在一旁。下面只用弱形式来求折线。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi><mi>″</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">-u''=2,\qquad u(0)=u(1)=0,\qquad u(x)=x(1-x).</annotation></semantics></math></p>
+<h3 id="s-13">5.1
+只留一个未知数，折线的中点该有多高？</h3>
+<p>把区间等分成两段。令帽子函数 φ 在两端为 0、在中点为
+1，中间直线相连。任何满足边界条件的这种折线都能写成 cφ。取 v =
+φ，便只有一个方程。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>φ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>φ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c\int_0^1(\varphi')^2\,dx=2\int_0^1\varphi\,dx.</annotation></semantics></math></p>
+<p>帽子左坡的斜率为 2，右坡为 −2。左侧积分为 4，右侧的帽子面积为
+1/2。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>c</mi><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">4c=2\times\frac{1}{2}=1,\qquad c=\frac{1}{4}.</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-07-459.webp" alt="用两段直线，解一个二阶方程 — 图示" width="1261" height="353">
+<figcaption>
+用两段直线，解一个二阶方程 — 图示
+</figcaption>
+</figure>
+<p>左图为测试函数
+φ。右图中蓝线为精确解，金色折线为解出的有限元近似。</p>
+<p>中点高度恰好算准了，段内仍有误差。取 x = 1/4，精确值为
+3/16，折线高度只有 1/8。有限元解只需通过所选有限维空间内的全部测试。</p>
+<blockquote>
+<p><strong>算出了折线，还欠开头的问题一个回答。</strong>两段直线内部的二阶导数都是零。刚才算出的那个
+1 究竟从哪里来？咱们把积分拆开。</p>
+</blockquote>
+<h2 id="s-14">6. 两段都直，弯在何处？</h2>
+<p>刚才算出的折线，左段斜率为 1/2，右段斜率为
+−1/2。暂且把它们记作左斜率和右斜率，再取一个两端为零的测试函数
+v，看看它能测出什么。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mi>h</mi></msub><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mi>m</mi><mi>L</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>m</mi><mi>R</mi></msub><msubsup><mo>∫</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mn>1</mn></msubsup><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u_h'v'\,dx=m_L\int_0^{1/2}v'\,dx+m_R\int_{1/2}^1v'\,dx.</annotation></semantics></math></p>
+<p>左半段，v 从零变到中点的值。右半段，v
+又从这个值变回零。把两项相加，中点的函数值恰好乘上了两段斜率之差。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mi>h</mi></msub><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>L</mi></msub><mo>−</mo><msub><mi>m</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u_h'v'\,dx=(m_L-m_R)\,v(1/2).</annotation></semantics></math></p>
+<p>取上一页的帽子函数，峰高为 1，左边便是 1/2 减去 −1/2，恰好等于
+1。这就解释了，为什么每段内部都笔直，弱形式却能测出整条折线的弯折。</p>
+<h3 id="s-15">6.1 假如再添一个方向呢？</h3>
+<p>把区间换成单位正方形。原本只沿 x 方向变化的高度，现在还随 y
+变化。一维的斜率变成有两个分量的梯度，两个方向的二阶导数相加，就得到拉普拉斯算子。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><msub><mi>u</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla u=(u_x,u_y),\qquad \Delta u=u_{xx}+u_{yy}.</annotation></semantics></math></p>
+<p>一维时，我们先在区间上选定一个中点，再问折线在那里有多高。二维时，也可以先在正方形里选定一个中心点，再问曲面在那里有多高。</p>
+<blockquote>
+<p><strong>不过，二维多了一个几何问题。</strong>直线段由两端的高度确定。若想用平面片拼出曲面，底下的正方形该怎样切分？</p>
+</blockquote>
+<h2 id="s-16">7. 三角剖分，究竟剖分什么？</h2>
+<p>三个不共线的点就能确定一个平面。于是先把 xy 平面上的积分区域
+Ω划成三角形。这里 Ω 就是 u 的定义域。网格定了，高度还得由方程来定。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Δ</mi><mi>u</mi><mo>=</mo><mi>f</mi><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.222em"></mspace><mi>Ω</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.222em"></mspace><mi>∂</mi><mi>Ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\Delta u=f\quad\mathrm{in}\ \Omega,\qquad u=0\quad\mathrm{on}\ \partial\Omega.</annotation></semantics></math></p>
+<h3 id="s-17">7.1
+从一维到二维，分部积分变成了格林公式</h3>
+<p>与一维一样，直接积分只能得到一个条件。乘上边界为零的 v，再沿
+x、y两个方向分别做分部积分，边界项消失，留下两个方向的斜率乘积。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>Ω</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>x</mi></msub><msub><mi>v</mi><mi>x</mi></msub><mo>+</mo><msub><mi>u</mi><mi>y</mi></msub><msub><mi>v</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_\Omega (u_xv_x+u_yv_y)\,dA=\int_\Omega fv\,dA,\qquad v\in H_0^1(\Omega).</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-09-360.webp" alt="三角剖分，究竟剖分什么？ — 图示" width="1261" height="611">
+<figcaption>
+三角剖分，究竟剖分什么？ — 图示
+</figcaption>
+</figure>
+<p>在每个底面三角形上，取一个形如 ax + by + d
+的函数。三个顶点的高度确定一个平面。相邻面片在公共边两端取值相同，沿整条边便自然接合。</p>
+<blockquote>
+<p><strong>积分仍在底面上计算。</strong>右图的斜面表示函数值。公式中的
+dA = dx dy，计算时用左图的三角形面积。</p>
+</blockquote>
+<h2 id="s-18">8. 正方形中心，应该升起多高？</h2>
+<p>仍取 f = 2，在单位正方形上解方程，四条边上的函数值都为零。连接中心
+P与四角。把中心高为 1 的帐篷记作 φ，近似解便是把它竖直缩放 c 倍。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Δ</mi><mi>u</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><mi>c</mi><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\Delta u=2,\qquad P=(1/2,1/2),\qquad u_h=c\varphi.</annotation></semantics></math></p>
+<h3 id="s-19">8.1 先把中心升到
+1，构造二维帽子函数</h3>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-10-278.webp" alt="正方形中心，应该升起多高？ — 图示" width="1261" height="446">
+<figcaption>
+正方形中心，应该升起多高？ — 图示
+</figcaption>
+</figure>
+<p>看黄色三角形。底边上 y = 0，中心处 y = 1/2，所以 φ =
+2y。其余三片依次旋转即可。每片面积都是 1/4，梯度长度都是 2。</p>
+<h3 id="s-20">8.2 取 v = φ，左边提出
+c，剩下的积分记为 A</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>φ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mn>4</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\int_\Omega|\nabla\varphi|^2\,dA=4\times\frac{1}{4}\times 2^2=4.</annotation></semantics></math></p>
+<p>再算右边。每片上 φ 的平均值是三个顶点高度的平均数，即 (0 + 0 +
+1)/3。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mn>2</mn><mi>φ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mn>4</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b=\int_\Omega 2\varphi\,dA=4\times\frac{1}{4}\times 2\times\frac{1}{3}=\frac{2}{3}.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>代入 Ac = b，得到 4c = 2/3，故中心高度 c =
+1/6。</strong>这是四个三角形给出的近似值。把网格再分细些，中心高度会怎样变化？</p>
+</blockquote>
+<h2 id="s-21">9. 把每个三角形再分成四个</h2>
+<p>连接三条边的中点，每个三角形便分成四个小三角形。边界上的高度仍是零。每多一个内部节点，就多一个未知高度，也多一个以该节点为峰顶的帽子函数。</p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-11-189.webp" alt="把每个三角形再分成四个 — 图示" width="1261" height="676">
+<figcaption>
+把每个三角形再分成四个 — 图示
+</figcaption>
+</figure>
+<p>4 个三角形 · 1 个未知数　16 个三角形 · 5 个未知数　64 个三角形 · 25
+个未知数</p>
+<p>中心高度 0.166667　中心高度 0.138889　中心高度 0.142157</p>
+<h3 id="s-22">9.1 从一个方程到一组方程</h3>
+<p>每顶帽子只在自己的节点取 1，其余节点取
+0。逐一测试，便能列出全部方程。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>∇</mi><msub><mi>φ</mi><mi>i</mi></msub><mo>⋅</mo><mi>∇</mi><msub><mi>φ</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mn>2</mn><msub><mi>φ</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h=\sum_i c_i\varphi_i,\qquad \sum_i\left(\int_\Omega\nabla\varphi_i\cdot\nabla\varphi_j\,dA\right)c_i=\int_\Omega 2\varphi_j\,dA.</annotation></semantics></math></p>
+<p>两个节点若不共用三角形，对应的矩阵元就为零。这样得到稀疏对称正定矩阵。</p>
+<blockquote>
+<p><strong>每片都是平的，整张曲面却能弯起来。</strong>折线在折点改变斜率，面片跨过公共边改变梯度。弱形式把这些变化纳入了计算。</p>
+</blockquote>
+<h2 id="s-23">10. 一顶帽子管几个三角形？</h2>
+<p>上一页，我们用每个节点的高度作为未知数。这里还有一个值得细究的问题。既然把定义域切成小三角形，为什么基函数却要一顶一顶地围绕顶点来造？</p>
+<h3 id="s-24">10.1 先从一个内部顶点 P 看出去</h3>
+<p>假设 P 有 n 个邻居，若剖分是通常的相容三角网格，这些邻居按环排列，与
+P 一起构成 n 个三角形。下图取 n = 6。</p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-12-287.webp" alt="一顶帽子管几个三角形？ — 图示" width="1261" height="638">
+<figcaption>
+一顶帽子管几个三角形？ — 图示
+</figcaption>
+</figure>
+<p>左：积分区域的一圈三角形。右：只把中心 P 抬高到 1，其余顶点高度为
+0。</p>
+<p>把中心点抬高后，每个三角形的三个顶点便确定一个平面；相邻平面在公共边上自动接合。在这一圈之外，所有顶点高度都是零，函数也处处为零。所以帽子函数是连续的分片线性函数，且具有局部支撑。</p>
+<blockquote>
+<p><strong>一个内部顶点的帽子由它周围的 n 个三角面片组成。</strong>n
+随网格而变。边界顶点的邻居通常排成一条链；齐次边界条件下只需内部顶点的帽子。</p>
+</blockquote>
+<h2 id="s-25">11. 一个三角面片由谁来表示？</h2>
+<p>上一页从一个顶点出发，看到了一整顶帽子。现在反过来，只看一个三角形T，它的三个顶点是
+A、B、C。哪几顶帽子在 T 的内部有贡献？</p>
+<p>恰好是这三个顶点自己的帽子。为了看得清楚，下面只画出三顶帽子在
+T上的那一片。每个平面只有自己的顶点为 1，另外两个顶点都为 0。</p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-13-267.webp" alt="一个三角面片由谁来表示？ — 图示" width="1261" height="406">
+<figcaption>
+一个三角面片由谁来表示？ — 图示
+</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>A</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_A|_T</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>B</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_B|_T</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>C</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_C|_T</annotation></semantics></math></p>
+<p>令 A、B、C 的实际高度分别为
+a、b、c。把三片线性函数按高度加权叠加，就得到经过这三个空间顶点的唯一平面。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi></mi><mi>T</mi></msub><mo>=</mo><mi>a</mi><msub><mi>φ</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>T</mi></msub><mo>+</mo><mi>b</mi><msub><mi>φ</mi><mi>B</mi></msub><msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi></mi><mi>T</mi></msub><mo>+</mo><mi>c</mi><msub><mi>φ</mi><mi>C</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>T</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h|_T=a\varphi_A|_T+b\varphi_B|_T+c\varphi_C|_T.</annotation></semantics></math></p>
+<p>推广到整个网格，若共有 N
+个顶点，便得到下面的表示。每个系数恰是一个顶点的高度；若边界高度已知，只求内部未知数即可。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>c</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>φ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mi>u</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h=\sum_{i=1}^{N}c_i\varphi_i,\qquad \varphi_i(P_j)=\delta_{ij},\qquad c_i=u_h(P_i).</annotation></semantics></math></p>
+<blockquote>
+<p><strong>一顶帽子参与多个面片；一个面片只需三个邻接顶点的帽子。</strong>这组节点基函数张成整个连续分片线性空间，且线性无关。相邻面片无需另外施加连续约束。</p>
+</blockquote>
+<h2 id="s-26">12. 不可导的函数，也能求导？</h2>
+<p>帽子函数在折点上没有经典导数。前面为降低光滑性要求，我们把一部分求导任务交给测试函数。现在不妨反过来问：能否借此定义导数本身？</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>D</mi><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>:=</mo><mi>−</mi><mo>∫</mo><mi>u</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>:=</mo><mo>∫</mo><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle Du,v\rangle:=-\int u v'\,dx,\quad\langle D^2u,v\rangle:=\int uv''\,dx.</annotation></semantics></math></p>
+<p>只要 u 局部可积、v 是光滑紧支撑函数，右侧就有意义。即使 u
+不具备经典导数，仍可定义其分布导数。若分布导数能用局部可积函数表示，就得到了通常所说的弱导数。</p>
+<h3 id="s-27">12.1 拿最简单的不可导函数试试</h3>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-14-384.webp" alt="不可导的函数，也能求导？ — 图示" width="1261" height="391">
+<figcaption>
+不可导的函数，也能求导？ — 图示
+</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">u(x)=|x|</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>u</mi><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Du=\operatorname{sgn}(x)</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><mo>=</mo><mn>2</mn><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D^2u=2\delta_0</annotation></semantics></math></p>
+<p>从绝对值到符号函数，再到 Dirac
+delta（箭头表示集中质量，并非函数的有限高度）。</p>
+<p>把积分在原点处分开，就能算出符号函数的分布导数。测试函数的两侧端点贡献相加，恰为
+2v(0)。因此，原点的斜率跃变被精确地保留下来。</p>
+<blockquote>
+<p><strong>经典导数不存在时，分布导数仍然有定义。</strong>分布导数不一定是普通函数。这里一阶导数是符号函数，二阶导数则是集中于原点的
+delta 分布。</p>
+</blockquote>
+<h2 id="s-28">13. 弯曲原来集中在折点和折边</h2>
+<p>现在再看帽子函数。取底部为 [−1, 1]、峰高为 1
+的帽子，底部之外取零。斜率依次是
+0、1、−1、0。每一次斜率变化都留下一个分布导数。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi(x)=\max(0,1-|x|).</annotation></semantics></math></p>
+<figure>
+<img loading="lazy" src="assets/finite-element-fig-15-238.webp" alt="弯曲原来集中在折点和折边 — 图示" width="1261" height="359">
+<figcaption>
+弯曲原来集中在折点和折边 — 图示
+</figcaption>
+</figure>
+<p>左端点 −1　峰顶 0　右端点 1</p>
+<p>+1　−2　+1</p>
+<p>上图三个金色折点，分别对应斜率跃变 +1、−2、+1。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>φ</mi><mo>=</mo><msub><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>δ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>δ</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">D^2\varphi=\delta_{-1}-2\delta_0+\delta_1.</annotation></semantics></math></p>
+<p>因此，对光滑紧支撑的 v 有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mi>φ</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle D^2\varphi,v\rangle=v(-1)-2v(0)+v(1).</annotation></semantics></math></p>
+<p>二维也是如此。令法向 n 从公共边 E 的负侧指向正侧，δ_E 表示沿 E
+的线测度。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>E</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><msubsup><mi>u</mi><mi>h</mi><mo>+</mo></msubsup><mo>−</mo><mi>∇</mi><msubsup><mi>u</mi><mi>h</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>n</mi><mspace width="0.167em"></mspace><msub><mi>δ</mi><mi>E</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta u_h=\sum_{E\,\mathrm{interior}}(\nabla u_h^+-\nabla u_h^-)\cdot n\,\delta_E.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>从这一角度看，一段段平直的面片仍可承载二阶信息。</strong>弱形式中的一阶导数积分，恰能读取这些跳变。这是连续分片线性有限元如此有用的原因之一。</p>
+</blockquote>
+<h2 id="s-29">14. 线性规划中似曾相识的一步</h2>
+<p>有限元方法用了一次颇有意思的增维：先引入
+v，随后才发现能将求导任务转移给它。刚讲过的线性规划对偶，也有一条类似的发现轨迹。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></munder><mspace width="0.222em"></mspace><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><mi>A</mi><mi>x</mi><mo>≥</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{x\geq 0}\ c^\top x,\qquad \mathrm{s.t.}\ Ax\geq b.</annotation></semantics></math></p>
+<h3 id="s-30">14.1
+第一步：引入乘子，寻找原问题最优值的下界</h3>
+<p>对于满足 Ax ≥ b 的可行解，b − Ax 的每个分量均非正；若取 λ ≥
+0，就可以构造一个不会超过原目标值的二元函数。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><msup><mi>λ</mi><mi>⊤</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>A</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(x,\lambda)=c^\top x+\lambda^\top(b-Ax)\ \leq\ c^\top x.</annotation></semantics></math></p>
+<p>左侧仍然依赖于 x。为了得到仅关于 λ 的下界，对所有 x ≥ 0
+求下确界。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>inf</mo><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msup><mi>p</mi><mo>*</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">g(\lambda)=\inf_{x\geq 0}L(x,\lambda)\ \leq\ p^*.</annotation></semantics></math></p>
+<p>将 L 中关于 x
+的项合并，便可以算出这个下确界。下一页将看到，这一步其实涉及一次矩阵的转置。</p>
+<h3 id="s-31">14.2
+第二步：挑选更好的乘子，使下界尽可能高</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="1.0em"></mspace><munder><mo>max</mo><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\quad\max_{\lambda\geq 0}g(\lambda).</annotation></semantics></math></p>
+<p>若原线性规划有有限最优值，则强对偶保证最优下界等于原最优值。</p>
+<blockquote>
+<p><strong>从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">c^\top x</annotation></semantics></math>
+到 L(x, λ)，再到
+g(λ)。</strong>前一步引入新的自由度，后一步消去原变量。有限元也引入辅助对象，但并不通过取下确界消去
+u。</p>
+</blockquote>
+<h2 id="s-32">15. 转置矩阵与分部积分</h2>
+<p>仔细看看刚才的 Lagrangian。将其中的 A 从 x 转到 λ 身上，便得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>⊤</mi></msup><mi>A</mi><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda^\top Ax=(A^\top\lambda)^\top x.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mi>⊤</mi></msup><mi>b</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(x,\lambda)=\lambda^\top b+(c-A^\top\lambda)^\top x.</annotation></semantics></math></p>
+<p>如果 c −
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi></mrow><annotation encoding="application/x-tex">A^\top\lambda</annotation></semantics></math>
+某个分量为负，就能沿该坐标让 x 无界增长，下确界为负无穷。否则，下确界在
+x = 0 处取得，等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>⊤</mi></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">\lambda^\top b</annotation></semantics></math>，因而得到通常的对偶约束。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow></munder><mspace width="0.222em"></mspace><msup><mi>b</mi><mi>⊤</mi></msup><mi>λ</mi><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo>≤</mo><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{\lambda\geq 0}\ b^\top\lambda\qquad \mathrm{s.t.}\ A^\top\lambda\leq c.</annotation></semantics></math></p>
+<h3 id="s-33">15.1
+再看看有限元方法里的两次分部积分</h3>
+<p>矩阵转置　分部积分</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Ax,\lambda\rangle=\langle x,A^\top\lambda\rangle</annotation></semantics></math>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>−</mi><mi>u</mi><mi>″</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>−</mi><mi>v</mi><mi>″</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle-u'',v\rangle=\langle u,-v''\rangle</annotation></semantics></math></p>
+<p>两者都在交换算子所作用的对象。分部积分还能提示我们如何选择边界条件，使那些边界项消失。抽象后，得到伴随算子的定义。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>T</mi><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msup><mi>T</mi><mo>*</mo></msup><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle Tu,v\rangle=\langle u,T^*v\rangle.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>带齐次 Dirichlet 条件的负 Laplace
+算子是自伴随的。</strong>矩阵的转置对应实内积下的伴随；微分算子的伴随还要考虑边界条件与算子定义域。</p>
+</blockquote>
+<h2 id="s-34">16. 微分方程也有 Lagrangian</h2>
+<p>既然如此，能否真的像线性规划一样，把一维 Poisson
+方程写成一个对偶优化问题？先把方程 −u″ = f 看成能量最小化，取 u
+的两端均为零。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>u</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup></mrow></munder><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>f</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{u\in H_0^1} E(u),\qquad E(u)=\int_0^1\left(\frac{1}{2}(u')^2-fu\right)dx.</annotation></semantics></math></p>
+<p>给 u 一个微小扰动
+εv。令能量的一阶变化为零，就恰好得到前面的弱形式。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mo>−</mo><mi>f</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">E'(u)[v]=\int_0^1(u'v'-fv)\,dx=0\qquad\forall v\in H_0^1.</annotation></semantics></math></p>
+<h3 id="s-35">16.1 再引入一个辅助函数
+p，令它替代平方项</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><munder><mo>max</mo><mi>p</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>a</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2} a^2=\max_p\left(pa-\frac{1}{2}p^2\right).</annotation></semantics></math></p>
+<p>将 a 换成 u′，把 p 看成平方可积函数，便得到一个鞍点问题。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mi>u</mi></munder><mspace width="0.222em"></mspace><munder><mo>sup</mo><mi>p</mi></munder><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>u</mi><mi>′</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>f</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_u\ \sup_p L(u,p),\qquad L(u,p)=\int_0^1\left(pu'-\frac{1}{2}p^2-fu\right)dx.</annotation></semantics></math></p>
+<p>然后，利用分部积分（先在光滑情形推导），将求导从 u 转给 p；u
+的边界值为零，边界项随之消失。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>p</mi><mi>′</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(u,p)=\int_0^1(-p'-f)u\,dx-\frac{1}{2}\int_0^1p^2\,dx.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>现在轮到对 u 取下确界了。</strong>与线性规划中 c −
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi></mrow><annotation encoding="application/x-tex">A^\top\lambda</annotation></semantics></math>
+非负的条件类似，这里必须对 u 前面的系数提出一个条件。</p>
+</blockquote>
+<h2 id="s-36">17. 殊途何处汇合？</h2>
+<p>如果 −p′ − f 不为零，就能找到一个两端为零的
+u，让第一项不为零；再选择其符号和大小，就能让 L
+任意小。所以要得到有限下界，必须有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>p</mi><mi>′</mi><mo>=</mo><mi>f</mi><mspace width="1.0em"></mspace><mtext mathvariant="normal">(weakly)</mtext><mo>,</mo><mspace width="2.0em"></mspace><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-p'=f\quad\text{(weakly)},\qquad g(p)=-\frac{1}{2}\int_0^1p^2\,dx.</annotation></semantics></math></p>
+<p>找到下界后，再使下界最大化，便解得如下对偶问题。对 f
+平方可积、两端为零的一维 Poisson 方程，原与对偶最优值相等，最优通量取 p
+= u′。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="2.0em"></mspace><munder><mo>max</mo><mrow><mi>p</mi><mo>∈</mo><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><mo>−</mo><mi>p</mi><mi>′</mi><mo>=</mo><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\qquad\max_{p\in L^2(0,1)} -\frac{1}{2}\int_0^1 p^2\,dx\qquad\mathrm{s.t.}\ -p'=f.</annotation></semantics></math></p>
+<p>取 p = u′，对偶约束成立。弱形式中取 v =
+u，可得原能量值恰等于对偶值。这里的 p 是通量，与测试函数 v
+角色不同。分部积分与对偶推导在此相遇。</p>
+<h3 id="s-37">17.1 回顾整条发现路径</h3>
+<p>有限元　引入测试函数 → 保留局部信息 → 转移求导</p>
+<p>广义函数　借测试函数定义导数 → 允许原对象缺少经典导数</p>
+<p>线性规划　引入乘子 → 得到下界 → 消去原变量 → 对偶优化</p>
+<p>Poisson 对偶　引入通量 → 分部积分 → 得到对偶约束</p>
+<blockquote>
+<p><strong>当直接研究一个对象遇到障碍，不妨增添一个容易控制的辅助对象。</strong>通过二者的作用读取信息，再借助数学结构重新分配任务。这正是
+Trace2Discovery 所讨论的发现策略。</p>
+</blockquote>
+<details class="facsimile" id="original-pages"><summary>查看原讲义逐页版式（19 页）</summary><figure id="page-01"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-01.webp" alt="有限元方法可以这样想出来 第1页"><figcaption>原讲义 · 第 1 页</figcaption></figure><figure id="page-02"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-02.webp" alt="有限元方法可以这样想出来 第2页：0. 什么是有限元方法？；0.1 它要解决什么问题？；0.2 两条路，走向同一个数学方法；0.3 咱们怎样重新发现它？"><figcaption>原讲义 · 第 2 页</figcaption></figure><figure id="page-03"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-03.webp" alt="有限元方法可以这样想出来 第3页：1. 有限元方法是怎样想到的？；1.1 想少求一次导，何不先积一次分？"><figcaption>原讲义 · 第 3 页</figcaption></figure><figure id="page-04"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-04.webp" alt="有限元方法可以这样想出来 第4页：2. 怎样只看区间里的一小段？"><figcaption>原讲义 · 第 4 页</figcaption></figure><figure id="page-05"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-05.webp" alt="有限元方法可以这样想出来 第5页：3. 求导的任务，可以交给谁？"><figcaption>原讲义 · 第 5 页</figcaption></figure><figure id="page-06"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-06.webp" alt="有限元方法可以这样想出来 第6页：4. 从任意测试函数到一顶帽子；4.1 让 u 和 v 各承担一次求导；4.2 既然要求对所有 v 成立，为什么下面只试一个？"><figcaption>原讲义 · 第 6 页</figcaption></figure><figure id="page-07"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-07.webp" alt="有限元方法可以这样想出来 第7页：5. 用两段直线，解一个二阶方程；5.1 只留一个未知数，折线的中点该有多高？"><figcaption>原讲义 · 第 7 页</figcaption></figure><figure id="page-08"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-08.webp" alt="有限元方法可以这样想出来 第8页：6. 两段都直，弯在何处？；6.1 假如再添一个方向呢？"><figcaption>原讲义 · 第 8 页</figcaption></figure><figure id="page-09"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-09.webp" alt="有限元方法可以这样想出来 第9页：7. 三角剖分，究竟剖分什么？；7.1 从一维到二维，分部积分变成了格林公式"><figcaption>原讲义 · 第 9 页</figcaption></figure><figure id="page-10"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-10.webp" alt="有限元方法可以这样想出来 第10页：8. 正方形中心，应该升起多高？；8.1 先把中心升到 1，构造二维帽子函数；8.2 取 v = φ，左边提出 c，剩下的积分记为 A"><figcaption>原讲义 · 第 10 页</figcaption></figure><figure id="page-11"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-11.webp" alt="有限元方法可以这样想出来 第11页：9. 把每个三角形再分成四个；9.1 从一个方程到一组方程"><figcaption>原讲义 · 第 11 页</figcaption></figure><figure id="page-12"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-12.webp" alt="有限元方法可以这样想出来 第12页：10. 一顶帽子管几个三角形？；10.1 先从一个内部顶点 P 看出去"><figcaption>原讲义 · 第 12 页</figcaption></figure><figure id="page-13"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-13.webp" alt="有限元方法可以这样想出来 第13页：11. 一个三角面片由谁来表示？"><figcaption>原讲义 · 第 13 页</figcaption></figure><figure id="page-14"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-14.webp" alt="有限元方法可以这样想出来 第14页：12. 不可导的函数，也能求导？；12.1 拿最简单的不可导函数试试"><figcaption>原讲义 · 第 14 页</figcaption></figure><figure id="page-15"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-15.webp" alt="有限元方法可以这样想出来 第15页：13. 弯曲原来集中在折点和折边"><figcaption>原讲义 · 第 15 页</figcaption></figure><figure id="page-16"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-16.webp" alt="有限元方法可以这样想出来 第16页：14. 线性规划中似曾相识的一步；14.1 第一步：引入乘子，寻找原问题最优值的下界；14.2 第二步：挑选更好的乘子，使下界尽可能高"><figcaption>原讲义 · 第 16 页</figcaption></figure><figure id="page-17"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-17.webp" alt="有限元方法可以这样想出来 第17页：15. 转置矩阵与分部积分；15.1 再看看有限元方法里的两次分部积分"><figcaption>原讲义 · 第 17 页</figcaption></figure><figure id="page-18"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-18.webp" alt="有限元方法可以这样想出来 第18页：16. 微分方程也有 Lagrangian；16.1 再引入一个辅助函数 p，令它替代平方项"><figcaption>原讲义 · 第 18 页</figcaption></figure><figure id="page-19"><img loading="lazy" width="1100" height="1559" src="assets/finite-element-page-19.webp" alt="有限元方法可以这样想出来 第19页：17. 殊途何处汇合？；17.1 回顾整条发现路径"><figcaption>原讲义 · 第 19 页</figcaption></figure></details></article></div><div class="series-nav"><a href="cayley-hamilton.html">上一集：Cayley–Hamilton 定理可以这样想出来</a><a href="akra-bazzi.html">下一集：Akra–Bazzi 定理可以这样想出来</a></div><script>document.getElementById("open-original").addEventListener("click",function(){document.getElementById("original-pages").open=true;});</script></main><footer>卜东波 · Trace2Discovery　<a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>
