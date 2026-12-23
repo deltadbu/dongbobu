@@ -1,0 +1,603 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rediscovering the Akra–Bazzi Theorem | Dongbo Bu</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/akra-bazzi-en.html"><link rel="alternate" hreflang="en" href="https://deltadbu.github.io/dongbobu/classics/akra-bazzi-en.html"><link rel="alternate" hreflang="zh-CN" href="https://deltadbu.github.io/dongbobu/classics/akra-bazzi.html"><link rel="alternate" hreflang="x-default" href="https://deltadbu.github.io/dongbobu/classics/akra-bazzi-en.html"><meta name="description" content="From the limits of the Master Theorem to leaf weights, amortization, random paths and integration on a logarithmic scale."><meta property="og:title" content="Rediscovering the Akra–Bazzi Theorem"><meta property="og:description" content="From the limits of the Master Theorem to leaf weights, amortization, random paths and integration on a logarithmic scale."><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/akra-bazzi-en.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rediscovering the Akra–Bazzi Theorem", "description": "From the limits of the Master Theorem to leaf weights, amortization, random paths and integration on a logarithmic scale.", "url": "https://deltadbu.github.io/dongbobu/classics/akra-bazzi-en.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Dongbo Bu", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../index.html"><strong>Dongbo Bu</strong></a><nav aria-label="Site navigation"><a href="../index.html">Home</a><a href="index.html">Rediscovering Classics</a><a href="akra-bazzi.html" hreflang="zh-CN" lang="zh-CN">中文版</a></nav></header><main><div class="hero"><img src="assets/akra-bazzi-en-cover.webp" alt="Rediscovering the Akra–Bazzi Theorem cover" width="420" height="594"><div><span class="eyebrow">Rediscovering Classics · Episode 3</span><h1>Rediscovering the Akra–Bazzi Theorem</h1><p>From the limits of the Master Theorem to leaf weights, amortization, random paths and integration on a logarithmic scale.</p><p class="author">Dongbo Bu · A pedagogical reconstruction, not a historical transcript</p><div class="link-row"><a class="download" href="akra-bazzi-en.pdf" download>Download English PDF</a><a href="akra-bazzi.html" hreflang="zh-CN" lang="zh-CN">中文 HTML</a><a href="akra-bazzi.pdf" hreflang="zh-CN" lang="zh-CN">中文 PDF</a></div></div></div><div class="reading"><aside class="toc"><strong>In this episode</strong><ul><li><a href="#what-is-the-akrabazzi-theorem">0. What is the Akra–Bazzi
+theorem?</a></li><li><a href="#the-master-theorem-and-its-limitations">1. The Master Theorem
+and its limitations</a></li><li><a href="#count-the-leaves-find-the-natural-scale">2. Count the leaves:
+find the natural scale</a></li><li><a href="#amortize-over-leaves-change-the-summation-order">3. Amortize
+over leaves: change the summation order</a></li><li><a href="#logarithmic-scale-and-stieltjes-integration">4. Logarithmic
+scale and Stieltjes integration</a></li><li><a href="#the-theorem-and-worked-examples">5. The theorem and worked
+examples</a></li><li><a href="#how-did-we-discover-the-theorem-step-by-step">6. How did we
+discover the theorem, step by step?</a></li></ul></aside><article class="article-body"><h2 id="what-is-the-akrabazzi-theorem">0. What is the Akra–Bazzi
+theorem?</h2>
+<h3 id="what-question-does-it-answer">0.1 What question does it
+answer?</h3>
+<p>A divide-and-conquer algorithm breaks a large problem into smaller
+ones and combines their results. Can we determine its running time
+without actually expanding the entire recursion tree?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>&lt;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">T(x)=\sum_{i=1}^{k}a_iT(b_ix)+g(x),\quad a_i&gt;0,\ 0&lt;b_i&lt;1.</annotation></semantics></math></p>
+<p>The Akra–Bazzi theorem gives asymptotically tight bounds for such
+recurrences. It allows subproblems of unequal sizes and a broad range of
+nonrecursive work functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math>.</p>
+<h3 id="from-the-master-theorem-to-more-general-recursion-trees">0.2
+From the Master Theorem to more general recursion trees</h3>
+<ul>
+<li><strong>1978–1980:</strong> Bentley, Haken and Saxe proposed a
+unified method for solving equal-size divide-and-conquer recurrences,
+which developed into the Master Theorem.</li>
+<li><strong>1996:</strong> At MIT, Leighton wrote an accessible
+inductive proof and extension of the Akra–Bazzi result for undergraduate
+students.</li>
+<li><strong>1998:</strong> Mohamad A. Akra and Louay Bazzi published
+<em>On the Solution of Linear Recurrence Equations</em>.</li>
+</ul>
+<figure>
+<img src="assets/bazzi-portrait.png" style="width:32.0%" alt="Louay Bazzi, professor at the American University of Beirut. Photograph from the AUB magazine (2022, p. 85)." loading="lazy">
+<figcaption aria-hidden="true">Louay Bazzi, professor at the American
+University of Beirut. Photograph from the AUB magazine (2022,
+p. 85).</figcaption>
+</figure>
+<p>According to Bazzi’s magazine interview, he noticed the limitations
+of the Master Theorem while taking an undergraduate algorithms
+course.</p>
+<h3 id="how-might-we-rediscover-it">0.3 How might we rediscover it?</h3>
+<p>Begin precisely where the Master Theorem ceases to apply. Let the
+recursion tree itself show us what to do next.</p>
+<h2 id="the-master-theorem-and-its-limitations">1. The Master Theorem
+and its limitations</h2>
+<h3 id="where-does-the-recurrence-come-from">1.1 Where does the
+recurrence come from?</h3>
+<p>Consider MergeSort. An array of size n is divided into two halves,
+each is sorted, and the two sorted arrays are merged. We must
+distinguish the time spent dividing and merging from the time spent in
+recursive calls.</p>
+<figure>
+<img src="assets/akra-merge-en.png" style="width:94.0%" alt="A recursion tree for merge sort" loading="lazy">
+<figcaption aria-hidden="true">A recursion tree for merge
+sort</figcaption>
+</figure>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+cn</annotation></semantics></math></p>
+<p>Each node records the size of a subproblem; its own work excludes the
+recursive calls to its descendants. The root costs cn, the two children
+each cost c(n/2). If we expand the entire recursion tree, the total time
+is the sum of the work at all nodes.</p>
+<h4 id="subproblems-of-the-same-size-can-be-summed-together">1.1.1
+Subproblems of the same size can be summed together</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>≥</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T(n)=aT(n/b)+g(n),\qquad a\geq1,\ b&gt;1</annotation></semantics></math></p>
+<blockquote>
+<p><strong>First ask: can we combine all nodes at one level?</strong> If
+we can, thousands of nodes in the tree may reduce to a short sum.</p>
+</blockquote>
+<h3 id="a-regular-tree-and-a-geometric-series">1.2 A regular tree and a
+geometric series</h3>
+<p>Let g(n) =
+c<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>d</mi></msup><annotation encoding="application/x-tex">n^{d}</annotation></semantics></math>,
+and for simplicity let n be an integer power of b. At level j, every
+subproblem has size
+n/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>j</mi></msup><annotation encoding="application/x-tex">b^{j}</annotation></semantics></math>
+and there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mi>j</mi></msup><annotation encoding="application/x-tex">a^{j}</annotation></semantics></math>
+nodes.</p>
+<figure>
+<img src="assets/akra-bazzi-fig-04-222.webp" style="width:94.0%" alt="Combining equal-sized subproblems by level" loading="lazy">
+<figcaption aria-hidden="true">Combining equal-sized subproblems by
+level</figcaption>
+</figure>
+<p>In binary recursion, for instance, the work at level j can be
+combined into a single number.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mrow><msub><mo>log</mo><mi>b</mi></msub><mi>n</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><msup><mi>n</mi><mi>d</mi></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mo>log</mo><mi>b</mi></msub><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><msup><mi>b</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">T(n)=\Theta(a^{\log_b n})+cn^d\sum_{j=0}^{\log_b n-1}(a/b^d)^j</annotation></semantics></math></p>
+<p>The ratio of total work between consecutive levels is
+a/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>d</mi></msup><annotation encoding="application/x-tex">b^{d}</annotation></semantics></math>.
+If it exceeds 1, the work increases towards the leaves; if it is less
+than 1, the root dominates; if it equals 1, every level contributes the
+same amount.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d&lt;p</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d=p</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d&gt;p</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^p)</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>p</mi></msup><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^p\log n)</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n^d)</annotation></semantics></math></p>
+<blockquote>
+<p><strong>Here p = log_b a. In fact, it is the growth exponent of the
+number of leaves.</strong> Can we still sum this way if g is another
+function or if the subproblems have different sizes?</p>
+</blockquote>
+<h3 id="perturb-the-problem-where-does-the-old-method-fail">1.3 Perturb
+the problem: where does the old method fail?</h3>
+<h4 id="obstacle-one-the-work-is-no-longer-exactly-a-power">1.3.1
+Obstacle one: the work is no longer exactly a power</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>n</mi><mrow><mo>log</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+\frac{n}{\log n}</annotation></semantics></math></p>
+<p>Each level remains regular, but its work is now n/(log n − j log 2),
+no longer a geometric series. Although n/log n is smaller than n, their
+ratio is not a positive polynomial power. The classical three cases do
+not directly apply. We will find that the tight bound is Θ(n log log n),
+not Θ(n log n).</p>
+<h4 id="obstacle-two-unequal-subproblem-sizes-separate-level-from-scale">1.3.2
+Obstacle two: unequal subproblem sizes separate level from scale</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=T(n/4)+T(3n/4)+cn</annotation></semantics></math></p>
+<figure>
+<img src="assets/akra-bazzi-fig-05-388.webp" style="width:94.0%" alt="Unequal branch sizes disrupt the regular levels" loading="lazy">
+<figcaption aria-hidden="true">Unequal branch sizes disrupt the regular
+levels</figcaption>
+</figure>
+<p>Starting at 64 gives 16 and 48 at the first level, then 4, 12, 12 and
+36 at the second. The branches also stop at different depths.</p>
+<p>Nodes at level j no longer share one size. The foundation of the old
+level-by-level summation is lost.</p>
+<blockquote>
+<p><strong>The problem is not that the recursion tree ceases to exist,
+but that the traditional summation order fails.</strong> If we cannot
+combine nodes by level, is there another way to organize the tree?</p>
+</blockquote>
+<h2 id="count-the-leaves-find-the-natural-scale">2. Count the leaves:
+find the natural scale</h2>
+<h3 id="split-the-total-work-into-two-parts">2.1 Split the total work
+into two parts</h3>
+<p>Begin with the simplest accounting. Let each leaf cost 1, and let an
+internal node v have size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>
+and work
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>).
+The total work decomposes exactly as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><msub><mi>I</mi><mi>x</mi></msub></mrow></munder><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=L(x)+\sum_{v\in I_x}g(u_v)</annotation></semantics></math></p>
+<p>Here L(x) is the leaf count and I_x is the set of internal nodes. The
+internal nodes are hard to combine, so compute the easier part first:
+how many leaves does the tree have?</p>
+<figure>
+<img src="assets/akra-leaves-en.png" style="width:94.0%" alt="Separating leaves from internal nodes" loading="lazy">
+<figcaption aria-hidden="true">Separating leaves from internal
+nodes</figcaption>
+</figure>
+<p>In an actual recursion tree, branches stop at different depths. The
+illustration shows a finite prefix.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>
+be a fixed stopping threshold. Every true leaf has size at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>.
+If we double or quadruple the root size, how does the leaf count
+grow?</p>
+<blockquote>
+<p><strong>The first step is not to guess
+T(x)/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>,
+but to count the leaves.</strong> Only after doing so do we have a
+reason to use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>
+to measure the entire tree.</p>
+</blockquote>
+<h3 id="where-does-that-mysterious-p-come-from">2.2 Where does that
+mysterious p come from?</h3>
+<p>First consider a recurrence without rounding:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+is a positive integer and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>
+is a subproblem scaling factor. Assign a node of size u a “weight”
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>.
+Can we choose p so that the parent’s weight equals the sum of its
+children’s weights?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>p</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">u^p=\sum_{i=1}^{k}a_i(b_i u)^p</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{k}a_i b_i^p=1</annotation></semantics></math></p>
+<p>The left side is strictly decreasing in p, from infinity to zero, so
+it has a unique real solution. Repeatedly replacing parents by their
+children therefore preserves the total weight.</p>
+<figure>
+<img src="assets/akra-bazzi-fig-07-376.webp" style="width:94.0%" alt="Conservation of weight" loading="lazy">
+<figcaption aria-hidden="true">Conservation of weight</figcaption>
+</figure>
+<p>For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>1</mn></msub><annotation encoding="application/x-tex">b_{1}</annotation></semantics></math>=1/4,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_{2}</annotation></semantics></math>=3/4,
+and p=1. The weights of parent and children balance.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mo>ℓ</mo><mo>∈</mo><msub><mi>ℒ</mi><mi>x</mi></msub></mrow></munder><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><mo>=</mo><msup><mi>x</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">\sum_{\ell\in\mathcal{L}_x}u_\ell^p=x^p</annotation></semantics></math></p>
+<p>Every leaf has size in (b_min
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>],
+so its weight lies between two positive constants. The total leaf weight
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>,
+and thus the number of leaves is of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(x)=\Theta(x^p)</annotation></semantics></math></p>
+<blockquote>
+<p><strong>p measures the growth rate of the leaf count.</strong> The
+Master Theorem is a special case of the same equation: a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><annotation encoding="application/x-tex">b^{-p}</annotation></semantics></math>=1,
+hence p=log_b a.</p>
+</blockquote>
+<h2 id="amortize-over-leaves-change-the-summation-order">3. Amortize
+over leaves: change the summation order</h2>
+<h3 id="distribute-the-work-at-internal-nodes-among-the-leaves">3.1
+Distribute the work at internal nodes among the leaves</h3>
+<p>We know the leaf count, but not the internal work. Change the
+bookkeeping: an internal node v spends
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>),
+which we divide equally among its
+L(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)
+descendant leaves. Each receives
+g(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)/L(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>v</mi></msub><annotation encoding="application/x-tex">u_{v}</annotation></semantics></math>)
+from v.</p>
+<figure>
+<img src="assets/akra-amortization-en.png" style="width:94.0%" alt="Charging the work of every internal node to its leaves" loading="lazy">
+<figcaption aria-hidden="true">Charging the work of every internal node
+to its leaves</figcaption>
+</figure>
+<p>The four leaves receive 7, 7, 8 and 8 (including their own cost 1).
+The total is 30, equal to 12+6+8+4 in the original tree.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">C(\ell)=1+\sum_{v\in P(\ell)}\frac{g(u_v)}{L(u_v)}</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\ell)</annotation></semantics></math>
+is the set of internal nodes on the path from the root to leaf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>.
+Compute the bill for each leaf first, and then add all bills. No work
+has been added or lost.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mo>ℓ</mo><mo>∈</mo><msub><mi>ℒ</mi><mi>x</mi></msub></mrow></munder><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>C</mi><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">T(x)=\sum_{\ell\in\mathcal{L}_x}C(\ell)=L(x)\,\overline{C}</annotation></semantics></math></p>
+<blockquote>
+<p><strong>Sum over the tree = leaf count × average bill per
+leaf.</strong> This changes not only the order of summation, but also
+transforms a tree problem into a path problem.</p>
+</blockquote>
+<h3 id="why-can-we-study-a-single-random-path">3.2 Why can we study a
+single random path?</h3>
+<p>We want the arithmetic mean of the leaf bills. Interpret the factor
+1/L(x) in front of each leaf’s bill as the probability of choosing that
+leaf. Then the arithmetic mean and expectation are the same.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>C</mi><mo accent="true">¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mo accent="false">ℓ</mo></munder><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{C}=\frac{1}{L(x)}\sum_\ell C(\ell)=\mathbb{E}[C(\ell)]</annotation></semantics></math></p>
+<h4 id="how-do-we-choose-randomly-from-the-root-to-select-leaves-uniformly">3.2.1
+How do we choose randomly from the root to select leaves uniformly?</h4>
+<p>A child with more descendant leaves is more likely to contain the
+selected leaf. At a node of size u, the probability of selecting a
+particular child of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>u
+should be</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mtext mathvariant="normal">child </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo>∣</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Pr(\text{child }i\mid u)=\frac{L(b_i u)}{L(u)}</annotation></semantics></math></p>
+<figure>
+<img src="assets/akra-bazzi-fig-09-401.webp" style="width:94.0%" alt="A random path that samples leaves uniformly" loading="lazy">
+<figcaption aria-hidden="true">A random path that samples leaves
+uniformly</figcaption>
+</figure>
+<p>The labels here are descendant leaf counts, not subproblem sizes.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>⋯</mi><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{L(u_1)}{L(x)}\frac{L(u_2)}{L(u_1)}\cdots\frac{1}{L(u_m)}=\frac{1}{L(x)}</annotation></semantics></math></p>
+<p>Numerators and denominators cancel along the path. Every leaf has
+exactly the same probability of being sampled.</p>
+<blockquote>
+<p><strong>The average over all discrete paths is the expectation over
+one random path.</strong> But we only know L(u) is of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>;
+we cannot replace its ratio directly by the exact value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">b_{i}^{p}</annotation></semantics></math>.</p>
+</blockquote>
+<h3 id="one-more-change-makes-the-random-path-simpler">3.3 One more
+change makes the random path simpler</h3>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+is conserved and L(u) is also of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>,
+change each leaf’s weight from 1 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><annotation encoding="application/x-tex">u_\ell^p</annotation></semantics></math>.
+Instead of sampling leaves uniformly, sample them in proportion to their
+weight.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><mi>/</mi><msup><mi>x</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">\Pr(\ell)=u_\ell^p/x^p</annotation></semantics></math></p>
+<p>At an internal node of size u, each child’s total leaf weight is
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><annotation encoding="application/x-tex">(b_i u)^p</annotation></semantics></math>.
+The probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>
+of choosing a type-i child is therefore exactly</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q_i=\frac{a_i(b_i u)^p}{u^p}=a_i b_i^p,\quad\sum_i q_i=1</annotation></semantics></math></p>
+<h4 id="distribute-internal-work-in-proportion-to-leaf-weights">3.3.1
+Distribute internal work in proportion to leaf weights</h4>
+<p>An internal node v distributes its work
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(u_v)</annotation></semantics></math>
+to leaf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+in the amount
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>u</mi><mo>ℓ</mo><mi>p</mi></msubsup><mi>/</mi><msubsup><mi>u</mi><mi>v</mi><mi>p</mi></msubsup></mrow><annotation encoding="application/x-tex">g(u_v)u_\ell^p/u_v^p</annotation></semantics></math>.
+Divide total work by the root weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^p</annotation></semantics></math>
+to obtain an average over a random path.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">h(u)=\frac{g(u)}{u^p}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>x</mi><mi>p</mi></msup></mfrac><mo>=</mo><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>τ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msubsup><mi>U</mi><mi>τ</mi><mi>p</mi></msubsup></mfrac><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{T(x)}{x^p}=\mathbb{E}\!\left[\frac{T(U_\tau)}{U_\tau^p}+\sum_{j=0}^{\tau-1}h(U_j)\right]</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>0</mn></msub><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">U_0=x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><msub><mi>U</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">U_{j+1}=b_i U_j</annotation></semantics></math>,
+choosing type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+is the first step to reach the stopping threshold. Base-case work is
+bounded above and below by positive constants, so the first term in the
+expectation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>.</p>
+<blockquote>
+<p><strong>Dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+is not an arbitrary algebraic trick.</strong> It arises naturally from
+amortizing work over leaves and makes the selection probabilities
+independent of problem size.</p>
+</blockquote>
+<h2 id="logarithmic-scale-and-stieltjes-integration">4. Logarithmic
+scale and Stieltjes integration</h2>
+<h3 id="how-can-a-sum-along-a-discrete-path-become-an-integral">4.1 How
+can a sum along a discrete path become an integral?</h3>
+<p>The problem has been reduced to summing h(u) at sizes x,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>x,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_{j}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>x,
+and so on along a path. Begin with just one scaling factor b=1/2.</p>
+<figure>
+<img src="assets/akra-bazzi-fig-11-228.webp" style="width:94.0%" alt="Sampling points on the original scale" loading="lazy">
+<figcaption aria-hidden="true">Sampling points on the original
+scale</figcaption>
+</figure>
+<p>Original scale: sampling points shrink proportionally and are
+unevenly spaced.</p>
+<figure>
+<img src="assets/akra-bazzi-fig-11-386.webp" style="width:94.0%" alt="Sampling points on the logarithmic scale" loading="lazy">
+<figcaption aria-hidden="true">Sampling points on the logarithmic
+scale</figcaption>
+</figure>
+<p>Logarithmic coordinates: proportional scaling becomes equally spaced
+translation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t=\log(x/u),\quad u=xe^{-t},\quad F_x(t)=h(xe^{-t})</annotation></semantics></math></p>
+<p>With a single scaling factor, the distance between successive
+sampling points on the t-axis is log(1/b). The sum of equally weighted
+samples resembles a Riemann sum, differing by a constant spacing
+factor.</p>
+<blockquote>
+<p><strong>Taking logarithms is not just a cosmetic trick.</strong> We
+want to turn multiplicative scales along a recursion path into additive
+steps, allowing us to sum along a scale axis.</p>
+</blockquote>
+<h3 id="how-do-we-sum-unevenly-spaced-points-exactly">4.2 How do we sum
+unevenly spaced points exactly?</h3>
+<p>With different subproblem scaling factors, the steps on the
+logarithmic axis differ as well. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Δ_{i}</annotation></semantics></math>=log(1/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>).
+Each step selects one of these positive lengths.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>j</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>j</mi></munderover><msub><mi>Δ</mi><msub><mi>i</mi><mi>r</mi></msub></msub></mrow><annotation encoding="application/x-tex">S_0=0,\qquad S_j=\log(x/U_j)=\sum_{r=1}^j\Delta_{i_r}</annotation></semantics></math></p>
+<figure>
+<img src="assets/akra-irregular-en.png" style="width:94.0%" alt="Unevenly spaced points with unit weight" loading="lazy">
+<figcaption aria-hidden="true">Unevenly spaced points with unit
+weight</figcaption>
+</figure>
+<p>The same six unit-weight sampling points, now with unequal
+spacing.</p>
+<p>Ordinary Riemann sums weight by interval length, whereas every visit
+here has weight 1. We cannot simply replace the discrete sum by an
+ordinary integral. We need a different kind of integral.</p>
+<h4 id="the-riemannstieltjes-integral">4.2.1 The Riemann–Stieltjes
+integral</h4>
+<p>Imagine a staircase counting function N(t): it jumps by 1 at each
+sample on the path and remains constant between samples. Using dN(t)
+rather than dt as the integration weight retains every point.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>S</mi><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{j=0}^{\tau-1} F_x(S_j)=F_x(0)+\int_{(0,S_{\tau-1}]} F_x(t)\,dN(t)</annotation></semantics></math></p>
+<blockquote>
+<p><strong>The discrete sum and the Stieltjes integral are exactly equal
+here.</strong> Next ask what the mean increment of this staircase looks
+like when averaged over random paths.</p>
+</blockquote>
+<h3 id="a-single-staircase-is-not-smooth.-what-about-the-average">4.3 A
+single staircase is not smooth. What about the average?</h3>
+<p>Following the previous construction, let N(t) count visits to
+internal nodes up to time t. Each sample contributes a unit jump,
+representing the discrete sum exactly.</p>
+<figure>
+<img src="assets/akra-staircase-en.png" style="width:94.0%" alt="The staircase counting function" loading="lazy">
+<figcaption aria-hidden="true">The staircase counting
+function</figcaption>
+</figure>
+<p>The increment dN has unit mass at each visit and vanishes
+elsewhere.</p>
+<h4 id="temporarily-extend-the-random-path-indefinitely-without-a-stopping-threshold">4.3.1
+Temporarily extend the random path indefinitely, without a stopping
+threshold</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Δ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu=\mathbb{E}[\Delta]=\sum_i q_i\log(1/b_i)</annotation></semantics></math></p>
+<p>Steps are independent and identically distributed, with mean μ.
+Denote by U(t) the expected number of visits up to t (including the
+starting point) on an infinite path. Renewal theory tells us U(t)/t →
+1/μ.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>Δ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>&lt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U(t)=1+\sum_i q_iU(t-\Delta_i),\quad U(t)=0\ (t&lt;0)</annotation></semantics></math></p>
+<p>Note that the long-run mean density is not a pointwise derivative.
+Even after averaging, U may retain jumps.</p>
+<blockquote>
+<p><strong>The stable density 1/μ explains why an integral appears so
+naturally.</strong> To obtain a rigorous Θ bound, we still need to
+control how the function changes between consecutive sampling
+points.</p>
+</blockquote>
+<h3 id="how-can-we-rigorously-pass-from-the-discrete-sum-to-the-integral">4.4
+How can we rigorously pass from the discrete sum to the integral?</h3>
+<p>All steps lie between positive constants Δ_min and Δ_max. If g varies
+by at most constant factors over intervals of fixed size ratio (as do
+powers multiplied by logarithmic powers), so does
+h=g/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>.
+Thus F_x(t) on each interval is comparable in order to its left endpoint
+value
+F_x(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>j</mi></msub><annotation encoding="application/x-tex">S_{j}</annotation></semantics></math>).</p>
+<figure>
+<img src="assets/akra-integral-en.png" style="width:94.0%" alt="Comparing the discrete samples with the area under the curve" loading="lazy">
+<figcaption aria-hidden="true">Comparing the discrete samples with the
+area under the curve</figcaption>
+</figure>
+<p>The area of each interval is of the same order as the left endpoint
+value: widths are bounded above and below, and function values within
+the interval are comparable.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><msub><mi>S</mi><mi>j</mi></msub><msub><mi>S</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></msubsup><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_{S_j}^{S_{j+1}}F_x(t)\,dt=\Theta(F_x(S_j))</annotation></semantics></math></p>
+<p>Summing over intervals yields the following order relation. The
+endpoint Sτ corresponds to leaf size Uτ, in the fixed interval [b_min
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>];
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math>
+large enough that this interval lies in [1,∞).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>S</mi><mi>τ</mi></msub></msubsup><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{j=0}^{\tau-1}h(U_j)=\Theta\!\left(\int_0^{S_\tau}h(xe^{-t})\,dt\right)</annotation></semantics></math></p>
+<p>All comparison constants are independent of the path and the root
+size. Adding the base-case Θ(1) allows the lower integral limit to be
+replaced by 1; the order relation therefore remains valid after taking
+expectations.</p>
+<blockquote>
+<p><strong>This comparison need not wait for the renewal process to
+converge.</strong> Renewal density is an elegant discovery clue; bounded
+step lengths and scale comparability give a rigorous order-of-growth
+argument.</p>
+</blockquote>
+<h2 id="the-theorem-and-worked-examples">5. The theorem and worked
+examples</h2>
+<h3 id="the-integral-formula-finally-emerges-on-its-own">5.1 The
+integral formula finally emerges on its own</h3>
+<p>Return to the weighted amortization identity in Section 3.3. Replace
+the discrete path sum with the integral, then transform the logarithmic
+coordinate back to problem size u. Since t=log(x/u), we have
+dt=−du/u.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mrow><mo>log</mo><mi>x</mi></mrow></msubsup><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>u</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_0^{\log x}h(xe^{-t})\,dt=\int_1^x\frac{h(u)}{u}\,du</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">=\int_1^x\frac{g(u)}{u^{p+1}}\,du</annotation></semantics></math></p>
+<p>The Akra–Bazzi theorem (unperturbed form)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta\!\left(x^p\left[1+\int_1^x\frac{g(u)}{u^{p+1}}\,du\right]\right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i a_i b_i^p=1</annotation></semantics></math></p>
+<p>Conditions:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>&gt;0,
+0&lt;<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_{i}</annotation></semantics></math>&lt;1,
+with finitely many fixed branch types; base cases are Θ(1); g is
+nonnegative, locally integrable and comparable within constant factors
+on fixed-ratio scale intervals. The leaf-counting argument starts with
+integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>;
+general positive real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+can be interpreted as recursive weights.</p>
+<h4 id="strong-form-tolerating-small-rounding-perturbations">5.1.1
+Strong form: tolerating small rounding perturbations</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>x</mi><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>r</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><msup><mo>log</mo><mn>2</mn></msup><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\sum_i a_iT(b_ix+r_i(x))+g(x),\quad |r_i(x)|=O(x/\log^2x)</annotation></semantics></math></p>
+<p>Under the usual regularity and contraction conditions of the strong
+form, the asymptotic conclusion is unchanged. This covers ordinary floor
+and ceiling operations.</p>
+<blockquote>
+<p><strong>Where does the extra 1/u in the formula come from?</strong>
+It is not an arbitrary added power; it comes from the differential when
+converting the scale variable t=log(x/u) back to u.</p>
+</blockquote>
+<h3 id="if-g-is-a-power-where-do-the-three-cases-come-from">5.2 If g is
+a power, where do the three cases come from?</h3>
+<p>Return to
+T(n)=aT(n/b)+Θ(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>d</mi></msup><annotation encoding="application/x-tex">n^{d}</annotation></semantics></math>).
+The scaling factor is 1/b, and the conservation equation gives p=log_b
+a. All we need to study is the following integral.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}\,du</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d &lt; p</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>u</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}du=\Theta(1)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^p)</annotation></semantics></math></p>
+<p>The integral remains finite even as the upper limit goes to infinity.
+Leaves dominate the total work.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d = p</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo>=</mo><mo>log</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^x\frac{du}{u}=\log x</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo>log</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^p\log x)</annotation></semantics></math></p>
+<p>Every unit of logarithmic scale contributes equally.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">d &gt; p</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>u</mi><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mrow><mi>d</mi><mo>−</mo><mi>p</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\int_1^x u^{d-p-1}du=\Theta(x^{d-p})</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\Theta(x^d)</annotation></semantics></math></p>
+<p>The integral grows with the upper limit. Work near the coarse scales
+dominates.</p>
+<blockquote>
+<p><strong>The Master Theorem is not a separate rule.</strong> It is
+precisely the three integral behaviors of the Akra–Bazzi theorem for a
+single scaling ratio and power-law work.</p>
+</blockquote>
+<h3 id="unequal-sizes-and-critical-work-functions-are-both-solvable">5.3
+Unequal sizes and critical work functions are both solvable</h3>
+<h4 id="example-one-two-different-subproblem-sizes">5.3.1 Example one:
+two different subproblem sizes</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=T(n/4)+T(3n/4)+n</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(1/4)^p+(3/4)^p=1\quad\Longrightarrow\quad p=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n\left[1+\int_1^n\frac{du}{u}\right]\right)=\Theta(n\log n)</annotation></semantics></math></p>
+<p>The root is no longer divided equally, but the sum of sizes is
+conserved. Even though the children have different sizes, the leaf
+growth exponent is still 1. There is no need to force the tree into a
+regular shape.</p>
+<h4 id="example-two-the-gap-in-the-classical-master-theorem">5.3.2
+Example two: the gap in the classical Master Theorem</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>n</mi><mrow><mo>log</mo><mi>n</mi></mrow></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+\frac{n}{\log n}\quad(n\geq 2)</annotation></semantics></math></p>
+<p>Here p=1. To avoid the singularity at log 1=0, start the integral at
+2 (define small sizes separately).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>u</mi><mo>log</mo><mi>u</mi></mrow></mfrac><mo>=</mo><mo>log</mo><mo>log</mo><mi>n</mi><mo>−</mo><mo>log</mo><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\int_2^n\frac{du}{u\log u}=\log\log n-\log\log 2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta(n\log\log n)</annotation></semantics></math></p>
+<p>Thus Akra–Bazzi is useful even when subproblem sizes are equal. The
+new integral formula handles non-power-law work even on regular
+recursion trees.</p>
+<blockquote>
+<p><strong>The two obstacles are overcome by the same formula:</strong>
+the separation of levels from scales, and the disappearance of a
+geometric series of level sums.</p>
+</blockquote>
+<h3 id="what-if-a_i-is-not-an-integer">5.4 What if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+is not an integer?</h3>
+<h4 id="example-three-several-branch-types-and-a-logarithmic-factor">5.4.1
+Example three: several branch types and a logarithmic factor</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">T(n)=2T(n/4)+3T(n/6)+n\log n</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>+</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(1/4)^p+3(1/6)^p=1\quad\Rightarrow\quad p=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mo>log</mo><mi>u</mi></mrow><mi>u</mi></mfrac><mi>d</mi><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n\left[1+\int_1^n\frac{\log u}{u}du\right]\right)=\Theta(n\log^2 n)</annotation></semantics></math></p>
+<p>Note that each type need not contain just one subproblem.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+represents the total recursive weight of that type.</p>
+<h4 id="example-four-a_i-need-not-be-integer-and-p-may-even-be-negative">5.4.2
+Example four:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math>
+need not be integer, and p may even be negative</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">T(n)=\frac{1}{2}T(n/2)+\frac{1}{n}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{1}{2}(1/2)^p=1\quad\Rightarrow\quad p=-1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mi>n</mi></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)=\Theta\!\left(n^{-1}\left[1+\int_1^n\frac{du}{u}\right]\right)=\Theta(\log n/n)</annotation></semantics></math></p>
+<p>We cannot interpret 1/2 as half an actual subproblem. This is a
+general linear recurrence. But let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>b</mi><mi>i</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">b_{i}^{p}</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_{i}</annotation></semantics></math>
+are still probabilities. Divide the recurrence by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+to obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mfrac><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mfrac><mo>+</mo><mfrac><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>u</mi><mi>p</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{T(u)}{u^p}=\sum_i q_i\frac{T(b_i u)}{(b_i u)^p}+\frac{g(u)}{u^p}</annotation></semantics></math></p>
+<p>Repeatedly expand along a randomly selected branch to recover the
+expectation identity of Section 3.3.</p>
+<blockquote>
+<p><strong>Algebraic manipulation can now serve as an independent proof
+tool.</strong> We discovered the identity by counting leaves and
+amortizing over them; once discovered, the compact equation is no longer
+mysterious.</p>
+</blockquote>
+<h2 id="how-did-we-discover-the-theorem-step-by-step">6. How did we
+discover the theorem, step by step?</h2>
+<h4 id="observe-the-master-theorem">6.1 Observe the Master Theorem</h4>
+<p>Equal sizes at each level allow us to combine by level; perturb the
+problem to expose the obstacle to the old method.</p>
+<h4 id="count-the-leaves">6.2 Count the leaves</h4>
+<p>Find the weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>
+conserved between parents and children, yielding leaf count
+Θ(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>p</mi></msup><annotation encoding="application/x-tex">x^{p}</annotation></semantics></math>).</p>
+<h4 id="change-the-summation-order">6.3 Change the summation order</h4>
+<p>Amortize internal work over descendant leaves to obtain the natural
+normalization
+g(u)/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mi>p</mi></msup><annotation encoding="application/x-tex">u^{p}</annotation></semantics></math>.</p>
+<h4 id="turn-the-arithmetic-mean-into-an-expectation">6.4 Turn the
+arithmetic mean into an expectation</h4>
+<p>Sample according to leaf weights, transforming the average over the
+entire tree into the expectation over a random path.</p>
+<h4 id="take-logarithms-and-integrate">6.5 Take logarithms and
+integrate</h4>
+<p>Multiplicative scaling becomes additive; Stieltjes integration
+records the sum exactly, and stable scales lead to ordinary
+integrals.</p>
+<p><strong>One discovery strategy runs throughout this
+story:</strong></p>
+<p>When the old way of combining terms breaks down, find a new invariant
+and reorganize the very same sum.</p>
+<p><strong>Original lecture notes and historical sources
+(links)</strong></p>
+<p>Dongbo Bu: Solving Recurrences in Divide-and-Conquer Algorithms
+(original 25-page lecture notes); Bentley, Haken, Saxe (1980), A General
+Method for Solving Divide-and-Conquer Recurrences; Akra &amp; Bazzi
+(1998), On the Solution of Linear Recurrence Equations, 10:195–210;
+Leighton (1996), Notes on Better Master Theorems for Divide-and-Conquer
+Recurrences; Bazzi interview and photo: AUB, Cogs &amp; Caffeine, issue
+3 (2022), p. 85.</p>
+<p><strong>Sources:</strong> <a href="../essays/master-akra-bazzi.html">Original lecture notes
+(Chinese)</a> · <a href="https://doi.org/10.1145/1008861.1008865">Bentley, Haken, Saxe
+(1980)</a> · <a href="https://doi.org/10.1023/A:1018373005182">Akra
+&amp; Bazzi (1998)</a> · <a href="https://www.ccs.neu.edu/home/vip/teach/Algorithms/2_recurrences/lecture_notes/leighton96_better_master_thoerem.pdf">Leighton
+(1996)</a> · <a href="https://www.aub.edu.lb/msfea/Documents/CC-EI/msfea-cogs-and-caffeine-issue3.pdf#page=85">Bazzi
+interview and photograph</a>.</p>
+</article></div><div class="series-nav"><a href="index.html">All episodes</a><a href="cayley-hamilton-en.html">Episode 1 · Cayley–Hamilton Theorem</a><a href="finite-element-en.html">Episode 2 · Finite Element Method</a></div></main><footer>Dongbo Bu · Trace2Discovery · <a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>

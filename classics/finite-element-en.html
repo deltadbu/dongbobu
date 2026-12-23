@@ -1,0 +1,606 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rediscovering the Finite Element Method | Dongbo Bu</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/finite-element-en.html"><link rel="alternate" hreflang="en" href="https://deltadbu.github.io/dongbobu/classics/finite-element-en.html"><link rel="alternate" hreflang="zh-CN" href="https://deltadbu.github.io/dongbobu/classics/finite-element.html"><link rel="alternate" hreflang="x-default" href="https://deltadbu.github.io/dongbobu/classics/finite-element-en.html"><meta name="description" content="From weighted integration in one dimension to weak derivatives, triangular meshes, hat functions and Lagrangian duality."><meta property="og:title" content="Rediscovering the Finite Element Method"><meta property="og:description" content="From weighted integration in one dimension to weak derivatives, triangular meshes, hat functions and Lagrangian duality."><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/finite-element-en.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rediscovering the Finite Element Method", "description": "From weighted integration in one dimension to weak derivatives, triangular meshes, hat functions and Lagrangian duality.", "url": "https://deltadbu.github.io/dongbobu/classics/finite-element-en.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Dongbo Bu", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../index.html"><strong>Dongbo Bu</strong></a><nav aria-label="Site navigation"><a href="../index.html">Home</a><a href="index.html">Rediscovering Classics</a><a href="finite-element.html" hreflang="zh-CN" lang="zh-CN">中文版</a></nav></header><main><div class="hero"><img src="assets/finite-element-en-cover.webp" alt="Rediscovering the Finite Element Method cover" width="420" height="594"><div><span class="eyebrow">Rediscovering Classics · Episode 2</span><h1>Rediscovering the Finite Element Method</h1><p>From weighted integration in one dimension to weak derivatives, triangular meshes, hat functions and Lagrangian duality.</p><p class="author">Dongbo Bu · A pedagogical reconstruction, not a historical transcript</p><div class="link-row"><a class="download" href="finite-element-en.pdf" download>Download English PDF</a><a href="finite-element.html" hreflang="zh-CN" lang="zh-CN">中文 HTML</a><a href="finite-element.pdf" hreflang="zh-CN" lang="zh-CN">中文 PDF</a></div></div></div><div class="reading"><aside class="toc"><strong>In this episode</strong><ul><li><a href="#what-is-the-finite-element-method">0. What is the finite element
+method?</a></li><li><a href="#how-could-we-have-thought-of-the-finite-element-method">1. How
+could we have thought of the finite element method?</a></li><li><a href="#how-can-we-examine-just-a-small-interval">2. How can we examine
+just a small interval?</a></li><li><a href="#who-should-do-the-differentiating">3. Who should do the
+differentiating?</a></li><li><a href="#from-arbitrary-test-functions-to-a-hat">4. From arbitrary test
+functions to a hat</a></li><li><a href="#solve-a-second-order-equation-with-two-straight-segments">5.
+Solve a second-order equation with two straight segments</a></li><li><a href="#both-segments-are-straight.-where-is-the-bending">6. Both
+segments are straight. Where is the bending?</a></li><li><a href="#what-exactly-is-triangulated">7. What exactly is
+triangulated?</a></li><li><a href="#how-high-should-the-center-of-the-square-rise">8. How high
+should the center of the square rise?</a></li><li><a href="#divide-every-triangle-into-four">9. Divide every triangle into
+four</a></li><li><a href="#how-many-triangles-does-a-hat-cover">10. How many triangles does
+a hat cover?</a></li><li><a href="#which-hats-represent-a-single-triangular-facet">11. Which hats
+represent a single triangular facet?</a></li><li><a href="#can-a-nondifferentiable-function-have-a-derivative">12. Can a
+nondifferentiable function have a derivative?</a></li><li><a href="#bending-is-concentrated-at-corners-and-edges">13. Bending is
+concentrated at corners and edges</a></li><li><a href="#a-familiar-step-from-linear-programming">14. A familiar step
+from linear programming</a></li><li><a href="#matrix-transposition-and-integration-by-parts">15. Matrix
+transposition and integration by parts</a></li><li><a href="#differential-equations-have-lagrangians-too">16. Differential
+equations have Lagrangians too</a></li><li><a href="#where-do-the-paths-meet">17. Where do the paths meet?</a></li></ul></aside><article class="article-body"><h2 id="what-is-the-finite-element-method">0. What is the finite element
+method?</h2>
+<h3 id="what-problem-does-it-solve">0.1 What problem does it solve?</h3>
+<p>How does a dam deform under water pressure? How is temperature
+distributed across a heated metal plate? Many engineering problems
+ultimately amount to solving differential equations on a given domain
+with specified boundary conditions.</p>
+<p>Exact solutions on complicated domains, however, are often hard to
+obtain. The finite element method approximates an unknown function using
+finitely many simple local functions, turning the differential equation
+into a system of algebraic equations that a computer can solve.</p>
+<blockquote>
+<p>Differential equation → integral formulation → piecewise
+approximation → system of equations. In two dimensions, we first
+partition the domain (the region of integration), then construct an
+approximation on each element.</p>
+</blockquote>
+<h3 id="two-roads-to-the-same-mathematical-method">0.2 Two roads to the
+same mathematical method</h3>
+<ul>
+<li><strong>1943:</strong> Richard Courant used piecewise linear
+approximations on triangles to tackle variational problems, an early
+precursor of finite elements.</li>
+<li><strong>1956–1960:</strong> Turner, Clough and colleagues developed
+element-based discretization through aircraft structural analysis.
+Clough introduced the name “finite element” in 1960.</li>
+<li><strong>1959–1964:</strong> The Institute of Computing Technology,
+Chinese Academy of Sciences, undertook stress analysis for the Liujiaxia
+Dam and other dams. Feng Kang led a team using variational principles
+and interpolation on partitions to overcome the limitations of
+conventional calculations.</li>
+<li><strong>1965:</strong> Feng Kang published “Difference Schemes Based
+on Variational Principles,” systematically establishing the mathematical
+foundations and marking the independent development of the finite
+element method in China.</li>
+</ul>
+<div class="photos">
+<figure>
+<img src="assets/feng-cui.webp" loading="lazy" alt="Feng Kang (left) with Cui Junzhi. Feng Kang (1920–1993).">
+<figcaption>
+Feng Kang (left) with Cui Junzhi. Feng Kang (1920–1993).
+</figcaption>
+</figure>
+<figure>
+<img src="assets/feng-group.webp" loading="lazy" alt="Feng Kang (center), Huang Hongci and Zhang Guanquan, October 1978.">
+<figcaption>
+Feng Kang (center), Huang Hongci and Zhang Guanquan, October 1978.
+</figcaption>
+</figure>
+</div>
+<h3 id="how-might-we-rediscover-it">0.3 How might we rediscover it?</h3>
+<p>Let us not rush into triangulation. Start with a one-dimensional
+differential equation. Why does multiplying by an arbitrary function v,
+integrating, and then integrating by parts naturally lead to piecewise
+linear approximations?</p>
+<p>Historical sources and photographs: <a href="https://www.cas.cn/zt/sszt/75yq/zlzq/202409/t20240913_5031769.shtml">Chinese
+Academy of Sciences: the independent invention of finite elements</a>,
+<a href="https://www.cas.cn/zj/ys1/bn/202611/t20261124_5124974.shtml">CAS
+historical chronology: 1965</a>, and the <a href="https://exhibits.library.iit.edu/page/FEM">IIT Library</a>.</p>
+<h2 id="how-could-we-have-thought-of-the-finite-element-method">1. How
+could we have thought of the finite element method?</h2>
+<p>A piecewise straight line has zero second derivative on every
+segment. How strange to use it to solve a second-order differential
+equation! Let us begin with a problem fixed at both ends. Given the
+right-hand side f, find the unknown function u.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">-u''(x)=f(x),\qquad 0&lt;x&lt;1,\qquad u(0)=u(1)=0.</annotation></semantics></math></p>
+<h4 id="to-take-one-fewer-derivative-why-not-integrate-once">1.1 To take
+one fewer derivative, why not integrate once?</h4>
+<p>Integrate both sides from 0 to 1. By the fundamental theorem of
+calculus, only the slopes at the two endpoints remain on the left.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>u</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>u</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\int_0^1u''(x)\,dx=u'(0)-u'(1)=\int_0^1f(x)\,dx.</annotation></semantics></math></p>
+<p>The second derivative has indeed disappeared. But does equality of
+the endpoint slope differences imply equality throughout the interior?
+Temporarily replace the two sides by a pair of very simple functions and
+see precisely what integration misses.</p>
+<figure>
+<img src="assets/finite-element-fig-03-391.webp" style="width:94.0%" alt="Comparing ordinary and weighted integrals" loading="lazy">
+<figcaption aria-hidden="true">Comparing ordinary and weighted
+integrals</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>−</mo><mi>x</mi><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x,\ 1-x\quad\longrightarrow\quad 1/2,\ 1/2</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">x^2,\ x(1-x)\quad\longrightarrow\quad 1/3,\ 1/6</annotation></semantics></math></p>
+<p>On the left, the two shaded regions have equal areas, so positive and
+negative differences cancel. On the right, multiplying both functions by
+x gives more weight to the right half, exposing the difference.</p>
+<p>The blue line starts below and ends above, making up exactly for the
+initial deficit. To count the latter half more heavily, the simplest
+trick is to multiply both sides by x. Integrating now reveals a
+discrepancy. But will this work for a different pair of functions?</p>
+<blockquote>
+<p><strong>Comparing totals gives only a necessary condition for the
+original equation.</strong> Since errors at different places may cancel,
+can we examine just a small interval, so errors elsewhere cannot conceal
+them?</p>
+</blockquote>
+<h2 id="how-can-we-examine-just-a-small-interval">2. How can we examine
+just a small interval?</h2>
+<p>Imagine a candidate solution u. To check where it goes wrong,
+subtract the two sides of the original equation and call the difference
+r, the residual. Direct integration merely checks whether the total
+residual is zero.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>u</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r(x)=-u''(x)-f(x),\qquad \int_0^1 r(x)\,dx=0.</annotation></semantics></math></p>
+<p>Now let the weight vary with the location we wish to investigate;
+call it v(x). If we suspect a problem on the right, let v rise there and
+vanish elsewhere. Then even a very large error on the left cannot
+interfere with this particular test.</p>
+<figure>
+<img src="assets/finite-element-fig-04-349.webp" style="width:94.0%" alt="Localizing a test with a weight function" loading="lazy">
+<figcaption aria-hidden="true">Localizing a test with a weight
+function</figcaption>
+</figure>
+<p>Keep the same two functions. The blue curve is their difference, the
+gold curve is the weight, and the yellow region represents the weighted
+integral in this test.</p>
+<p>If r is continuous and positive at some point, it is positive on a
+small interval around that point. Place a nonnegative, nonzero smooth
+bump there: the weighted integral must be positive. The same reasoning
+applies to a negative residual. Thus, if the following equality holds
+for all such v, the residual must vanish everywhere.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≡</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>r</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>C</mi><mi>c</mi><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">r\equiv0\quad\Longleftrightarrow\quad\int_0^1 r v\,dx=0\quad \forall v\in C_c^\infty(0,1).</annotation></semantics></math></p>
+<blockquote>
+<p><strong>This freely chosen weight is the test function.</strong> We
+have recovered the information, but the second derivative has returned.
+Now that we have an extra factor v, could it take over one of the
+differentiations?</p>
+</blockquote>
+<h2 id="who-should-do-the-differentiating">3. Who should do the
+differentiating?</h2>
+<p>Assume for now that u and v are sufficiently smooth. Write the second
+derivative as the derivative of the first derivative, then apply the
+product rule backwards. We obtain the familiar integration-by-parts
+formula.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mi>′</mi><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\int_0^1u''v\,dx=-[u'v]_0^1+\int_0^1u'v'\,dx.</annotation></semantics></math></p>
+<p>Choose v to vanish at both endpoints, and the boundary term in
+brackets disappears. This time u is differentiated once less and v once
+more. Can v take over the remaining differentiation too? Let us
+integrate by parts again.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mi>v</mi><mi>′</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u'v'\,dx=[uv']_0^1-\int_0^1uv''\,dx.</annotation></semantics></math></p>
+<p>This time the boundary conditions on u come into play. Putting the
+two calculations together makes the transformation particularly
+clear.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>″</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>=</mo><mspace width="1.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>=</mo><mspace width="1.0em"></mspace><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-\int_0^1 u''v\,dx\quad=\quad\int_0^1 u'v'\,dx\quad=\quad-\int_0^1 uv''\,dx</annotation></semantics></math></p>
+<p>Differentiate u twice — differentiate each once — differentiate v
+twice</p>
+<p>We originally invited v in only to prevent cancellation of errors at
+different locations. Unexpectedly, v can even take over both
+differentiations from u. This is a genuine benefit: we may not know in
+advance how smooth the solution is, yet we can choose a sufficiently
+smooth test function.</p>
+<p>Recall the piecewise straight line at the beginning. If we eventually
+wish to use such a line for v too, the rightmost expression encounters
+another difficulty.</p>
+<blockquote>
+<p><strong>Of the three integrals, only the middle one requires neither
+function to be differentiated twice.</strong> To see whether it
+accommodates piecewise straight lines, we must first understand how to
+integrate when a slope does not even exist at a corner.</p>
+</blockquote>
+<h2 id="from-arbitrary-test-functions-to-a-hat">4. From arbitrary test
+functions to a hat</h2>
+<p>A continuous piecewise linear function has a definite slope on each
+segment, apart from finitely many corners. We can integrate the products
+of the slopes segment by segment and sum them. The slope values at the
+corners themselves make no difference to the integral.</p>
+<p>Continuity is crucial here. When integrating by parts separately on
+the segments, the values at their common endpoints agree, so the
+oppositely signed boundary terms cancel. Thus the segment-wise slope is
+precisely the first weak derivative of the entire piecewise linear
+function.</p>
+<h4 id="let-u-and-v-each-take-one-derivative">4.1 Let u and v each take
+one derivative</h4>
+<p>Denote by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_0^1(0,1)</annotation></semantics></math>
+the space of functions that vanish at the endpoints and have
+square-integrable first weak derivatives. We can now seek u in this
+larger space, requiring</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="2.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u'v'\,dx=\int_0^1fv\,dx\qquad\forall v\in H_0^1(0,1).</annotation></semantics></math></p>
+<p>This is the weak formulation. Interchanging u and v leaves the left
+side unchanged: it is symmetric. Set v = u and the left side becomes the
+integral of the squared slope. If it is zero, u must be constant; the
+endpoint conditions force that constant to be zero. This is positive
+definiteness.</p>
+<h4 id="if-all-v-must-pass-the-test-why-test-only-one-below">4.2 If all
+v must pass the test, why test only one below?</h4>
+<p>Suppose we use just two straight segments meeting at the midpoint.
+The endpoint heights are fixed, so the only adjustable quantity is the
+midpoint height. A line of this kind generally cannot pass every
+possible test. We therefore also restrict the test functions to the same
+two-segment space. This is where finite-dimensional approximation
+begins.</p>
+<blockquote>
+<p><strong>Call the piecewise linear function of midpoint height 1 the
+hat φ. Every allowable test function is kφ.</strong> If the equality
+holds for φ, multiplying both sides by k gives the equality for kφ.
+Testing this single hat tests the entire small space.</p>
+</blockquote>
+<h2 id="solve-a-second-order-equation-with-two-straight-segments">5.
+Solve a second-order equation with two straight segments</h2>
+<p>Take f = 2. Write down the exact solution for comparison, but use
+only the weak formulation to determine the piecewise linear
+function.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi><mi>″</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">-u''=2,\qquad u(0)=u(1)=0,\qquad u(x)=x(1-x).</annotation></semantics></math></p>
+<h4 id="with-a-single-unknown-how-high-is-the-midpoint">5.1 With a
+single unknown, how high is the midpoint?</h4>
+<p>Divide the interval into two equal parts. Let the hat function φ be 0
+at the endpoints and 1 at the midpoint, joined by straight lines. Any
+such piecewise linear function satisfying the boundary conditions is cφ.
+Set v = φ, and just one equation remains.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>φ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>φ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c\int_0^1(\varphi')^2\,dx=2\int_0^1\varphi\,dx.</annotation></semantics></math></p>
+<p>The slopes of the hat are 2 on the left and −2 on the right. The
+integral on the left is 4; the area under the hat on the right is
+1/2.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>c</mi><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">4c=2\times\frac{1}{2}=1,\qquad c=\frac{1}{4}.</annotation></semantics></math></p>
+<figure>
+<img src="assets/finite-element-fig-07-459.webp" style="width:94.0%" alt="A one-dimensional finite element approximation" loading="lazy">
+<figcaption aria-hidden="true">A one-dimensional finite element
+approximation</figcaption>
+</figure>
+<p>On the left is the test function φ. On the right, the blue curve is
+the exact solution, and the gold piecewise linear curve is the finite
+element approximation.</p>
+<p>The midpoint height is exactly right, though there are errors inside
+the segments. At x = 1/4, the exact value is 3/16 while the
+approximation is 1/8. The finite element solution need only pass every
+test in the chosen finite-dimensional space.</p>
+<blockquote>
+<p><strong>We have found the piecewise linear approximation, but still
+owe an answer to our opening question.</strong> Both segments have zero
+second derivative in their interiors. Where did the 1 we just computed
+come from? Let us split the integral.</p>
+</blockquote>
+<h2 id="both-segments-are-straight.-where-is-the-bending">6. Both
+segments are straight. Where is the bending?</h2>
+<p>The piecewise linear solution has slope 1/2 on the left and −1/2 on
+the right. Denote these by the left and right slopes, and take a test
+function v vanishing at the endpoints. What can it detect?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mi>h</mi></msub><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mi>m</mi><mi>L</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>m</mi><mi>R</mi></msub><msubsup><mo>∫</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mn>1</mn></msubsup><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u_h'v'\,dx=m_L\int_0^{1/2}v'\,dx+m_R\int_{1/2}^1v'\,dx.</annotation></semantics></math></p>
+<p>On the left half, v changes from zero to its midpoint value. On the
+right half it returns to zero. Adding the two terms leaves precisely the
+midpoint value multiplied by the difference in slopes.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mi>h</mi></msub><mi>′</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>L</mi></msub><mo>−</mo><msub><mi>m</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1u_h'v'\,dx=(m_L-m_R)\,v(1/2).</annotation></semantics></math></p>
+<p>For the preceding hat function, the peak height is 1. The left side
+is then 1/2 minus −1/2, exactly 1. This explains why the weak
+formulation can detect the corner of the entire piecewise linear
+function even though each segment is perfectly straight.</p>
+<h4 id="what-if-we-add-another-direction">6.1 What if we add another
+direction?</h4>
+<p>Replace the interval by a unit square. The height now varies not only
+with x but also with y. The one-dimensional slope becomes a
+two-component gradient, and the sum of second derivatives along the two
+directions is the Laplacian.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><msub><mi>u</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla u=(u_x,u_y),\qquad \Delta u=u_{xx}+u_{yy}.</annotation></semantics></math></p>
+<p>In one dimension, we chose the midpoint of the interval and asked how
+high the approximation should be there. In two dimensions we can
+similarly choose the center of the square and ask how high the surface
+should be.</p>
+<blockquote>
+<p><strong>But two dimensions add a geometric question.</strong> A line
+segment is determined by the heights of its two endpoints. If we want to
+assemble a surface from flat facets, how should we divide the underlying
+square?</p>
+</blockquote>
+<h2 id="what-exactly-is-triangulated">7. What exactly is
+triangulated?</h2>
+<p>Three noncollinear points determine a plane. So we first divide the
+integration region Ω in the xy-plane into triangles. Here Ω is the
+domain of u. The mesh is fixed; the heights remain to be determined by
+the equation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Δ</mi><mi>u</mi><mo>=</mo><mi>f</mi><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.222em"></mspace><mi>Ω</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.222em"></mspace><mi>∂</mi><mi>Ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\Delta u=f\quad\mathrm{in}\ \Omega,\qquad u=0\quad\mathrm{on}\ \partial\Omega.</annotation></semantics></math></p>
+<h4 id="from-one-dimension-to-two-integration-by-parts-becomes-greens-identity">7.1
+From one dimension to two: integration by parts becomes Green’s
+identity</h4>
+<p>As in one dimension, direct integration supplies only one condition.
+Multiply by v vanishing on the boundary, then integrate by parts in each
+of the x and y directions. The boundary terms disappear, leaving
+products of slopes in both directions.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>Ω</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>x</mi></msub><msub><mi>v</mi><mi>x</mi></msub><mo>+</mo><msub><mi>u</mi><mi>y</mi></msub><msub><mi>v</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_\Omega (u_xv_x+u_yv_y)\,dA=\int_\Omega fv\,dA,\qquad v\in H_0^1(\Omega).</annotation></semantics></math></p>
+<figure>
+<img src="assets/fem-triangulation-en.png" style="width:94.0%" alt="Triangulating the domain, then constructing a surface" loading="lazy">
+<figcaption aria-hidden="true">Triangulating the domain, then
+constructing a surface</figcaption>
+</figure>
+<p>On each base triangle, take a function of the form ax + by + d. The
+heights of the three vertices determine a plane. Adjacent facets agree
+at both endpoints of their common edge, so they join continuously along
+the entire edge.</p>
+<blockquote>
+<p><strong>Integration is still performed over the base domain.</strong>
+The sloping surface on the right represents function values. In the
+formula dA = dx dy, we use the areas of the triangles on the left.</p>
+</blockquote>
+<h2 id="how-high-should-the-center-of-the-square-rise">8. How high
+should the center of the square rise?</h2>
+<p>Again take f = 2 and solve the equation on the unit square with zero
+values on all four sides. Connect its center P with the four corners.
+Call the tent of central height 1 the hat φ; the approximation is
+obtained by scaling it vertically by c.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Δ</mi><mi>u</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><mi>c</mi><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\Delta u=2,\qquad P=(1/2,1/2),\qquad u_h=c\varphi.</annotation></semantics></math></p>
+<h4 id="raise-the-center-to-1-to-construct-a-two-dimensional-hat">8.1
+Raise the center to 1 to construct a two-dimensional hat</h4>
+<figure>
+<img src="assets/fem-hat-table-en.png" style="width:94.0%" alt="The central hat on a four-triangle mesh" loading="lazy">
+<figcaption aria-hidden="true">The central hat on a four-triangle
+mesh</figcaption>
+</figure>
+<p>Look at the yellow triangle. Its bottom edge has y = 0 and the center
+has y = 1/2, so φ = 2y. Obtain the other three pieces by rotation. Each
+has area 1/4 and gradient magnitude 2.</p>
+<h4 id="set-v-φ-factor-out-c-and-call-the-remaining-integral-a">8.2 Set
+v = φ, factor out c, and call the remaining integral A</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>φ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mn>4</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\int_\Omega|\nabla\varphi|^2\,dA=4\times\frac{1}{4}\times 2^2=4.</annotation></semantics></math></p>
+<p>Next compute the right side. The average of φ over each triangle
+equals the average of its three vertex heights, namely (0 + 0 +
+1)/3.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mn>2</mn><mi>φ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mn>4</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b=\int_\Omega 2\varphi\,dA=4\times\frac{1}{4}\times 2\times\frac{1}{3}=\frac{2}{3}.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>Substituting in Ac = b gives 4c = 2/3, hence the central
+height c = 1/6.</strong> This is the approximation based on four
+triangles. How will the central height change if we refine the mesh?</p>
+</blockquote>
+<h2 id="divide-every-triangle-into-four">9. Divide every triangle into
+four</h2>
+<p>Connect the midpoints of the three edges to divide each triangle into
+four smaller triangles. Boundary heights are still zero. Every
+additional interior node adds one unknown height and a hat function
+peaking at that node.</p>
+<figure>
+<img src="assets/finite-element-fig-11-189.webp" style="width:94.0%" alt="Successive refinements of the triangular mesh" loading="lazy">
+<figcaption aria-hidden="true">Successive refinements of the triangular
+mesh</figcaption>
+</figure>
+<p>4 triangles · 1 unknown; 16 triangles · 5 unknowns; 64 triangles · 25
+unknowns</p>
+<p>Central heights: 0.166667; 0.138889; 0.142157</p>
+<h4 id="from-one-equation-to-a-system">9.1 From one equation to a
+system</h4>
+<p>Every hat is 1 at its own node and 0 at all the others. Testing with
+them one by one produces all the equations.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>∇</mi><msub><mi>φ</mi><mi>i</mi></msub><mo>⋅</mo><mi>∇</mi><msub><mi>φ</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mn>2</mn><msub><mi>φ</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h=\sum_i c_i\varphi_i,\qquad \sum_i\left(\int_\Omega\nabla\varphi_i\cdot\nabla\varphi_j\,dA\right)c_i=\int_\Omega 2\varphi_j\,dA.</annotation></semantics></math></p>
+<p>If two nodes do not share a triangle, the corresponding matrix entry
+is zero. This produces a sparse symmetric positive definite matrix.</p>
+<blockquote>
+<p><strong>Every facet is flat, yet the entire surface can
+bend.</strong> The slope changes at a corner of a piecewise straight
+line; the gradient changes across an edge between facets. The weak
+formulation captures these changes.</p>
+</blockquote>
+<h2 id="how-many-triangles-does-a-hat-cover">10. How many triangles does
+a hat cover?</h2>
+<p>We used the height at each node as an unknown. But there is another
+question worth considering. If the domain is divided into small
+triangles, why construct basis functions around vertices, one hat at a
+time?</p>
+<h4 id="look-outwards-from-an-interior-vertex-p">10.1 Look outwards from
+an interior vertex P</h4>
+<p>Suppose P has n neighbors. In an ordinary conforming triangular mesh,
+these neighbors form a cycle and, together with P, determine n triangles
+around it. The example below takes n = 6.</p>
+<figure>
+<img src="assets/finite-element-fig-12-287.webp" style="width:94.0%" alt="The support of a two-dimensional hat function" loading="lazy">
+<figcaption aria-hidden="true">The support of a two-dimensional hat
+function</figcaption>
+</figure>
+<p>Left: a ring of triangles in the integration domain. Right: raise
+only the center P to height 1, leaving all other vertices at zero.</p>
+<p>Once we raise the center, the three vertex heights determine a plane
+on each triangle. Adjacent planes automatically join at common edges.
+Outside this ring, every vertex height is zero, and so is the function
+everywhere. The hat is therefore a continuous piecewise linear function
+with local support.</p>
+<blockquote>
+<p><strong>A hat at an interior vertex consists of the n triangular
+facets around it.</strong> The value of n depends on the mesh. Neighbors
+of a boundary vertex usually form a chain; with homogeneous boundary
+conditions, only hats at interior vertices are needed.</p>
+</blockquote>
+<h2 id="which-hats-represent-a-single-triangular-facet">11. Which hats
+represent a single triangular facet?</h2>
+<p>We have looked outward from a vertex and seen a whole hat. Now
+reverse the perspective. Consider a single triangle T with vertices A, B
+and C. Which hats contribute in the interior of T?</p>
+<p>Precisely the hats belonging to these three vertices. For clarity,
+show only the restriction of each hat to T. Each plane is 1 at its own
+vertex and 0 at the other two.</p>
+<figure>
+<img src="assets/finite-element-fig-13-267.webp" style="width:94.0%" alt="Three vertex hats restricted to one triangle" loading="lazy">
+<figcaption aria-hidden="true">Three vertex hats restricted to one
+triangle</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>A</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_A|_T</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>B</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_B|_T</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>C</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\varphi_C|_T</annotation></semantics></math></p>
+<p>Let the actual heights at A, B and C be a, b and c. The weighted sum
+of these three linear functions gives the unique plane through the three
+spatial vertices.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi></mi><mi>T</mi></msub><mo>=</mo><mi>a</mi><msub><mi>φ</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>T</mi></msub><mo>+</mo><mi>b</mi><msub><mi>φ</mi><mi>B</mi></msub><msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi></mi><mi>T</mi></msub><mo>+</mo><mi>c</mi><msub><mi>φ</mi><mi>C</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>T</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h|_T=a\varphi_A|_T+b\varphi_B|_T+c\varphi_C|_T.</annotation></semantics></math></p>
+<p>Extending this to the whole mesh with N vertices gives the
+representation below. Each coefficient is exactly the height at a
+vertex. If boundary heights are known, only interior heights need be
+determined.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>c</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>φ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mi>u</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">u_h=\sum_{i=1}^{N}c_i\varphi_i,\qquad \varphi_i(P_j)=\delta_{ij},\qquad c_i=u_h(P_i).</annotation></semantics></math></p>
+<blockquote>
+<p><strong>One hat contributes to several facets; one facet needs only
+the hats at its three vertices.</strong> These nodal basis functions
+span the space of continuous piecewise linear functions and are linearly
+independent. No extra continuity constraints are needed between
+neighboring facets.</p>
+</blockquote>
+<h2 id="can-a-nondifferentiable-function-have-a-derivative">12. Can a
+nondifferentiable function have a derivative?</h2>
+<p>A hat function has no classical derivative at its corners. To reduce
+smoothness requirements, we shifted some of the differentiation to the
+test function. Now turn the question around: can we use this trick to
+define the derivative itself?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>D</mi><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>:=</mo><mi>−</mi><mo>∫</mo><mi>u</mi><mi>v</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>:=</mo><mo>∫</mo><mi>u</mi><mi>v</mi><mi>″</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle Du,v\rangle:=-\int u v'\,dx,\quad\langle D^2u,v\rangle:=\int uv''\,dx.</annotation></semantics></math></p>
+<p>As long as u is locally integrable and v is a smooth, compactly
+supported test function, the right side makes sense. Even when u has no
+classical derivative, its distributional derivative can be defined. If
+that distribution is represented by a locally integrable function, we
+obtain what is usually called a weak derivative.</p>
+<h4 id="try-the-simplest-nondifferentiable-function">12.1 Try the
+simplest nondifferentiable function</h4>
+<figure>
+<img src="assets/fem-distributions-en.png" style="width:94.0%" alt="Absolute value, sign function, and Dirac delta" loading="lazy">
+<figcaption aria-hidden="true">Absolute value, sign function, and Dirac
+delta</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">u(x)=|x|</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>u</mi><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Du=\operatorname{sgn}(x)</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><mo>=</mo><mn>2</mn><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D^2u=2\delta_0</annotation></semantics></math></p>
+<p>From the absolute value to the sign function, and then to the Dirac
+delta (the arrow represents concentrated mass, not a finite function
+height).</p>
+<p>Splitting the integral at the origin gives the distributional
+derivative of the sign function. The endpoint contributions from the two
+sides add up to exactly 2v(0). Thus the jump in slope at the origin is
+preserved precisely.</p>
+<blockquote>
+<p><strong>The distributional derivative is defined even when the
+classical derivative does not exist.</strong> It need not be an ordinary
+function. Here the first derivative is the sign function, and the second
+is a delta distribution concentrated at the origin.</p>
+</blockquote>
+<h2 id="bending-is-concentrated-at-corners-and-edges">13. Bending is
+concentrated at corners and edges</h2>
+<p>Return to the hat function, with base [−1, 1], peak of height 1, and
+zero outside its base. Its successive slopes are 0, 1, −1, 0. Each jump
+in slope contributes to a distributional derivative.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi(x)=\max(0,1-|x|).</annotation></semantics></math></p>
+<figure>
+<img src="assets/finite-element-fig-15-238.webp" style="width:94.0%" alt="Distributional second derivative of a hat" loading="lazy">
+<figcaption aria-hidden="true">Distributional second derivative of a
+hat</figcaption>
+</figure>
+<p>Left endpoint −1; peak 0; right endpoint 1</p>
+<p>+1 −2 +1</p>
+<p>The three gold corners correspond to slope jumps +1, −2 and +1.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>φ</mi><mo>=</mo><msub><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>δ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>δ</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">D^2\varphi=\delta_{-1}-2\delta_0+\delta_1.</annotation></semantics></math></p>
+<p>Hence, for a smooth compactly supported v,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mi>φ</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle D^2\varphi,v\rangle=v(-1)-2v(0)+v(1).</annotation></semantics></math></p>
+<p>The same holds in two dimensions. Let the normal n point from the
+minus side to the plus side of a common edge E, and let δ_E denote line
+measure on E.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>u</mi><mi>h</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>E</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><msubsup><mi>u</mi><mi>h</mi><mo>+</mo></msubsup><mo>−</mo><mi>∇</mi><msubsup><mi>u</mi><mi>h</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>n</mi><mspace width="0.167em"></mspace><msub><mi>δ</mi><mi>E</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta u_h=\sum_{E\,\mathrm{interior}}(\nabla u_h^+-\nabla u_h^-)\cdot n\,\delta_E.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>Even flat facets can carry second-order information.</strong>
+The first-derivative integrals in the weak formulation can read these
+jumps. This is one reason continuous piecewise linear finite elements
+are so useful.</p>
+</blockquote>
+<h2 id="a-familiar-step-from-linear-programming">14. A familiar step
+from linear programming</h2>
+<p>The finite element method involves an intriguing enlargement:
+introducing v, then discovering that it can take over differentiation.
+The duality of linear programming, which we have just discussed, follows
+a similar path of discovery.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></munder><mspace width="0.222em"></mspace><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><mi>A</mi><mi>x</mi><mo>≥</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{x\geq 0}\ c^\top x,\qquad \mathrm{s.t.}\ Ax\geq b.</annotation></semantics></math></p>
+<h4 id="step-one-introduce-multipliers-to-obtain-a-lower-bound-on-the-primal-optimum">14.1
+Step one: introduce multipliers to obtain a lower bound on the primal
+optimum</h4>
+<p>For a feasible x satisfying Ax ≥ b, every component of b − Ax is
+nonpositive. Taking λ ≥ 0 lets us construct a function of two variables
+that never exceeds the primal objective value at a feasible x.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><msup><mi>λ</mi><mi>⊤</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>A</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(x,\lambda)=c^\top x+\lambda^\top(b-Ax)\ \leq\ c^\top x.</annotation></semantics></math></p>
+<p>The left side still depends on x. To obtain a lower bound depending
+only on λ, take the infimum over all x ≥ 0.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>inf</mo><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msup><mi>p</mi><mo>*</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">g(\lambda)=\inf_{x\geq 0}L(x,\lambda)\ \leq\ p^*.</annotation></semantics></math></p>
+<p>Collect the terms of L involving x and we can compute this infimum.
+We will see that it involves a matrix transpose.</p>
+<h4 id="step-two-choose-better-multipliers-to-make-the-lower-bound-as-large-as-possible">14.2
+Step two: choose better multipliers to make the lower bound as large as
+possible</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="1.0em"></mspace><munder><mo>max</mo><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\quad\max_{\lambda\geq 0}g(\lambda).</annotation></semantics></math></p>
+<p>If the primal linear program has a finite optimum, strong duality
+guarantees that the best lower bound equals that optimum.</p>
+<blockquote>
+<p><strong>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>⊤</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">c^\top x</annotation></semantics></math>
+to L(x, λ), then to g(λ).</strong> First introduce new degrees of
+freedom, then eliminate the original variable. Finite elements also
+introduce an auxiliary object, but do not eliminate u by taking an
+infimum.</p>
+</blockquote>
+<h2 id="matrix-transposition-and-integration-by-parts">15. Matrix
+transposition and integration by parts</h2>
+<p>Look closely at the Lagrangian. Transferring A from x to λ yields</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>⊤</mi></msup><mi>A</mi><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda^\top Ax=(A^\top\lambda)^\top x.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mi>⊤</mi></msup><mi>b</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(x,\lambda)=\lambda^\top b+(c-A^\top\lambda)^\top x.</annotation></semantics></math></p>
+<p>If any component of c −
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi></mrow><annotation encoding="application/x-tex">A^\top\lambda</annotation></semantics></math>
+is negative, let x grow without bound along that coordinate; the infimum
+is minus infinity. Otherwise the infimum is attained at x = 0 and equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>⊤</mi></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">\lambda^\top b</annotation></semantics></math>,
+yielding the customary dual constraint.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow></munder><mspace width="0.222em"></mspace><msup><mi>b</mi><mi>⊤</mi></msup><mi>λ</mi><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo>≤</mo><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{\lambda\geq 0}\ b^\top\lambda\qquad \mathrm{s.t.}\ A^\top\lambda\leq c.</annotation></semantics></math></p>
+<h4 id="revisit-the-two-integrations-by-parts-in-finite-elements">15.1
+Revisit the two integrations by parts in finite elements</h4>
+<p>Matrix transposition — integration by parts</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Ax,\lambda\rangle=\langle x,A^\top\lambda\rangle</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>−</mi><mi>u</mi><mi>″</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>−</mi><mi>v</mi><mi>″</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle-u'',v\rangle=\langle u,-v''\rangle</annotation></semantics></math></p>
+<p>Both change the object on which an operator acts. Integration by
+parts also indicates how to choose boundary conditions to cancel the
+boundary terms. Abstracting this gives the definition of the adjoint
+operator.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>T</mi><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msup><mi>T</mi><mo>*</mo></msup><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle Tu,v\rangle=\langle u,T^*v\rangle.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>The negative Laplacian with homogeneous Dirichlet conditions
+is self-adjoint.</strong> Matrix transposition is the adjoint for a real
+inner product; the adjoint of a differential operator also depends on
+boundary conditions and its domain.</p>
+</blockquote>
+<h2 id="differential-equations-have-lagrangians-too">16. Differential
+equations have Lagrangians too</h2>
+<p>Can we actually express the one-dimensional Poisson equation as a
+dual optimization problem, just as in linear programming? First view −u″
+= f as an energy minimization problem with zero values at both
+endpoints.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>u</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup></mrow></munder><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>f</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{u\in H_0^1} E(u),\qquad E(u)=\int_0^1\left(\frac{1}{2}(u')^2-fu\right)dx.</annotation></semantics></math></p>
+<p>Give u a small perturbation εv. Requiring the first variation of the
+energy to vanish yields exactly the earlier weak formulation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>′</mi><mi>v</mi><mi>′</mi><mo>−</mo><mi>f</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo>∀</mo><mi>v</mi><mo>∈</mo><msubsup><mi>H</mi><mn>0</mn><mn>1</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">E'(u)[v]=\int_0^1(u'v'-fv)\,dx=0\qquad\forall v\in H_0^1.</annotation></semantics></math></p>
+<h4 id="introduce-an-auxiliary-function-p-to-replace-the-squared-term">16.1
+Introduce an auxiliary function p to replace the squared term</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><munder><mo>max</mo><mi>p</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>a</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2} a^2=\max_p\left(pa-\frac{1}{2}p^2\right).</annotation></semantics></math></p>
+<p>Replace a with u′ and let p be a square-integrable function. We
+obtain a saddle-point problem.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mi>u</mi></munder><mspace width="0.222em"></mspace><munder><mo>sup</mo><mi>p</mi></munder><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>u</mi><mi>′</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>f</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_u\ \sup_p L(u,p),\qquad L(u,p)=\int_0^1\left(pu'-\frac{1}{2}p^2-fu\right)dx.</annotation></semantics></math></p>
+<p>Then integrate by parts (first deriving it for smooth functions),
+transferring differentiation from u to p. The boundary values of u are
+zero, so the boundary term vanishes.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>p</mi><mi>′</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(u,p)=\int_0^1(-p'-f)u\,dx-\frac{1}{2}\int_0^1p^2\,dx.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>Now it is time to take the infimum over u.</strong> Analogous
+to the nonnegativity condition on c −
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>⊤</mi></msup><mi>λ</mi></mrow><annotation encoding="application/x-tex">A^\top\lambda</annotation></semantics></math>
+in linear programming, we must impose a condition on the coefficient of
+u.</p>
+</blockquote>
+<h2 id="where-do-the-paths-meet">17. Where do the paths meet?</h2>
+<p>If −p′ − f is not zero, there is a u vanishing at the endpoints for
+which the first term is nonzero. By choosing its sign and magnitude, L
+can be made arbitrarily small. Thus a finite lower bound requires</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>p</mi><mi>′</mi><mo>=</mo><mi>f</mi><mspace width="1.0em"></mspace><mtext mathvariant="normal">(weakly)</mtext><mo>,</mo><mspace width="2.0em"></mspace><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-p'=f\quad\text{(weakly)},\qquad g(p)=-\frac{1}{2}\int_0^1p^2\,dx.</annotation></semantics></math></p>
+<p>After obtaining the lower bound, maximize it to obtain the following
+dual problem. For the one-dimensional Poisson equation with
+square-integrable f and zero values at the endpoints, the primal and
+dual optima coincide, with optimal flux p = u′.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="2.0em"></mspace><munder><mo>max</mo><mrow><mi>p</mi><mo>∈</mo><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">.</mi></mrow><mspace width="0.222em"></mspace><mo>−</mo><mi>p</mi><mi>′</mi><mo>=</mo><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\qquad\max_{p\in L^2(0,1)} -\frac{1}{2}\int_0^1 p^2\,dx\qquad\mathrm{s.t.}\ -p'=f.</annotation></semantics></math></p>
+<p>Setting p = u′ satisfies the dual constraint. Choosing v = u in the
+weak formulation shows that the primal energy equals the dual value.
+Here p is a flux, with a different role from the test function v.
+Integration by parts and duality now meet.</p>
+<h4 id="retracing-the-discovery">17.1 Retracing the discovery</h4>
+<p>Finite elements: introduce a test function → recover local
+information → transfer differentiation.</p>
+<p>Generalized functions: define differentiation through test functions
+→ allow an original object without classical derivatives.</p>
+<p>Linear programming: introduce multipliers → obtain a lower bound →
+eliminate the original variable → optimize the dual.</p>
+<p>Poisson duality: introduce flux → integrate by parts → obtain the
+dual constraint.</p>
+<blockquote>
+<p><strong>When directly studying an object runs into an obstacle, try
+introducing an auxiliary object that is easier to control.</strong>
+Interact with it to read information, then use mathematical structure to
+redistribute the work. This is the discovery strategy studied by
+Trace2Discovery.</p>
+</blockquote>
+</article></div><div class="series-nav"><a href="index.html">All episodes</a><a href="cayley-hamilton-en.html">Episode 1 · Cayley–Hamilton Theorem</a><a href="akra-bazzi-en.html">Episode 3 · Akra–Bazzi Theorem</a></div></main><footer>Dongbo Bu · Trace2Discovery · <a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>

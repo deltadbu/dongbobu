@@ -1,0 +1,1580 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rediscovering the Cayley–Hamilton Theorem | Dongbo Bu</title><link rel="canonical" href="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton-en.html"><link rel="alternate" hreflang="en" href="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton-en.html"><link rel="alternate" hreflang="zh-CN" href="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton.html"><link rel="alternate" hreflang="x-default" href="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton-en.html"><meta name="description" content="Why can high powers of a matrix be reduced to lower powers? From undetermined coefficients to two proofs of the theorem."><meta property="og:title" content="Rediscovering the Cayley–Hamilton Theorem"><meta property="og:description" content="Why can high powers of a matrix be reduced to lower powers? From undetermined coefficients to two proofs of the theorem."><meta property="og:url" content="https://deltadbu.github.io/dongbobu/classics/cayley-hamilton-en.html"><meta property="og:type" content="article"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rediscovering the Cayley–Hamilton Theorem", "description": "Why can high powers of a matrix be reduced to lower powers? From undetermined coefficients to two proofs of the theorem.", "url": "https://deltadbu.github.io/dongbobu/classics/cayley-hamilton-en.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Dongbo Bu", "url": "https://deltadbu.github.io/dongbobu/"}}</script></head><body><header><a href="../index.html"><strong>Dongbo Bu</strong></a><nav aria-label="Site navigation"><a href="../index.html">Home</a><a href="index.html">Rediscovering Classics</a><a href="cayley-hamilton.html" hreflang="zh-CN" lang="zh-CN">中文版</a></nav></header><main><div class="hero"><img src="assets/cayley-hamilton-en-cover.webp" alt="Rediscovering the Cayley–Hamilton Theorem cover" width="420" height="594"><div><span class="eyebrow">Rediscovering Classics · Episode 1</span><h1>Rediscovering the Cayley–Hamilton Theorem</h1><p>Why can high powers of a matrix be reduced to lower powers? From undetermined coefficients to two proofs of the theorem.</p><p class="author">Dongbo Bu · A pedagogical reconstruction, not a historical transcript</p><div class="link-row"><a class="download" href="cayley-hamilton-en.pdf" download>Download English PDF</a><a href="cayley-hamilton.html" hreflang="zh-CN" lang="zh-CN">中文 HTML</a><a href="cayley-hamilton.pdf" hreflang="zh-CN" lang="zh-CN">中文 PDF</a></div></div></div><div class="reading"><aside class="toc"><strong>In this episode</strong><ul><li><a href="#what-is-the-cayleyhamilton-theorem">0. What is the
+Cayley–Hamilton theorem?</a></li><li><a href="#why-can-higher-matrix-powers-be-reduced-in-degree">1. Why can
+higher matrix powers be reduced in degree?</a></li><li><a href="#cayleys-motivation-where-did-the-theorem-originate">2. Cayley’s
+motivation: where did the theorem originate?</a></li><li><a href="#experiment-like-a-discoverer-undetermined-coefficients">3.
+Experiment like a discoverer: undetermined coefficients</a></li><li><a href="#two-proofs-choose-constructions-in-response-to-obstacles">4. Two
+proofs: choose constructions in response to obstacles</a></li><li><a href="#two-natural-further-questions">5. Two natural further
+questions</a></li><li><a href="#what-should-students-really-take-away">6. What should students
+really take away?</a></li><li><a href="#further-reading-detailed-arguments-and-experiments">7. Further
+reading: detailed arguments and experiments</a></li><li><a href="#references-and-historical-sources">8. References and historical
+sources</a></li></ul></aside><article class="article-body"><h2 id="what-is-the-cayleyhamilton-theorem">0. What is the
+Cayley–Hamilton theorem?</h2>
+<h3 id="what-question-does-it-answer">0.1 What question does it
+answer?</h3>
+<p>Repeated multiplication of a matrix produces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><msup><mi>A</mi><mn>3</mn></msup><mo>,</mo><msup><mi>A</mi><mn>4</mn></msup><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">A^2,A^3,A^4,\ldots</annotation></semantics></math>.
+Must we compute and represent each higher power anew? Or can finitely
+many lower powers express every higher one?</p>
+<p>The Cayley–Hamilton theorem answers: every square matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+satisfies its own characteristic equation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)\quad\Longrightarrow\quad p_A(A)=0.</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is the zero matrix;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+and all higher powers can be expressed as linear combinations of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I,A,\ldots,A^{n-1}</annotation></semantics></math>.</p>
+<h3 id="from-special-cases-to-a-general-theorem">0.2 From special cases
+to a general theorem</h3>
+<div class="photos">
+<figure>
+<img src="assets/hamilton.webp" loading="lazy" alt="William Rowan Hamilton (1805–1865)">
+<figcaption>
+William Rowan Hamilton (1805–1865)
+</figcaption>
+</figure>
+<figure>
+<img src="assets/cayley.webp" loading="lazy" alt="Arthur Cayley (1821–1895)">
+<figcaption>
+Arthur Cayley (1821–1895)
+</figcaption>
+</figure>
+<figure>
+<img src="assets/frobenius.webp" loading="lazy" alt="Ferdinand Georg Frobenius (1849–1917)">
+<figcaption>
+Ferdinand Georg Frobenius (1849–1917)
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>1853:</strong> Hamilton proved a related special case while
+studying quaternions, before modern matrix theory had matured.</li>
+<li><strong>1858:</strong> Cayley published A Memoir on the Theory of
+Matrices, proposing the general result, proving the second-order case
+and verifying the third-order case.</li>
+<li><strong>1878:</strong> Frobenius proved the general case,
+establishing the observation as a theorem for square matrices of
+arbitrary order.</li>
+</ul>
+<h3 id="how-might-we-rediscover-it">0.3 How might we rediscover it?</h3>
+<p>For now, set aside the ready-made proof. Begin by squaring and cubing
+a 2-by-2 matrix. Can we uncover the surprising reduction in degree
+ourselves?</p>
+<p>Historical sources and photographs: <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/c/">MacTutor</a>,
+<a href="https://www.cfm.brown.edu/people/dobrush/cs52/Mathematica/Part4/characteristic.html">Brown
+University</a>, <a href="https://lccn.loc.gov/90713420">Hamilton
+(Library of Congress)</a>, <a href="https://commons.wikimedia.org/wiki/File:Arthur_Cayley.jpg">Cayley</a>,
+<a href="https://commons.wikimedia.org/wiki/File:Das_Fotoalbum_f%C3%BCr_Weierstra%C3%9F_041_(Ferdinand_Georg_Frobenius).jpg">Frobenius</a>.</p>
+<h2 id="why-can-higher-matrix-powers-be-reduced-in-degree">1. Why can
+higher matrix powers be reduced in degree?</h2>
+<p>Take an ordinary 2-by-2 matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+be the identity matrix. First compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix},\qquad I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\qquad A^2=\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}.</annotation></semantics></math></p>
+<h3 id="first-question-can-a2-be-expressed-using-a-and-i">1.1 First
+question: can
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+be expressed using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>?</h3>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=aA+bI</annotation></semantics></math>.
+With two coefficients to determine, equate corresponding matrix
+entries.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>10</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>3</mn><mi>a</mi><mo>=</mo><mn>15</mn><mo>⇒</mo><mi>a</mi><mo>=</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2a=10,\quad3a=15\Longrightarrow a=5.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>7</mn><mo>⇒</mo><mi>b</mi><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a+b=7\Longrightarrow b=2.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^2=5A+2I.</annotation></semantics></math></p>
+<h3 id="second-question-can-a3-and-a4-also-be-expressed-this-way">1.2
+Second question: can
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>4</mn></msup><annotation encoding="application/x-tex">A^4</annotation></semantics></math>
+also be expressed this way?</h3>
+<p>Multiply both sides by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+again, replacing each occurrence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">5A+2I</annotation></semantics></math>.
+Thus,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>A</mi><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^3=5A^2+2A=27A+10I.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>4</mn></msup><mo>=</mo><mn>27</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>10</mn><mi>A</mi><mo>=</mo><mn>145</mn><mi>A</mi><mo>+</mo><mn>54</mn><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^4=27A^2+10A=145A+54I.</annotation></semantics></math></p>
+<p>How surprising: the square, cube and fourth power are different
+matrices, yet all can be expressed using just the two basic building
+blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Once
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+reduces, every higher power reduces too.</p>
+<blockquote>
+<p>Is this a numerical coincidence, or does it hold for every square
+matrix of order two? What about order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>?
+To find out, return to the definition of matrix multiplication.</p>
+</blockquote>
+<h3 id="where-does-this-come-from-return-to-matrix-multiplication">1.3
+Where does this come from? Return to matrix multiplication</h3>
+<p>Matrix multiplication looks like “matrix times matrix,” but every
+resulting entry is actually <strong>the inner product of a row and a
+column</strong>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+</annotation></semantics></math></p>
+<p>Here is a more revealing description: <strong>write the columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">b_1,\ldots,b_n</annotation></semantics></math>;
+then</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>A</mi><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>A</mi><msub><mi>b</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{AB=(Ab_1,Ab_2,\ldots,Ab_n).}
+</annotation></semantics></math></p>
+<p>In other words, <strong>matrix multiplication applies the linear
+transformation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+to each column of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</strong>
+Thus the matrix power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>k</mi></msup><annotation encoding="application/x-tex">A^k</annotation></semantics></math>
+repeatedly applies the same linear transformation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+times in a vector space.</p>
+<p>This explains why we should seek the reason for degree reduction in
+vectors. But the row-column definition alone does not establish
+Cayley–Hamilton. Finite dimensionality implies that powers cannot remain
+independent forever, yet the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>-dimensional
+space of all matrices provides only a coarse bound. <strong>Reduction
+already at degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></strong>
+requires the action on the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-dimensional
+vector space and the structure of the characteristic polynomial.</p>
+<h3 id="what-is-an-eigenvector-look-at-the-geometry-first">1.4 What is
+an eigenvector? Look at the geometry first</h3>
+<p>A general vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+usually changes direction under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+But certain nonzero vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+remain on the same line after the transformation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{Av=\lambda v,\qquad v\ne0.}
+</annotation></semantics></math></p>
+<p><img src="assets/cayley_rebalanced_fig1.png" style="width:68.0%" loading="lazy" alt="Ordinary and eigenvector directions under a linear transformation"></p>
+<p><em>Figure 1. Both pairs of vectors are plotted in the same genuine
+coordinate system. Black
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x=(1,1)^T</annotation></semantics></math>
+and orange
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Ax=(3,7)^T</annotation></semantics></math>
+are not collinear: an ordinary vector changes direction. Blue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.4160</mn><mo>,</mo><mn>0.9094</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v\approx(0.4160,0.9094)^T</annotation></semantics></math>
+and green
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.2347</mn><mo>,</mo><mn>4.8854</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Av\approx(2.2347,4.8854)^T</annotation></semantics></math>
+are collinear because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mn>5.3723</mn></mrow><annotation encoding="application/x-tex">\lambda=(5+\sqrt{33})/2\approx5.3723</annotation></semantics></math>,
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>.
+The dashed line marks the invariant eigendirection.</em></p>
+<p>Call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+an <strong>eigenvector</strong> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+its corresponding <strong>eigenvalue</strong>. Along such a direction,
+applying the matrix is like multiplying by an ordinary number:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mi>v</mi><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>3</mn></msup><mi>v</mi><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mi>v</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+Av=\lambda v,\quad A^2v=\lambda^2v,\quad A^3v=\lambda^3v,\quad\ldots
+</annotation></semantics></math></p>
+<h3 id="how-do-we-find-eigenvalues-what-exactly-does-the-theorem-say">1.5
+How do we find eigenvalues? What exactly does the theorem say?</h3>
+<p>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>
+we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(A-\lambda I)v=0</annotation></semantics></math>.
+For a nonzero solution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+to exist,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A-\lambda I</annotation></semantics></math>
+must be singular, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(A-\lambda I)=0.
+</annotation></semantics></math></p>
+<p>For our matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>6</mn><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>λ</mi><mo>−</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(A-\lambda I)
+=(1-\lambda)(4-\lambda)-6
+=\lambda^2-5\lambda-2.
+</annotation></semantics></math></p>
+<p>The eigenvalues therefore satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>λ</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda^2-5\lambda-2=0</annotation></semantics></math>.
+Here an unexpected conjecture arises: <strong>if the eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+satisfies this polynomial, might the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+itself satisfy it too?</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>A</mi><mo>−</mo><mn>2</mn><mi>I</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2-5A-2I=0.}
+</annotation></semantics></math></p>
+<p>The answer is <strong>yes</strong>. In general, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>
+be the characteristic polynomial of a square matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+The <strong>Cayley–Hamilton theorem</strong> states:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+means evaluating the <strong>polynomial</strong> at the matrix, not
+inserting the matrix into a determinant whose argument was a scalar.</p>
+<h2 id="cayleys-motivation-where-did-the-theorem-originate">2. Cayley’s
+motivation: where did the theorem originate?</h2>
+<p>In his 1858 paper A Memoir on the Theory of Matrices, Cayley studied
+matrices as algebraic objects that could be added, multiplied, and
+raised to powers. He observed that a matrix satisfies an equation of
+degree equal to its order, so higher powers reduce to lower ones. This
+closely echoes our classroom motivation.</p>
+<p>Earlier, on <strong>19 November 1857</strong>, Cayley wrote to
+Sylvester about a theorem that astonished him. A later historical
+transcription contains this excerpt:</p>
+<blockquote>
+<p>“I have just obtained a theorem which appears to me very
+remarkable.”</p>
+</blockquote>
+<p>In this letter he discussed the second-order case and a more general
+statement about commuting matrices. <strong>This is an excerpt, not an
+unverified transcription of the entire letter.</strong> See Section 7.1
+and the references.</p>
+<p>Historical evidence supports degree reduction as an important
+significance of Cayley’s work. The calculation, trial-and-error, and
+discovery sequence below, however, is our <strong>pedagogical
+reconstruction</strong>, not a verbatim record of his thoughts.</p>
+<h2 id="experiment-like-a-discoverer-undetermined-coefficients">3.
+Experiment like a discoverer: undetermined coefficients</h2>
+<h3 id="study-a3-directly-without-using-the-result-for-a2">3.1 Study
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+directly, without using the result for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math></h3>
+<p>Start with direct matrix multiplication:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^3=\begin{pmatrix}37&amp;54\\81&amp;118\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Boldly suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=aA+bI</annotation></semantics></math>,
+obtaining</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\begin{pmatrix}37&amp;54\\81&amp;118\end{pmatrix}
+=\begin{pmatrix}a+b&amp;2a\\3a&amp;4a+b\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>This gives four equations but only two unknowns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>37</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>a</mi><mo>=</mo><mn>54</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>3</mn><mi>a</mi><mo>=</mo><mn>81</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>118</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a+b=37,\quad 2a=54,\quad 3a=81,\quad 4a+b=118.
+</annotation></semantics></math></p>
+<p>From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>54</mn></mrow><annotation encoding="application/x-tex">2a=54</annotation></semantics></math>
+obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">a=27</annotation></semantics></math>,
+then from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">a+b=37</annotation></semantics></math>
+obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">b=10</annotation></semantics></math>;
+the remaining equations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">3a=81</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>118</mn></mrow><annotation encoding="application/x-tex">4a+b=118</annotation></semantics></math>
+also hold. Hence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=27A+10I.}
+</annotation></semantics></math></p>
+<p><strong>The other two equations are satisfied automatically!</strong>
+Four equations in two unknowns need not have a solution. Why are they so
+consistent? This is a discovery worth explaining, not just another
+computation. Facing an overdetermined system and discovering that it is
+solvable reveals more than directly deriving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>.</p>
+<h3 id="try-a-general-second-order-matrix-the-structure-emerges">3.2 Try
+a general second-order matrix: the structure emerges</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>p</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>q</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>r</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>s</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}p&amp;q\\r&amp;s\end{pmatrix}</annotation></semantics></math>.
+Expanding and simplifying directly from the definition of multiplication
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>s</mi><mo>−</mo><mi>q</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2=(p+s)A-(ps-qr)I
+=\operatorname{tr}(A)A-\det(A)I.}
+</annotation></semantics></math></p>
+<p>The undetermined coefficients obey a <strong>pattern</strong>: they
+come from the trace and determinant. Repeated multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+now gives every higher power; it also explains our independent
+calculation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>.</p>
+<p>For a third-order square matrix, we find experimentally that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+can be expressed using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>A</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2,A,I</annotation></semantics></math>.
+For a square matrix of arbitrary order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+is there always a relation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mi>I</mi><mspace width="0.222em"></mspace><mi>?</mi></mrow><annotation encoding="application/x-tex">
+A^n=c_{n-1}A^{n-1}+\cdots+c_1A+c_0I\ ?
+</annotation></semantics></math></p>
+<p><strong>Observation produces only a conjecture; the real difficulty
+is proving that degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+already suffices.</strong></p>
+<h2 id="two-proofs-choose-constructions-in-response-to-obstacles">4. Two
+proofs: choose constructions in response to obstacles</h2>
+<h3 id="the-textbook-proof-correct-but-the-construction-can-seem-abrupt">4.1
+The textbook proof: correct, but the construction can seem abrupt</h3>
+<p>The traditional proof often begins by writing</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)I,
+</annotation></semantics></math></p>
+<p>It then expands the adjugate as a matrix polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+compares coefficients of like powers, and eliminates unknown matrices.
+Correct as it is, a beginner may ask: <strong>why suddenly write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>?
+Why introduce the adjugate? Why compare coefficients?</strong></p>
+<p>Let us change the order: <strong>explain the goal and obstacle first,
+then allow the required construction to arise naturally.</strong></p>
+<h3 id="our-first-proof-stimulus-and-response-with-the-determinant-on-the-left">4.2
+Our first proof: stimulus and response, with the determinant on the
+left</h3>
+<p>We want an object that supplies the undetermined coefficients.
+Perturb the matrix in the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+and study</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mi>n</mi></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)=\det(A+\varepsilon I)
+=\varepsilon^n+d_1\varepsilon^{n-1}+\cdots+d_n.
+</annotation></semantics></math></p>
+<p><strong>New obstacle:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\varepsilon)</annotation></semantics></math>
+is a scalar polynomial, whereas our goal is a matrix-power identity. How
+do we connect them? Only now introduce the adjugate, placing the
+determinant <strong>on the left</strong>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\det(A+\varepsilon I)I
+=(A+\varepsilon I)\operatorname{adj}(A+\varepsilon I).
+}
+</annotation></semantics></math></p>
+<p>Since the adjugate has degree at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+expand it as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^{n-1}B_0+\varepsilon^{n-2}B_1+\cdots+B_{n-1},\quad B_0=I.
+</annotation></semantics></math></p>
+<p><strong>Now</strong> compare coefficients to obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B_k=d_kI-AB_{k-1}\ (1\le k\le n-1),
+\qquad AB_{n-1}=d_nI.
+</annotation></semantics></math></p>
+<p>Substitute successively (details in Section 7.4), and we get
+precisely the degree reduction we originally sought:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+A^n=d_1A^{n-1}-d_2A^{n-2}+\cdots+(-1)^{n-1}d_nI.
+}
+</annotation></semantics></math></p>
+<p>This is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(A)=0</annotation></semantics></math>.
+<strong>At no point did we substitute a matrix into a
+determinant.</strong> We compared a matrix polynomial identity valid for
+every scalar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.</p>
+<h3 id="the-second-proof-use-eigenvectors-then-complete-the-argument-by-perturbation">4.3
+The second proof: use eigenvectors, then complete the argument by
+perturbation</h3>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Av_i=\lambda_i v_i</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(A)v_i=p_A(\lambda_i)v_i=0.
+</annotation></semantics></math></p>
+<p>If there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+linearly independent eigenvectors, they form a basis, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+annihilates every basis vector and therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(A)=0</annotation></semantics></math>.</p>
+<p><strong>Obstacle:</strong> some matrices lack enough independent
+eigenvectors. Perturbing in the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+does not help, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+merely shifts eigenvalues without changing eigenspaces.</p>
+<p><strong>New construction:</strong> choose a suitable general
+perturbation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A_\varepsilon=A+\varepsilon B</annotation></semantics></math>
+so that, for all sufficiently small nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+has distinct eigenvalues and is therefore diagonalizable. Thus,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)=0.
+</annotation></semantics></math></p>
+<p>Because the coefficient functions of the characteristic polynomial
+and matrix multiplication are continuous in matrix entries, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>,
+obtaining</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=\lim_{\varepsilon\to0}
+p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p><strong>We do not require a set of perturbed eigenvectors to converge
+to an independent set of eigenvectors of the original matrix.</strong>
+See Section 7.5 for numerical illustrations, a nondiagonalizable
+counterexample, and the proof that a suitable perturbation direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+exists.</p>
+<h2 id="two-natural-further-questions">5. Two natural further
+questions</h2>
+<h3 id="first-layer-can-every-second-order-matrix-be-written-as-a-ab-i">5.1
+First layer: can every second-order matrix be written as a A+b I?</h3>
+<p>No. For a fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+aA+bI=\begin{pmatrix}a+b&amp;2a\\3a&amp;4a+b\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</annotation></semantics></math>
+cannot have this form, since comparing off-diagonal entries would
+simultaneously require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2a=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3a=0</annotation></semantics></math>,
+a contradiction.
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\operatorname{span}\{I,A\}</annotation></semantics></math>
+is only a two-dimensional subspace of the four-dimensional space of real
+2-by-2 matrices.</strong></p>
+<h3 id="second-layer-is-every-a-ab-i-a-nonnegative-integer-power-of-a">5.2
+Second layer: is every a A+b I a nonnegative integer power of A?</h3>
+<p>Again no! Regard
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+as a point of coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,a)</annotation></semantics></math>:
+the horizontal axis is the coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
+the vertical axis the coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>0</mn></msup><mo>=</mo><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>1</mn></msup><mo>=</mo><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>27</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>27</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>A</mi><mn>4</mn></msup><mo>=</mo><mn>145</mn><mi>A</mi><mo>+</mo><mn>54</mn><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>54</mn><mo>,</mo><mn>145</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+A^0=I &amp;\longleftrightarrow (1,0),\\
+A^1=A &amp;\longleftrightarrow (0,1),\\
+A^2=5A+2I &amp;\longleftrightarrow (2,5),\\
+A^3=27A+10I &amp;\longleftrightarrow (10,27),\\
+A^4=145A+54I &amp;\longleftrightarrow (54,145).
+\end{aligned}
+</annotation></semantics></math></p>
+<p><img src="assets/cayley-power-plane-en.png" style="width:93.0%" loading="lazy" alt="Integer matrix powers in the two-dimensional coefficient plane"></p>
+<p><em>Figure 2. Both plots use the same coordinate axes; the right
+simply magnifies a local region. Blue dots are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>0</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">A^0,\ldots,A^4</annotation></semantics></math>;
+the red square
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>
+corresponds to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>+</mo><mn>3</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2A+3I</annotation></semantics></math>.
+It lies in the plane but is not any nonnegative integer power. All
+positions are computed from the actual coefficients.</em></p>
+<p>These points obey the recurrence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>=</mo><mn>5</mn><msup><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>A</mi><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^{n+2}=5A^{n+1}+2A^n.
+</annotation></semantics></math></p>
+<p>Thus distinguish two levels:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo stretchy="false" form="prefix">{</mo><msup><mi>A</mi><mn>0</mn></msup><mo>,</mo><msup><mi>A</mi><mn>1</mn></msup><mo>,</mo><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mo>⊊</mo><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo><mo>⊊</mo><msup><mi>ℝ</mi><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\{A^0,A^1,A^2,\ldots\}
+\subsetneq\operatorname{span}\{I,A\}
+\subsetneq\mathbb R^{2\times2}.
+}
+</annotation></semantics></math></p>
+<h2 id="what-should-students-really-take-away">6. What should students
+really take away?</h2>
+<p><strong>Three discovery questions:</strong> Why study higher powers
+in the first place? Can we discover the pattern through computation and
+experimentation without knowing the theorem in advance? What new
+questions follow from it?</p>
+<p>This example gives a complete path of discovery:</p>
+<p><strong>Compute higher powers and discover degree reduction; return
+to matrix multiplication and the action on vectors; use undetermined
+coefficients; discover trace and determinant; conjecture the general
+result; encounter a proof obstacle and choose a stimulus direction;
+complete the proof and pose new questions.</strong></p>
+<hr>
+<hr>
+<h2 id="further-reading-detailed-arguments-and-experiments">7. Further
+reading: detailed arguments and experiments</h2>
+<p>The main text follows a clear teaching path through motivation,
+discovery and the two proofs. The following material preserves the
+detailed calculations of the original lecture notes. Read selectively
+according to interest: history, the traditional proof, third-order
+derivation, perturbation experiments, and deeper geometric questions
+about matrix powers. The first reading need not include all the
+numerical calculations.</p>
+<h3 id="primary-historical-sources-and-cayleys-research-aims">7.1
+Primary historical sources and Cayley’s research aims</h3>
+<p>The main text quoted only one sentence from the letter. This section
+preserves the details concerning the 1857 correspondence, the 1858
+paper, and the more general claim about commuting matrices.</p>
+<h4 id="return-to-matrix-research-in-18571858">7.1.1 Return to matrix
+research in 1857–1858</h4>
+<p>At that time the matrix was only beginning to emerge as an
+independent object from systems of linear equations, linear
+transformations and determinants. Cayley’s breakthrough was to treat
+matrices as algebraic objects that can be <strong>added, multiplied, and
+raised to powers</strong>, rather than mere arrays of numbers. Matrix
+multiplication generally does not commute, but powers of the same matrix
+can be organized like polynomials in a single variable. [1][3]</p>
+<p>At the opening of A Memoir on the Theory of Matrices (1858), Cayley
+stated that a matrix satisfies an algebraic equation whose degree equals
+the matrix order, so that rational integral functions of a matrix reduce
+to polynomials of degree at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>.
+[1]</p>
+<p>His central statement in English was:</p>
+<blockquote>
+<p>“any matrix whatever satisfies an algebraical equation of its own
+order”</p>
+</blockquote>
+<p><strong>The strongest clue this source gives us is degree
+reduction.</strong> We can reconstruct the classroom discovery starting
+from the question “How can higher powers be reduced to lower powers?”
+But distinguish this plausible reconstruction, consistent with the
+paper’s motivation, from a historical record of every attempt in
+Cayley’s mind.</p>
+<h4 id="november-1857-cayleys-letter-to-sylvester">7.1.2 19 November
+1857: Cayley’s letter to Sylvester</h4>
+<p><strong>Source:</strong> Arthur Cayley to James Joseph Sylvester,
+<strong>19 November 1857</strong>, reproduced in Karen Hunger Parshall,
+James Joseph Sylvester: Life and Work in Letters (1998, p. 96) and
+discussed by Crilly (1978). The following are verifiable excerpts, not a
+complete transcription of the letter. [2][4][5]</p>
+<blockquote>
+<p><strong>Opening excerpt</strong> “I have just obtained a theorem
+which appears to me very remarkable.”</p>
+</blockquote>
+<p>The letter first presents the <strong>second-order case</strong>,
+then a more general statement than the familiar form later published in
+his paper. The relevant passage begins:</p>
+<blockquote>
+<p><strong>Excerpt concerning the generalization</strong> “A more
+general theorem is if P, Q are any two convertible”</p>
+</blockquote>
+<p>Here <em>convertible</em> was Cayley’s term for
+<strong>commuting</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>Q</mi><mo>=</mo><mi>Q</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">PQ=QP</annotation></semantics></math>)
+matrices. He writes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+as second-order matrices and considers a determinant whose “entries are
+themselves matrices”: [4][5]</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>α</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>β</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>δ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mi>Q</mi><mo>=</mo><mi>Q</mi><mi>P</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix},\quad
+Q=\begin{pmatrix}\alpha&amp;\beta\\\gamma&amp;\delta\end{pmatrix},\quad PQ=QP,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>a</mi><mo>−</mo><mi>P</mi><mi>α</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>b</mi><mo>−</mo><mi>P</mi><mi>β</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>c</mi><mo>−</mo><mi>P</mi><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>Q</mi><mi>d</mi><mo>−</mo><mi>P</mi><mi>δ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det\!\begin{pmatrix}
+Qa-P\alpha&amp;Qb-P\beta\\
+Qc-P\gamma&amp;Qd-P\delta
+\end{pmatrix}=0.
+</annotation></semantics></math></p>
+<p>Under commutativity, this determinant is computed in the commutative
+matrix algebra generated by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>.
+In modern terms, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>P</mi><mo>−</mo><mi>y</mi><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(x,y)=\det(xP-yQ)</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(Q,P)=0</annotation></semantics></math>.
+Let one matrix be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+to recover the ordinary Cayley–Hamilton theorem. Cayley’s observation
+therefore already extended beyond the simple
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+case. [2][5]</p>
+<p><strong>Limits of the original quotation:</strong> the two short
+excerpts and corresponding second-order formula are based on historical
+transcriptions, not a purported complete transcript. For the full
+transcription consult Parshall (1998), p. 96, and Crilly (1978),
+pp. 213–214; the bibliography provides access details.</p>
+<h4 id="what-did-the-1858-paper-actually-prove">7.1.3 What did the 1858
+paper actually prove?</h4>
+<p>On page 23, Cayley computed the second-order case in detail; on page
+24, he gave the third-order result. He said he did not intend to develop
+the general formal proof for arbitrary order. [1] This reverses today’s
+textbook sequence: <strong>historically, concrete calculations,
+conjectures and research significance came first; the complete abstract
+proof was developed later.</strong></p>
+<p>Let our classroom similarly begin with the second-order case: make
+the discovery before returning to the general proof.</p>
+<h3 id="the-textbook-adjugate-proof-step-by-step">7.2 The textbook
+adjugate proof, step by step</h3>
+<p>A beginner should not merely remember “substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>,”
+but understand why an identity allowing coefficient comparison is
+constructed.</p>
+<h4 id="the-classical-adjugate-proof-compact-version">7.2.1 The
+classical adjugate proof (compact version)</h4>
+<p>Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>,
+then invoke the identity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)I.
+</annotation></semantics></math></p>
+<p>Since each entry of the adjugate is a polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+of degree at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>,
+write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(tI-A)
+=t^{n-1}B_0+t^{n-2}B_1+\cdots+B_{n-1}.
+</annotation></semantics></math></p>
+<p>Expand both sides and compare like powers to obtain a sequence of
+matrix equations:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>1</mn></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+B_0=I,\quad B_1-AB_0=a_1I,\quad B_2-AB_1=a_2I, \quad\ldots
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B_{n-1}-AB_{n-2}=a_{n-1}I,\qquad -AB_{n-1}=a_nI.
+</annotation></semantics></math></p>
+<p>Finally eliminate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">B_0,\ldots,B_{n-1}</annotation></semantics></math>
+successively (or sum the equations weighted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>…</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^n,A^{n-1},\ldots,I</annotation></semantics></math>
+to telescope), obtaining</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mi>I</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n+a_1A^{n-1}+\cdots+a_nI=0.}
+</annotation></semantics></math></p>
+<p>This proof is rigorous; related adjugate proofs can be found in
+modern linear algebra texts and Higham’s account. [6]</p>
+<h4 id="the-difficulty-is-not-the-calculations-but-three-why-questions">7.2.2
+The difficulty is not the calculations, but three “why” questions</h4>
+<p><strong>Why suddenly construct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>?</strong>
+Knowing only the conclusion, the construction can seem to come out of
+nowhere. In fact, seeking a relation among higher powers is precisely
+why we need a polynomial identity with a variable.</p>
+<p><strong>Why introduce the adjugate and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>?</strong>
+Textbooks often write these objects down and proceed to coefficient
+comparison. The adjugate supplies the bridge between the scalar
+determinant and a matrix polynomial involving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+in a single identity.</p>
+<p><strong>Why telescope after comparing coefficients?</strong> To a
+first-time reader it may seem a trick. If the goal is to express
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+in lower powers first, the elimination becomes a natural recursive
+solution.</p>
+<p>Beware a common false proof: from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>,
+simply “set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">t=A</annotation></semantics></math>”
+and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det(AI-A)=0</annotation></semantics></math>.
+This is invalid: the original
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is a scalar, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+is defined by evaluating a polynomial at a matrix, not by inserting a
+matrix into a determinant defined over scalars. A genuine proof requires
+an additional argument. [6]</p>
+<h3 id="undetermined-coefficients-from-order-two-to-three-and-a-general-conjecture">7.3
+Undetermined coefficients: from order two to three and a general
+conjecture</h3>
+<p>Here we retain the full calculation that starts from the goal and
+gradually discovers trace, determinant and third-order principal minors
+using undetermined coefficients. The main text also adds an independent
+overdetermined-system experiment for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=aA+bI</annotation></semantics></math>.</p>
+<h4 id="the-goal-reduce-higher-powers">7.3.1 The goal: reduce higher
+powers</h4>
+<p>Suppose the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is known, and we wish to compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>100</mn></msup><annotation encoding="application/x-tex">A^{100}</annotation></semantics></math>.
+We could multiply repeatedly, but can we find a small algebraic rule
+expressing higher powers in terms of lower ones?</p>
+<p><strong>Write the goal first, rather than inventing an auxiliary
+symbol:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n=c_{n-1}A^{n-1}+c_{n-2}A^{n-2}+\cdots+c_1A+c_0I.}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">c_0,\ldots,c_{n-1}</annotation></semantics></math>
+are initially undetermined coefficients. We do not know whether they
+exist, much less how to compute them. That is the problem.</p>
+<h4 id="order-two-the-coefficients-can-indeed-be-computed">7.3.2 Order
+two: the coefficients can indeed be computed</h4>
+<p>Take again</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix},\quad
+A^2=\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi><mi>A</mi><mo>+</mo><mi>y</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=xA+yI</annotation></semantics></math>,
+that is,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}
+=x\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}
++y\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Look only at off-diagonal entries:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">10=2x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">15=3x</annotation></semantics></math>
+both give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=5</annotation></semantics></math>.
+The top-left entry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>=</mo><mn>5</mn><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">7=5+y</annotation></semantics></math>
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math>.
+The bottom-right also agrees.</p>
+<p>Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=5A+2I</annotation></semantics></math>.
+Now ask: <strong>are 5 and 2 coincidental, or determined by some
+structure of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>?</strong></p>
+<h4 id="the-general-second-order-matrix-a-pattern-emerges">7.3.3 The
+general second-order matrix: a pattern emerges</h4>
+<p>Replace the numerical matrix by the general matrix</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Direct calculation gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>−</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^2=(a+d)A-(ad-bc)I
+=\operatorname{tr}(A)A-\det(A)I.}
+</annotation></semantics></math></p>
+<p>The coefficients are not arbitrary after all! One is related to the
+<strong>trace</strong>, the other to the <strong>determinant</strong>.
+The higher-power relation thus connects to natural scalar invariants of
+the matrix.</p>
+<h4 id="order-three-test-the-conjecture-rather-than-jump-to-a-definition">7.3.4
+Order three: test the conjecture rather than jump to a definition</h4>
+<p>For the third-order matrix discussed later,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>16</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;9&amp;16\end{pmatrix},
+</annotation></semantics></math></p>
+<p>we compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}(A)=22</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">\det(A)=-15</annotation></semantics></math>,
+and the sum of second-order principal minors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>,
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>22</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>A</mi><mo>−</mo><mn>15</mn><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=22A^2-18A-15I.}
+</annotation></semantics></math></p>
+<p>This time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>
+is expressed using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mi>A</mi><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2,A,I</annotation></semantics></math>.
+A natural conjecture follows: <strong>for any square matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+can
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+be reduced to a linear combination of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I,A,\ldots,A^{n-1}</annotation></semantics></math>?</strong></p>
+<p>But two successful examples do not constitute a general proof. A
+genuine difficulty remains: the matrix space has dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>,
+so linear dependence alone only guarantees a relation by degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>.
+It does not explain why degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+suffices. We need a construction that generates a relation of exactly
+degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<h3 id="the-adjugate-and-stimulusresponse-full-third-order-calculation-and-general-case">7.4
+The adjugate and stimulus–response: full third-order calculation and
+general case</h3>
+<p>This section retains every coefficient comparison and recurrence step
+from the original notes. It may be skipped on a first reading.</p>
+<h4 id="start-with-order-three-the-coefficients-themselves-give-the-reduction">7.4.1
+Start with order three: the coefficients themselves give the
+reduction</h4>
+<p>For a third-order matrix, place the determinant on the
+<strong>left</strong>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>ε</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)I
+=(\varepsilon^3+d_1\varepsilon^2+d_2\varepsilon+d_3)I.
+</annotation></semantics></math></p>
+<p>Since the adjugate consists of second-order minors, it is a quadratic
+matrix polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.
+Only now introduce undetermined matrix coefficients:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><mi>ε</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^2I+\varepsilon B_1+B_2.
+</annotation></semantics></math></p>
+<p>Substitute this into the preceding identity:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>ε</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><mi>ε</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+(\varepsilon^3+d_1\varepsilon^2+d_2\varepsilon+d_3)I
+=(A+\varepsilon I)(\varepsilon^2I+\varepsilon B_1+B_2)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><msup><mi>ε</mi><mn>3</mn></msup><mi>I</mi><mo>+</mo><msup><mi>ε</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><msub><mi>B</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ε</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>A</mi><msub><mi>B</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\varepsilon)I=\varepsilon^3I+\varepsilon^2(A+B_1)+\varepsilon(AB_1+B_2)+AB_2.
+</annotation></semantics></math></p>
+<p>Compare coefficients successively:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+B_1=d_1I-A,\qquad B_2=d_2I-AB_1=A^2-d_1A+d_2I,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+AB_2=d_3I.
+</annotation></semantics></math></p>
+<p>Substitute the last line back into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mn>2</mn></msub><annotation encoding="application/x-tex">B_2</annotation></semantics></math>
+to obtain the higher-power relation, <strong>with our target on the
+left</strong>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^3=d_1A^2-d_2A+d_3I.}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_1=\operatorname{tr}(A)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>2</mn></msub><annotation encoding="application/x-tex">d_2</annotation></semantics></math>
+is the sum of second-order principal minors, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>3</mn></msub><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_3=\det(A)</annotation></semantics></math>.
+In this example
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>22</mn><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><mn>18</mn><mo>,</mo><msub><mi>d</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">d_1=22,d_2=18,d_3=-15</annotation></semantics></math>,
+returning directly to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>22</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>A</mi><mo>−</mo><mn>15</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=22A^2-18A-15I</annotation></semantics></math>.</p>
+<h4 id="generalize-to-arbitrary-order-n">7.4.2 Generalize to arbitrary
+order n</h4>
+<p>Write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mi>n</mi></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\varepsilon)=\det(A+\varepsilon I)
+=\varepsilon^n+d_1\varepsilon^{n-1}+\cdots+d_n.}
+</annotation></semantics></math></p>
+<p>The adjugate has maximum degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>,
+so it can be written as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><msup><mi>ε</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{adj}(A+\varepsilon I)
+=\varepsilon^{n-1}B_0+\varepsilon^{n-2}B_1+\cdots+B_{n-1},\qquad B_0=I.
+</annotation></semantics></math></p>
+<p><strong>Note the order:</strong> first study
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\varepsilon)</annotation></semantics></math>,
+then expand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>
+because the right must match a
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+polynomial, instead of abruptly assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>.</p>
+<p>Substitute into</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\varepsilon)I=(A+\varepsilon I)\operatorname{adj}(A+\varepsilon I)}
+</annotation></semantics></math></p>
+<p>and compare coefficients of powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+to obtain the recurrence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mi>I</mi><mo>−</mo><mi>A</mi><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{B_k=d_kI-AB_{k-1}\quad (1\le k\le n-1),\qquad AB_{n-1}=d_nI.}
+</annotation></semantics></math></p>
+<p>Starting from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">B_0=I</annotation></semantics></math>,
+derive each successive term:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><mi>I</mi><mo>−</mo><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+B_1=d_1I-A,\qquad B_2=A^2-d_1A+d_2I,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><msup><mi>A</mi><mn>3</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mi>A</mi><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>…</mi></mrow><annotation encoding="application/x-tex">
+B_3=-A^3+d_1A^2-d_2A+d_3I,\quad\ldots
+</annotation></semantics></math></p>
+<p>Finally substitute into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>B</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">AB_{n-1}=d_nI</annotation></semantics></math>
+to obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>d</mi><mi>n</mi></msub><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^n=d_1A^{n-1}-d_2A^{n-2}+\cdots+(-1)^{n-1}d_nI.}
+</annotation></semantics></math></p>
+<p>On the other hand, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>−</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">t=-\varepsilon</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><mi>⋯</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><msub><mi>d</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(t)=\det(tI-A)
+=t^n-d_1t^{n-1}+d_2t^{n-2}-\cdots+(-1)^nd_n.
+</annotation></semantics></math></p>
+<p>The above expression is precisely equivalent to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p><strong>We never substituted a matrix into a scalar
+determinant.</strong> We established a matrix polynomial identity valid
+for every scalar parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+(that is, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>),
+then derived a pure matrix identity through coefficient comparison. The
+proof is complete.</p>
+<h4 id="looking-back-from-the-result-every-seemingly-magical-construction-has-a-reason">7.4.3
+Looking back from the result: every seemingly magical construction has a
+reason</h4>
+<p><strong>(1) Study
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
+and lower powers.</strong> Why prove the theorem? Our aim is to compress
+higher matrix powers into lower ones and simplify calculation.</p>
+<p><strong>(2) Introduce
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.</strong>
+Why add a variable? A stimulus–response curve supplies polynomial
+coefficients that can be compared term by term.</p>
+<p><strong>(3) Study
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(A+\varepsilon I)</annotation></semantics></math>.</strong>
+Why the determinant? It is naturally a scalar polynomial of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+supplying candidate coefficients.</p>
+<p><strong>(4) Introduce
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>adj</mo><annotation encoding="application/x-tex">\operatorname{adj}</annotation></semantics></math>.</strong>
+Where does the adjugate come from? It turns the scalar determinant on
+the left into a comparable matrix identity.</p>
+<p><strong>(5) Expand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>.</strong>
+Why posit these matrices? The adjugate is necessarily a polynomial of
+degree at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+and can thus be expanded in coefficients.</p>
+<p><strong>(6) Compare coefficients.</strong> Why does this work? The
+identity holds for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+so corresponding coefficients agree. The recurrence leads directly to
+our goal.</p>
+<h3 id="the-eigenvector-proof-third-order-perturbation-continuity-and-defective-matrices">7.5
+The eigenvector proof: third-order perturbation, continuity and
+defective matrices</h3>
+<p>This section supplies the calculations omitted from the second proof,
+distinguishing continuity of eigenvalues from continuity of an
+eigenvector basis.</p>
+<h4 id="the-simplest-discovery-a-acts-like-scalar-λ-on-an-eigenvector">7.5.1
+The simplest discovery: A acts like scalar λ on an eigenvector</h4>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>
+be an eigenvector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+satisfying</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Ax=\lambda x.
+</annotation></semantics></math></p>
+<p>Apply the transformation one, two, then three more times:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+A^2x=A(Ax)=A(\lambda x)=\lambda^2x,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>…</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mi>k</mi></msup><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi>k</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^3x=\lambda^3x,\qquad\ldots,\qquad A^kx=\lambda^kx.
+</annotation></semantics></math></p>
+<p>Thus for any polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>t</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mi>m</mi></msub><msup><mi>t</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">g(t)=c_0+c_1t+\cdots+c_mt^m</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{g(A)x=g(\lambda)x.}
+</annotation></semantics></math></p>
+<p>This is the key intuition: <strong>along an eigenvector, the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+acts exactly like the scalar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.</strong></p>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">g=p_A</annotation></semantics></math>,
+the characteristic polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(\lambda)=\det(\lambda I-A)=0</annotation></semantics></math>,
+we immediately obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)x=p_A(\lambda)x=0.}
+</annotation></semantics></math></p>
+<p><strong>So far we have not proved the result for the entire
+matrix.</strong> We have only shown that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+annihilates this eigenvector.</p>
+<h4 id="if-there-are-n-linearly-independent-eigenvectors-the-proof-is-complete">7.5.2
+If there are n linearly independent eigenvectors, the proof is
+complete</h4>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_n</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+linearly independent eigenvectors forming a basis of the entire space.
+For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(A)x_i=p_A(\lambda_i)x_i=0.
+</annotation></semantics></math></p>
+<p>Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_A(A)</annotation></semantics></math>
+acts as zero on a basis and must be the zero matrix:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_A(A)=0.}
+</annotation></semantics></math></p>
+<p>Distinct eigenvalues are not even necessary here: a complete
+eigenvector basis (that is, diagonalizability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>)
+suffices.</p>
+<p><strong>The genuine obstacle</strong> now appears: what if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+does not have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+linearly independent eigenvectors?</p>
+<h4 id="a-third-order-example-you-can-calculate-yourself-aε-b">7.5.3 A
+third-order example you can calculate yourself: A+ε B</h4>
+<p>Use the matrix</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}
+1&amp;2&amp;0\\3&amp;4&amp;0\\0&amp;0&amp;0
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Do not perturb it yet. Its characteristic polynomial is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_A(t)=\det(tI-A)=t(t^2-5t-2).
+</annotation></semantics></math></p>
+<p>so its three eigenvalues are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>−</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mi>−</mi><mn>0.372281</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>3</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mn>5.372281</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lambda_1=(5-\sqrt{33})/2\approx-0.372281,\quad
+\lambda_2=0,\quad
+\lambda_3=(5+\sqrt{33})/2\approx5.372281.}
+</annotation></semantics></math></p>
+<p><strong>Note that the three eigenvalues in this example are already
+distinct, so A already has three independent eigenvectors.</strong> It
+illustrates perturbation, response and limiting behavior, not a lack of
+eigenvectors. A genuinely defective example appears in Section
+7.5.7.</p>
+<p>Now fix a randomly chosen matrix containing off-diagonal entries as
+the perturbation direction (for reproducibility, the same B is used for
+every ε):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{B=\begin{pmatrix}0&amp;0&amp;2\\-2&amp;-1&amp;0\\2&amp;2&amp;-2\end{pmatrix}.}
+</annotation></semantics></math></p>
+<p>Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>−</mo><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn><mo>−</mo><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=A+\varepsilon B=
+\begin{pmatrix}
+1&amp;2&amp;2\varepsilon\\
+3-2\varepsilon&amp;4-\varepsilon&amp;0\\
+2\varepsilon&amp;2\varepsilon&amp;-2\varepsilon
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>To avoid relying on a plot alone, expand the characteristic
+polynomial directly (λ is the eigenvalue variable, while ε is the
+externally adjustable perturbation amplitude):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>+</mo><mn>3</mn><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(\lambda)
+=\lambda^3+(-5+3\varepsilon)\lambda^2+c(\varepsilon)\lambda+d(\varepsilon),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>−</mo><mn>7</mn><mi>ε</mi><mo>−</mo><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>4</mn><mi>ε</mi><mo>+</mo><mn>10</mn><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>ε</mi><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(\varepsilon)=-2-7\varepsilon-2\varepsilon^2,
+\qquad d(\varepsilon)=-4\varepsilon+10\varepsilon^2+4\varepsilon^3.
+</annotation></semantics></math></p>
+<h5 id="reduce-the-perturbation-from-1-to-0.1-and-0.01">7.5.3.1 Reduce
+the perturbation from 1 to 0.1 and 0.01</h5>
+<p>The eigenvalues in increasing order are:</p>
+<ul>
+<li><strong>ε = 1</strong>: −2.926461, 0.835223, 4.091238.</li>
+<li><strong>ε = 0.1</strong>: −0.383106, −0.147708, 5.230814.</li>
+<li><strong>ε = 0.01</strong>: −0.367972, −0.019780, 5.357752.</li>
+<li><strong>ε = 0 (original matrix):</strong> −0.372281, 0,
+5.372281.</li>
+</ul>
+<figure>
+<img src="assets/cayley_eigenvalue_trajectory.png" alt="Continuous variation of three eigenvalues along a fixed perturbation direction, with ε=0.01, 0.1 and 1 marked." loading="lazy">
+<figcaption aria-hidden="true">Continuous variation of three eigenvalues
+along a fixed perturbation direction, with ε=0.01, 0.1 and 1
+marked.</figcaption>
+</figure>
+<p><strong>Observation:</strong> as ε shrinks, the three eigenvalues
+approach the original eigenvalues; the middle one approaches zero. They
+need not approach monotonically and may even move in opposite
+directions. The crucial feature is continuity.</p>
+<p>We can also follow a normalized eigenvector associated with the
+original zero eigenvalue. Choose its third coordinate positive; round
+values to three decimal places.</p>
+<p>For the branch associated with the original zero eigenvalue, taking
+the third coordinate positive gives:</p>
+<ul>
+<li><strong>ε = 1</strong>: λ≈0.835223,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.858</mn><mo>,</mo><mi>−</mi><mn>0.396</mn><mo>,</mo><mn>0.326</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.858,-0.396,0.326)^T</annotation></semantics></math>.</li>
+<li><strong>ε = 0.1</strong>: λ≈−0.147708,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.590</mn><mo>,</mo><mi>−</mi><mn>0.408</mn><mo>,</mo><mn>0.696</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.590,-0.408,0.696)^T</annotation></semantics></math>.</li>
+<li><strong>ε = 0.01</strong>: λ≈−0.019780,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.043</mn><mo>,</mo><mi>−</mi><mn>0.032</mn><mo>,</mo><mn>0.999</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_\varepsilon\approx(0.043,-0.032,0.999)^T</annotation></semantics></math>.</li>
+<li><strong>ε = 0</strong>: λ=0,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_0=(0,0,1)^T</annotation></semantics></math>.</li>
+</ul>
+<p>In the neighborhood of this simple eigenvalue, choosing consistent
+signs makes the eigenvector approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><annotation encoding="application/x-tex">(0,0,1)^T</annotation></semantics></math>
+as ε→0. But <strong>this cannot be directly generalized to repeated
+eigenvalues or nondiagonalizable matrices.</strong></p>
+<h5 id="return-from-the-numerical-observation-to-the-theorem">7.5.3.2
+Return from the numerical observation to the theorem</h5>
+<p>For these three nonzero ε, the eigenvalues are distinct, so the
+eigenvector-basis proof in Section 7.5.2 gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)=0.
+</annotation></semantics></math></p>
+<p>As ε tends to zero, <strong>entries of the matrices, coefficients of
+determinants, and matrix polynomial operations are all
+continuous</strong>. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>A</mi><mn>3</mn></msup><mo>−</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>A</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lim_{\varepsilon\to0}p_{A_\varepsilon}(A_\varepsilon)
+=p_A(A)=A^3-5A^2-2A=0.}
+</annotation></semantics></math></p>
+<p>To make the conclusion explicit in terms of entries, directly
+calculate</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>37</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>81</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>118</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^2=\begin{pmatrix}7&amp;10&amp;0\\15&amp;22&amp;0\\0&amp;0&amp;0\end{pmatrix},\qquad
+A^3=\begin{pmatrix}37&amp;54&amp;0\\81&amp;118&amp;0\\0&amp;0&amp;0\end{pmatrix}
+=5A^2+2A.
+</annotation></semantics></math></p>
+<p>This is a full discovery–verification cycle: observe the equation at
+nonzero ε, then consider why ε can tend to zero. To handle all matrices,
+however, we still must show <strong>why matrices with complete
+eigenvector bases really exist nearby.</strong></p>
+<h4 id="an-obvious-but-ineffective-stimulus-aε-i">7.5.4 An obvious but
+ineffective stimulus: A+ε I</h4>
+<p>The intuitive thought is to perturb
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+a little. For the present obstacle, however, the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+does not work, because</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(A+\varepsilon I)x=(\lambda+\varepsilon)x
+\quad\Longleftrightarrow\quad Ax=\lambda x.
+</annotation></semantics></math></p>
+<p>Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>
+just shifts each eigenvalue by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+<strong>leaving the eigenspaces and multiplicities
+unchanged.</strong></p>
+<p>For example,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mi>ε</mi><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_0=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\qquad
+A_0+\varepsilon I=\begin{pmatrix}1+\varepsilon&amp;1\\0&amp;1+\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>however large or small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+is, both matrices have only one independent eigenvector. The claim that
+adding a little
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">\varepsilon I</annotation></semantics></math>
+creates a complete eigenvector basis is therefore false.</p>
+<p>This does not mean the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+is useless: the adjugate and coefficient comparison proof of Section 4.2
+is well suited to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>.
+But the new obstacle is a missing eigenvector basis, so a different
+stimulus direction is needed.</p>
+<h4 id="an-effective-stimulus-choose-a-general-direction-b-to-separate-eigenvalues">7.5.5
+An effective stimulus: choose a general direction B to separate
+eigenvalues</h4>
+<p>Instead set</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>→</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A_\varepsilon=A+\varepsilon B,\qquad \varepsilon\to0.}
+</annotation></semantics></math></p>
+<p>Our goal is to select a <strong>fixed</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+so that, for every sufficiently small nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+distinct eigenvalues, hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+linearly independent eigenvectors.</p>
+<p>Return to the second-order example. This time choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\operatorname{diag}(0,1)</annotation></semantics></math>
+instead of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=\begin{pmatrix}1&amp;1\\0&amp;1+\varepsilon\end{pmatrix},
+\qquad \lambda_1(\varepsilon)=1,\quad
+\lambda_2(\varepsilon)=1+\varepsilon.
+</annotation></semantics></math></p>
+<p>Whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>,
+the eigenvalues differ and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math>
+is diagonalizable. Thus,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p><strong>A supplementary proof in arbitrary order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+(over the complex numbers):</strong> every complex square matrix is
+similar to an upper triangular matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>P</mi><mi>T</mi><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A=PTP^{-1}</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+invertible and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+upper triangular. By induction, select an eigenvector as the first basis
+vector, then repeat on the remaining block of dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n-1)</annotation></semantics></math>.
+Let</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mi>P</mi><mi>D</mi><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\operatorname{diag}(1,2,\ldots,n),\qquad B=PDP^{-1}.
+</annotation></semantics></math></p>
+<p>Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>+</mo><mi>ε</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>+</mo><mi>i</mi><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=P(T+\varepsilon D)P^{-1},
+\qquad\lambda_i(\varepsilon)=t_{ii}+i\varepsilon.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>,
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{ii}=t_{jj}</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>λ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda_i(\varepsilon)\ne\lambda_j(\varepsilon)</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>);
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>≠</mo><msub><mi>t</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{ii}\ne t_{jj}</annotation></semantics></math>,
+the original difference is nonzero and remains nonzero for sufficiently
+small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.
+Therefore <strong>all sufficiently small nonzero real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+make the eigenvalues pairwise distinct</strong>. This rigorously shows
+that any matrix can be approximated by diagonalizable matrices.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is real, the proof temporarily works over the complex numbers; the
+resulting identity still holds for the original real matrix.</p>
+<h4 id="why-are-eigenvalues-continuous-what-does-the-limit-actually-require">7.5.6
+Why are eigenvalues continuous? What does the limit actually
+require?</h4>
+<p>For every sufficiently small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>
+we have proved</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{p_{A_\varepsilon}(A_\varepsilon)=0.}
+</annotation></semantics></math></p>
+<p>Write the characteristic polynomial as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup><mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(t)=t^n+c_{n-1}(\varepsilon)t^{n-1}
++\cdots+c_0(\varepsilon).
+</annotation></semantics></math></p>
+<p><strong>Each coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_k(\varepsilon)</annotation></semantics></math>
+is a polynomial in the entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">A_\varepsilon</annotation></semantics></math></strong>.
+Therefore as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>c</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>A</mi><mi>ε</mi><mi>j</mi></msubsup><mo>→</mo><msup><mi>A</mi><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_k(\varepsilon)\longrightarrow c_k(0),\qquad
+A_\varepsilon^j\longrightarrow A^j.
+</annotation></semantics></math></p>
+<p>We can take limits term by term:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mn>0</mn><mo>=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+0=\lim_{\varepsilon\to0}p_{A_\varepsilon}(A_\varepsilon)
+=p_A(A).
+}
+</annotation></semantics></math></p>
+<p><strong>The proof is complete.</strong> The teaching distinction is
+important: we need not prove that the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+perturbed eigenvectors converge to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+independent eigenvectors of the original matrix. This latter statement
+generally fails at nondiagonalizable matrices.</p>
+<p>As for continuity of eigenvalues, it is directly visible in the upper
+triangular construction:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>λ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>+</mo><mi>i</mi><mi>ε</mi><mo>→</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>→</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lambda_i(\varepsilon)=t_{ii}+i\varepsilon
+\longrightarrow t_{ii}\quad(\varepsilon\to0).}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">t_{ii}</annotation></semantics></math>
+are the original matrix’s eigenvalues, counted with their algebraic
+multiplicities. More general continuous perturbations also have
+continuously varying eigenvalues as an unordered multiset; individual
+eigenvectors and complete eigenvector bases, however, need not vary
+continuously.</p>
+<h4 id="a-counterexample-continuous-eigenvalues-but-coalescing-eigenvectors">7.5.7
+A counterexample: continuous eigenvalues but coalescing
+eigenvectors</h4>
+<p>Continue with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ε</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\varepsilon=\begin{pmatrix}1&amp;1\\0&amp;1+\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\ne0</annotation></semantics></math>,
+choose eigenvectors for the two distinct eigenvalues:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x_1(\varepsilon)=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad x_2(\varepsilon)=\begin{pmatrix}1\\\varepsilon\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>But as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>,
+<strong>both vectors approach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><annotation encoding="application/x-tex">(1,0)^T</annotation></semantics></math></strong>
+and lose independence. The original matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+indeed has only one eigenvector direction.</p>
+<p>By contrast, taking limits of the characteristic polynomial and
+matrix products is straightforward:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mi>A</mi><mi>ε</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>ε</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p_{A_\varepsilon}(A_\varepsilon)
+=(A_\varepsilon-I)(A_\varepsilon-(1+\varepsilon)I)=0,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇓</mo><mspace width="0.222em"></mspace><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+\Downarrow\ \varepsilon\to0
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{(A_0-I)^2=0.}
+</annotation></semantics></math></p>
+<p>Thus we successfully transfer the Cayley–Hamilton identity from
+nearby diagonalizable matrices to a nondiagonalizable matrix.</p>
+<h4 id="two-perturbations-solve-two-different-obstacles">7.5.8 Two
+perturbations solve two different obstacles</h4>
+<ul>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon I</annotation></semantics></math>:</strong>
+turn a fixed matrix into a determinant response curve; use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>=</mo><mi>X</mi><mo>adj</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(X)I=X\operatorname{adj}(X)</annotation></semantics></math>
+and compare coefficients to establish a matrix polynomial identity.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A+\varepsilon B</annotation></semantics></math>
+(choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+carefully):</strong> approximate a matrix without a full eigenvector
+basis by matrices with such a basis; take limits using continuity of
+polynomial coefficients and matrix multiplication.</li>
+</ul>
+<p><strong>The two roads converge but reveal the same
+methodology:</strong> do not perturb for its own sake. Identify the
+proof obstacle, then choose precisely the stimulus direction that can
+overcome it.</p>
+<h3 id="from-cayleyhamilton-to-the-minimal-polynomial">7.6 From
+Cayley–Hamilton to the minimal polynomial</h3>
+<p>The theorem gives a universal degree bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+for a square matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+but <strong>does not assert that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the smallest possible degree</strong>. For example,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}-1&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}
+</annotation></semantics></math></p>
+<p>satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A^3=A</annotation></semantics></math>,
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>
+cannot be expressed as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>.
+Its minimal polynomial is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">m_A(t)=t(t-1)(t+1)=t^3-t</annotation></semantics></math>.
+In general, the monic polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>A</mi></msub><annotation encoding="application/x-tex">m_A</annotation></semantics></math>
+of smallest degree satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_A(A)=0</annotation></semantics></math>
+is the <strong>minimal polynomial</strong>. Its degree gives the minimum
+number of powers in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">I,A,\ldots</annotation></semantics></math>
+needed to span the algebra.</p>
+<p>This follows the two layers of meaning in the main text: ask not only
+which low-dimensional space contains higher powers, but also whether
+that space can be smaller still.</p>
+<h3 id="from-integer-to-negative-and-fractional-powers-two-trajectories-in-a-plane">7.7
+From integer to negative and fractional powers: two trajectories in a
+plane</h3>
+<p>Extend the two-layer distinction: what points appear if we allow
+negative integers or fractional exponents? Will they fill the entire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+plane?</p>
+<h4 id="negative-integer-powers-remain-in-the-same-two-dimensional-plane">7.7.1
+Negative integer powers remain in the same two-dimensional plane</h4>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det(A)=-2\ne0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is invertible. Multiply the identity by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math>
+to obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>A</mi><mo>−</mo><mfrac displaystyle="false"><mn>5</mn><mn>2</mn></mfrac><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{A^{-1}=\tfrac12A-\tfrac52I.}
+</annotation></semantics></math></p>
+<p>Multiplying further by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math>
+expresses all negative integer powers as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>.
+The discrete set of integer powers thus extends in the negative
+direction.</p>
+<h4 id="fractional-powers-some-exist-others-do-not">7.7.2 Fractional
+powers: some exist, others do not</h4>
+<p>A matrix square root is a natural experiment: can we find a real
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">X^2=A</annotation></semantics></math>?
+The answer is no, because</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det(X^2)=\det(X)^2\ge0,\qquad \det(A)=-2&lt;0.
+</annotation></semantics></math></p>
+<p>A cube root exists, however. The original matrix has two distinct
+real eigenvalues</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>+</mo><msqrt><mn>33</mn></msqrt></mrow><mn>2</mn></mfrac><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><msqrt><mn>33</mn></msqrt></mrow><mn>2</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lambda_1=\frac{5+\sqrt{33}}2&gt;0,\qquad
+\lambda_2=\frac{5-\sqrt{33}}2&lt;0.
+</annotation></semantics></math></p>
+<p>Take the real cube roots of the eigenvalues along their
+eigendirections to obtain a real matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">A^{1/3}</annotation></semantics></math>.
+More generally, for a reduced rational fraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">t=p/q</annotation></semantics></math>,
+<strong>if the denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is odd, real rational powers of the eigenvalues define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>t</mi></msup><annotation encoding="application/x-tex">A^t</annotation></semantics></math>;
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is even, the corresponding even root does not exist in real matrices for
+this example.</strong></p>
+<p>Furthermore, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has two distinct eigenvalues, these rational matrix powers defined on
+the eigendirections can still be written as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>t</mi></msup><mo>=</mo><msub><mi>a</mi><mi>t</mi></msub><mi>A</mi><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A^t=a_tA+b_tI.
+</annotation></semantics></math></p>
+<h4 id="in-the-coefficient-plane-the-points-form-two-curves">7.7.3 In
+the coefficient plane, the points form two curves</h4>
+<p>As before, the horizontal axis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+records the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+and the vertical axis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>t</mi></msup><mo>=</mo><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">A^t=aA+bI</annotation></semantics></math>,
+the two eigendirections yield</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><msubsup><mi>λ</mi><mn>1</mn><mi>t</mi></msubsup></mrow><annotation encoding="application/x-tex">
+a\lambda_1+b=\lambda_1^t
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">
+a\lambda_2+b=(-1)^p|\lambda_2|^t
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">t=p/q</annotation></semantics></math>
+is in lowest terms with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+odd. If the numerator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is even, the right side of the second line is positive; if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is odd, it is negative. Rational powers therefore lie on two distinct
+branches.</p>
+<figure>
+<img src="assets/cayley-fractional-en.png" style="width:94.0%" alt="Allowable rational powers form two branches in \operatorname{span}\{I,A\}. Solid lines show the continuous closures of the branches; discrete points mark selected integer or fractional powers." loading="lazy">
+<figcaption aria-hidden="true">Allowable rational powers form two
+branches in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\operatorname{span}\{I,A\}</annotation></semantics></math>.
+Solid lines show the continuous closures of the branches; discrete
+points mark selected integer or fractional powers.</figcaption>
+</figure>
+<p>There is also a precise geometric constraint. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=a\lambda_1+b&gt;0</annotation></semantics></math>;
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>α</mi></msup></mrow><annotation encoding="application/x-tex">
+\left|a\lambda_2+b\right|=\left(a\lambda_1+b\right)^\alpha
+</annotation></semantics></math></p>
+<p>where</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mrow><mo>ln</mo><msub><mi>λ</mi><mn>1</mn></msub></mrow></mfrac><mo>≈</mo><mi>−</mi><mn>0.58772</mn></mrow><annotation encoding="application/x-tex">
+\alpha=\frac{\ln|\lambda_2|}{\ln\lambda_1}\approx-0.58772
+</annotation></semantics></math></p>
+<p>Consequently, allowable fractional powers still cannot cover the
+whole
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>
+plane. They lie on two curves. The curves are the
+<strong>closures</strong> of the relevant rational-power point sets, not
+evidence that a naturally defined real matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>t</mi></msup><annotation encoding="application/x-tex">A^t</annotation></semantics></math>
+exists for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p>For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>+</mo><mn>3</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2A+3I</annotation></semantics></math>
+lies in this two-dimensional plane but does not satisfy the curve
+relation, so is not any rational power defined here.</p>
+<h4 id="another-surprise-an-exponent-tending-to-zero-need-not-give-i">7.7.4
+Another surprise: an exponent tending to zero need not give I</h4>
+<p>Consider two sequences of exponents</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>→</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>→</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_k=\frac{2}{2k+1}\to0,
+\qquad
+s_k=\frac{1}{2k+1}\to0.
+</annotation></semantics></math></p>
+<p>In the first sequence the power of the negative eigenvalue is
+positive, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>k</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>A</mi><msub><mi>t</mi><mi>k</mi></msub></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{k\to\infty}A^{t_k}=I.
+</annotation></semantics></math></p>
+<p>In the second sequence it remains negative, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>lim</mo><mrow><mi>k</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>A</mi><msub><mi>s</mi><mi>k</mi></msub></msup><mo>=</mo><mi>S</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>A</mi><mo>−</mo><mn>5</mn><mi>I</mi></mrow><msqrt><mn>33</mn></msqrt></mfrac><mo>≠</mo><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\lim_{k\to\infty}A^{s_k}
+=S=\frac{2A-5I}{\sqrt{33}}\ne I,
+\qquad S^2=I.}
+</annotation></semantics></math></p>
+<p>Both sequences of exponents approach zero, but they approach
+different matrices along different branches. Thus for this example
+containing a negative eigenvalue, these real rational powers cannot be
+unambiguously joined into a real matrix-power trajectory continuous on
+all real exponents and satisfying the ordinary exponent-addition
+law.</p>
+<p><strong>Further thought:</strong> Cayley–Hamilton first confines
+powers to a low-dimensional linear space. Allowing negative and
+fractional powers reveals still lower-dimensional geometric trajectories
+and their branch structure. The original questions now go further:
+<strong>not only which matrices are expressible as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>A</mi><mo>+</mo><mi>b</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">aA+bI</annotation></semantics></math>,
+but also which combinations really are powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+and what trajectories they form in the plane?</strong></p>
+<p><em>Note: this appendix concerns this specific real matrix and
+defines real rational powers via eigenvalues. More general fractional
+and complex matrix powers, multivalued logarithms, and matrix functions
+belong to the established theory of matrix functions.</em></p>
+<h2 id="references-and-historical-sources">8. References and historical
+sources</h2>
+<p>[1] Arthur Cayley, “A Memoir on the Theory of Matrices,”
+<em>Philosophical Transactions of the Royal Society of London</em>,
+<strong>148</strong> (1858), 17–37, especially the first two pages and
+pp. 23–24. <a href="https://commons.wikimedia.org/wiki/File:A_Memoir_on_the_Theory_of_Matrices_(IA_jstor-108649).pdf">Public-domain
+scan</a>. DOI: <a href="https://doi.org/10.1098/rstl.1858.0002" class="uri">https://doi.org/10.1098/rstl.1858.0002</a>.</p>
+<p>[2] Karen Hunger Parshall, <em>James Joseph Sylvester: Life and Work
+in Letters</em>, Oxford University Press, 1998, especially p. 96
+(Cayley’s letter of 19 November 1857). <a href="https://academic.oup.com/book/54973" class="uri">https://academic.oup.com/book/54973</a>.</p>
+<p>[3] MacTutor History of Mathematics, “Matrices and determinants,” <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/" class="uri">https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/</a>.</p>
+<p>[4] Jindřich Bečvář, <em>Z historie lineární algebry</em>, chapter
+IV, 2007, p. 147 (quoting English excerpts and formulas from the letter
+transcribed in Parshall). <a href="https://dml.cz/bitstream/handle/10338.dmlcz/400927/DejinyMat_35-2007-1_8.pdf" class="uri">https://dml.cz/bitstream/handle/10338.dmlcz/400927/DejinyMat_35-2007-1_8.pdf</a>.</p>
+<p>[5] Tony Crilly, “Cayley’s anticipation of a generalised
+Cayley-Hamilton theorem,” <em>Historia Mathematica</em>
+<strong>5</strong> (1978), 211–219. DOI: <a href="https://doi.org/10.1016/0315-0860(78)90052-6" class="uri">https://doi.org/10.1016/0315-0860(78)90052-6</a>.</p>
+<p>[6] Nicholas J. Higham, “What Is the Cayley–Hamilton Theorem?”
+(2020), including the adjugate proof, historical notes, applications and
+generalizations: <a href="https://nhigham.com/2020/11/03/what-is-the-cayley-hamilton-theorem/" class="uri">https://nhigham.com/2020/11/03/what-is-the-cayley-hamilton-theorem/</a>.</p>
+<hr>
+<p><em>Note: numerical examples and general formulas of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+were independently checked algebraically. The two proofs are pedagogical
+reconstructions consistent with modern mathematical rigor, not claims
+that Cayley used this precise sequence of reasoning or
+terminology.</em></p>
+</article></div><div class="series-nav"><a href="index.html">All episodes</a><a href="finite-element-en.html">Episode 2 · Finite Element Method</a><a href="akra-bazzi-en.html">Episode 3 · Akra–Bazzi Theorem</a></div></main><footer>Dongbo Bu · Trace2Discovery · <a href="mailto:dbu@ict.ac.cn">dbu@ict.ac.cn</a></footer></body></html>
